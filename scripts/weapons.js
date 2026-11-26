@@ -239,6 +239,8 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
                     "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer",
                     "BarrelExt_Torque",
                     "BarrelExt_Ridged"
                 ]
@@ -252,8 +254,11 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
                     "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic",
                     "Sight_Fluted",
-                    "Sight_Primed"
+                    "Sight_Primed",
+                    "Sight_AlphaWolf"
                 ]
             },
             "ammo": {
@@ -1088,7 +1093,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -1099,7 +1106,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -1188,7 +1197,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Critter",
                     "Perk_LuckyShot",
                     "Perk_Threat",
-                    "Perk_Veteran"
+                    "Perk_Veteran",
+                    "Perk_Nomad"
                 ]
             }
         },
@@ -2397,7 +2407,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "perk1": {
@@ -2612,7 +2624,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "sightMount": {
@@ -3060,7 +3074,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "body": {
@@ -3150,7 +3166,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "rearSight": {
@@ -3632,7 +3650,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -3704,7 +3724,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "verticalGrip": {
@@ -4416,7 +4438,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -4427,7 +4451,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -4520,6 +4546,224 @@ const WEAPON_DATA = Object.freeze({
         "sprintExitTime": 0.3333333,
         "reloadTime": 1.8333334,
         "reloadEmptyTime": 2.1666665
+    },
+    "Osiris": {
+        "displayName": "Gila LRR",
+        "class": "Marksman",
+        "category": "Marksman",
+        "dlc": null,
+        "displayIcon": {
+            "offset": {
+                "x": 256,
+                "y": 0
+            },
+            "source": "SS_UI_Weapons_00253-Ghost.png"
+        },
+        "fireData": {
+            "damageDistanceArray": [
+                {
+                    "damage": 450,
+                    "distance": 3000
+                },
+                {
+                    "damage": 430,
+                    "distance": 1000000000
+                }
+            ],
+            "criticalDamageMultiplierDistanceArray": [
+                {
+                    "multiplier": 2,
+                    "distance": 1000000
+                }
+            ],
+            "ammoLoaded": 5,
+            "ammoInventory": 40,
+            "ammoInventoryMax": 50,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            },
+            "fireType": "Bolt",
+            "maximumPenetrationCount": 2,
+            "armorPenetration": 7,
+            "roundsPerMinute": 45
+        },
+        "spreadData": {
+            "start": 2,
+            "increase": 2.5,
+            "resetTime": 1.45,
+            "decayRate": 0,
+            "cap": 7.5,
+            "stanceMultipliers": {
+                "stand": {
+                    "spread": 1.5
+                },
+                "standMove": {
+                    "spread": 2
+                },
+                "crouch": {
+                    "spread": 0.5
+                },
+                "crouchMove": {},
+                "target": {
+                    "spread": 0
+                },
+                "targetMove": {
+                    "spread": 0.05
+                }
+            },
+            "radiusMultipliers": {}
+        },
+        "recoilData": {
+            "viewKick": {
+                "deflectSpeed": 80,
+                "recoverSpeed": 12,
+                "recoverWaitTime": 0.15,
+                "recoilPattern": [
+                    {
+                        "x": 1,
+                        "y": 3
+                    }
+                ],
+                "resetTime": 1,
+                "hipfireMultiplier": 2.1
+            },
+            "gunKick": {
+                "deflectSpeed": 5,
+                "recoverSpeed": 4,
+                "verticalTop": {},
+                "verticalBottom": {},
+                "verticalMultiplier": {
+                    "start": 0.4,
+                    "threshold": 2
+                },
+                "horizontalRight": {},
+                "horizontalLeft": {},
+                "horizontalMultiplier": {
+                    "start": 0.4,
+                    "threshold": 2
+                }
+            }
+        },
+        "modularConfiguration": {
+            "sight": {
+                "defaultPart": "Sight_Long6X",
+                "uniqueParts": [
+                    "Sight_Lined",
+                    "Sight_ViewPoint",
+                    "Sight_Tactical",
+                    "Sight_Voyeur",
+                    "Sight_TargeterOptic",
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic",
+                    "Sight_Fluted",
+                    "Sight_Primed",
+                    "Sight_AlphaWolf"
+                ]
+            },
+            "barrel": {
+                "defaultPart": "Osiris_Barrel_Standard",
+                "uniqueParts": [
+                    "Osiris_Barrel_Short",
+                    "Osiris_Barrel_Long"
+                ]
+            },
+            "body": {
+                "defaultPart": "Osiris_Body_Standard",
+                "uniqueParts": []
+            },
+            "bolt": {
+                "defaultPart": "Osiris_Bolt_Standard",
+                "uniqueParts": []
+            },
+            "firepin": {
+                "defaultPart": "Osiris_FirePin_Standard",
+                "uniqueParts": []
+            },
+            "mag": {
+                "defaultPart": "Osiris_Mag_Standard",
+                "uniqueParts": [
+                    "Osiris_Mag_Short",
+                    "Osiris_Mag_Extended"
+                ]
+            },
+            "stockMount": {
+                "defaultPart": "Osiris_StockMount_Standard",
+                "uniqueParts": []
+            },
+            "stock": {
+                "defaultPart": "Osiris_Stock_Standard",
+                "uniqueParts": [
+                    "Osiris_Stock_Slim",
+                    "Stock_PaddedTube",
+                    "Stock_TQ",
+                    "Stock_LightFrame",
+                    "Stock_HQ",
+                    "Stock_Minimized"
+                ]
+            },
+            "ammo": {
+                "defaultPart": "Osiris_Ammo_Standard",
+                "uniqueParts": []
+            },
+            "barrelExtension": {
+                "defaultPart": "Osiris_BarrelExtension_Standard",
+                "uniqueParts": [
+                    "BarrelExt_Torque",
+                    "BarrelExt_Ridged",
+                    "BarrelExt_BeveledSilencer",
+                    "BarrelExt_Express",
+                    "BarrelExt_HybridMB",
+                    "BarrelExt_IndentComp",
+                    "BarrelExt_CylindricSilencer",
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
+                ]
+            },
+            "foreGrip": {
+                "defaultPart": "Osiris_ForeGrip_Standard",
+                "uniqueParts": [
+                    "Osiris_ForeGrip_Vented",
+                    "Osiris_ForeGrip_Slitted"
+                ]
+            },
+            "verticalGrip": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "VerticalGrip_QuickHold",
+                    "VerticalGrip_RiggerHandstop",
+                    "VerticalGrip_Cylinder",
+                    "VerticalGrip_AngledGhost",
+                    "VerticalGrip_Stub",
+                    "VerticalGrip_FlatSide"
+                ]
+            },
+            "grip": {
+                "defaultPart": "Osiris_Grip_Standard",
+                "uniqueParts": [
+                    "Grip_Biofit",
+                    "Grip_Tac",
+                    "Grip_Perforated"
+                ]
+            },
+            "perk1": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "Perk_EdgeCrit",
+                    "Perk_Bleed",
+                    "Perk_Sharpshooter",
+                    "Perk_Glass",
+                    "Perk_Critter"
+                ]
+            }
+        },
+        "equipTime": 0.41715267,
+        "unequipTime": 0.6666667,
+        "sprintExitTime": 0.20330821,
+        "reloadTime": 2.4999998,
+        "reloadEmptyTime": 2.9999998
     },
     "Outlaw": {
         "displayName": "Dual Outlaw",
@@ -5632,7 +5876,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "stock": {
@@ -5688,7 +5934,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "perk1": {
@@ -5706,6 +5954,336 @@ const WEAPON_DATA = Object.freeze({
         "sprintExitTime": 0.3333333,
         "reloadTime": 2.8417866,
         "reloadEmptyTime": 4.3477507
+    },
+    "Pilum": {
+        "displayName": "Pilum MPAR",
+        "class": "Assault Rifle",
+        "category": "AssaultRifle",
+        "dlc": null,
+        "displayIcon": {
+            "offset": {
+                "x": 0,
+                "y": 0
+            },
+            "source": "SS_UI_Weapons_00253-Ghost.png"
+        },
+        "fireData": {
+            "damageDistanceArray": [
+                {
+                    "damage": 94,
+                    "distance": 2000
+                },
+                {
+                    "damage": 88,
+                    "distance": 5000
+                },
+                {
+                    "damage": 80,
+                    "distance": 10000
+                }
+            ],
+            "criticalDamageMultiplierDistanceArray": [
+                {
+                    "multiplier": 3.5,
+                    "distance": 1500
+                },
+                {
+                    "multiplier": 3.25,
+                    "distance": 3500
+                },
+                {
+                    "multiplier": 2.25,
+                    "distance": 10000
+                }
+            ],
+            "ammoLoaded": 20,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "max": 9
+            },
+            "fireType": "Auto",
+            "armorPenetration": 2.5,
+            "roundsPerMinute": 700
+        },
+        "spreadData": {
+            "start": 0.25,
+            "increase": 0.35,
+            "decayRate": 6,
+            "cap": 3,
+            "stanceMultipliers": {
+                "stand": {
+                    "start": 4,
+                    "cap": 2
+                },
+                "standMove": {
+                    "spread": 1.5,
+                    "start": 4,
+                    "cap": 3
+                },
+                "crouch": {
+                    "spread": 0.5,
+                    "start": 0.33
+                },
+                "crouchMove": {
+                    "start": 0.33
+                },
+                "target": {
+                    "spread": 0,
+                    "start": 0.33
+                },
+                "targetMove": {
+                    "spread": 0.15,
+                    "start": 0.33
+                }
+            },
+            "radiusMultipliers": {}
+        },
+        "recoilData": {
+            "viewKick": {
+                "deflectSpeed": 40,
+                "recoverSpeed": 15,
+                "recoverWaitTime": 0.1,
+                "recoilPattern": [
+                    {
+                        "x": 0.2,
+                        "y": 0.45
+                    },
+                    {
+                        "x": 0.3,
+                        "y": 0.7
+                    },
+                    {
+                        "x": 0.1,
+                        "y": 1
+                    },
+                    {
+                        "x": 0.3,
+                        "y": 1.4
+                    },
+                    {
+                        "x": 0.6,
+                        "y": 1.9
+                    },
+                    {
+                        "x": -0.2,
+                        "y": 2.9
+                    },
+                    {
+                        "x": -0.6,
+                        "y": 3.5
+                    },
+                    {
+                        "x": -0.9,
+                        "y": 4.2
+                    },
+                    {
+                        "x": -0.9,
+                        "y": 5.3
+                    },
+                    {
+                        "x": -0.5,
+                        "y": 6.5
+                    },
+                    {
+                        "x": -0.6,
+                        "y": 7.4
+                    },
+                    {
+                        "x": -0.8,
+                        "y": 8.6
+                    },
+                    {
+                        "x": -1.2,
+                        "y": 9.8
+                    },
+                    {
+                        "x": -1.8,
+                        "y": 10.5
+                    },
+                    {
+                        "x": -2,
+                        "y": 11.1
+                    },
+                    {
+                        "x": -1.5,
+                        "y": 12.3
+                    },
+                    {
+                        "x": -2.8,
+                        "y": 13.5
+                    },
+                    {
+                        "x": -1.5,
+                        "y": 14.6
+                    },
+                    {
+                        "x": -2.8,
+                        "y": 15.3
+                    }
+                ],
+                "resetTime": 0.2,
+                "loopStart": 14,
+                "initialNum": 4,
+                "hipfireMultiplier": 1.5
+            },
+            "gunKick": {
+                "deflectSpeed": 15,
+                "recoverSpeed": 7.5,
+                "verticalTop": {
+                    "min": 0.1,
+                    "max": 0.2
+                },
+                "verticalBottom": {
+                    "min": 0.1,
+                    "max": 0.2
+                },
+                "verticalMultiplier": {
+                    "start": 0.3,
+                    "max": 1.15,
+                    "threshold": 1.2
+                },
+                "horizontalRight": {
+                    "min": 0.2,
+                    "max": 0.3
+                },
+                "horizontalLeft": {
+                    "min": 0.2,
+                    "max": 0.3
+                },
+                "horizontalMultiplier": {
+                    "start": 0.3,
+                    "max": 3,
+                    "threshold": 1.2
+                }
+            }
+        },
+        "modularConfiguration": {
+            "barrel": {
+                "defaultPart": "Pilum_Barrel_Standard",
+                "uniqueParts": [
+                    "Pilum_Barrel_Short",
+                    "Pilum_Barrel_Long"
+                ]
+            },
+            "barrelExtension": {
+                "defaultPart": "Pilum_BarrelExtension_Standard",
+                "uniqueParts": [
+                    "BarrelExt_BeveledSilencer",
+                    "BarrelExt_Express",
+                    "BarrelExt_HybridMB",
+                    "BarrelExt_IndentComp",
+                    "BarrelExt_CylindricSilencer",
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
+                ]
+            },
+            "body": {
+                "defaultPart": "Pilum_Body_Standard",
+                "uniqueParts": []
+            },
+            "bolt": {
+                "defaultPart": "Pilum_Bolt_Standard",
+                "uniqueParts": []
+            },
+            "chargingHandle": {
+                "defaultPart": "Pilum_ChargingHandle_Standard",
+                "uniqueParts": []
+            },
+            "grip": {
+                "defaultPart": "Pilum_Grip_Standard",
+                "uniqueParts": [
+                    "Grip_Biofit",
+                    "Grip_Tac",
+                    "Grip_Perforated"
+                ]
+            },
+            "mag": {
+                "defaultPart": "Pilum_Mag_Standard",
+                "uniqueParts": [
+                    "Pilum_Mag_Short",
+                    "Pilum_Mag_Extended",
+                    "Pilum_Mag_Quick"
+                ]
+            },
+            "stock": {
+                "defaultPart": "Pilum_Stock_Standard",
+                "uniqueParts": [
+                    "Stock_PaddedTube",
+                    "Stock_TQ",
+                    "Stock_LightFrame",
+                    "Stock_HQ",
+                    "Stock_Minimized"
+                ]
+            },
+            "stockAdapter": {
+                "defaultPart": "Pilum_StockAdapter_Standard",
+                "uniqueParts": []
+            },
+            "stockMount": {
+                "defaultPart": "Pilum_StockMount_Standard",
+                "uniqueParts": []
+            },
+            "sight": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "Sight_Lined",
+                    "Sight_ViewPoint",
+                    "Sight_Tactical",
+                    "Sight_Voyeur",
+                    "Sight_TargeterOptic",
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic",
+                    "Sight_ClassicRDS",
+                    "Sight_Compact",
+                    "Sight_Sheath",
+                    "Sight_Projection",
+                    "Sight_LightHolographic",
+                    "Sight_SquareClaim",
+                    "Sight_Seymour"
+                ]
+            },
+            "ammo": {
+                "defaultPart": "Ammo_277_Fury",
+                "uniqueParts": []
+            },
+            "verticalGrip": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "VerticalGrip_Cylinder",
+                    "VerticalGrip_AngledGhost",
+                    "VerticalGrip_Stub",
+                    "VerticalGrip_FlatSide",
+                    "VerticalGrip_QuickHold",
+                    "VerticalGrip_RiggerHandstop"
+                ]
+            },
+            "perk1": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "Perk_Sabot",
+                    "Perk_LeadFed",
+                    "Perk_GritPlate",
+                    "Perk_Runner",
+                    "Perk_Critter"
+                ]
+            },
+            "rearSight": {
+                "defaultPart": "MX63_RearSight_Default",
+                "uniqueParts": []
+            },
+            "frontSight": {
+                "defaultPart": "MX63_FrontSight_Default",
+                "uniqueParts": []
+            }
+        },
+        "equipTime": 0.46666664,
+        "unequipTime": 0.69998336,
+        "sprintExitTime": 0.19951761,
+        "reloadTime": 2.8333333,
+        "reloadEmptyTime": 3.411479
     },
     "Pocket": {
         "displayName": "Locomotive 12G",
@@ -6264,8 +6842,11 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
                     "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic",
                     "Sight_Fluted",
-                    "Sight_Primed"
+                    "Sight_Primed",
+                    "Sight_AlphaWolf"
                 ]
             },
             "barrel": {
@@ -6325,6 +6906,8 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
                     "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer",
                     "BarrelExt_Torque",
                     "BarrelExt_Ridged"
                 ]
@@ -6571,7 +7154,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -6582,7 +7167,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -8042,6 +8629,8 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
                     "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer",
                     "BarrelExt_Torque",
                     "BarrelExt_Ridged"
                 ]
@@ -8072,7 +8661,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "perk1": {
@@ -9099,7 +9690,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -9110,7 +9703,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -10029,7 +10624,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Bulky",
                     "Perk_Glass",
                     "Perk_Critter",
-                    "Perk_Trickshot"
+                    "Perk_Trickshot",
+                    "Perk_Wolves"
                 ]
             }
         },
@@ -10267,7 +10863,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -10278,7 +10876,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {
@@ -10943,7 +11543,9 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Tactical",
                     "Sight_Voyeur",
                     "Sight_TargeterOptic",
-                    "Sight_LPVO"
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -10954,7 +11556,9 @@ const WEAPON_DATA = Object.freeze({
                     "BarrelExt_HybridMB",
                     "BarrelExt_IndentComp",
                     "BarrelExt_CylindricSilencer",
-                    "BarrelExt_PipedSilencer"
+                    "BarrelExt_PipedSilencer",
+                    "BarrelExt_WaywardSilencer",
+                    "BarrelExt_WaywardWrapSilencer"
                 ]
             },
             "barrel": {

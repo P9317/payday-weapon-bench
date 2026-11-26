@@ -292,6 +292,7 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "Ammo_12gauge": {},
+    "Ammo_277_Fury": {},
     "Ammo_357magnum": {},
     "Ammo_40mm": {},
     "Ammo_410Bore": {},
@@ -702,6 +703,44 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSwapSpeed",
+                "value": -5
+            }
+        ]
+    },
+    "BarrelExt_WaywardSilencer": {
+        "displayName": "Wayward Silencer",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -10
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -10
+            }
+        ]
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+        "displayName": "Wayward Wrap Silencer",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallSpread",
+                "value": 5
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -10
+            },
+            {
+                "attribute": "DamageDistance",
                 "value": -5
             }
         ]
@@ -3032,6 +3071,170 @@ const ATTACHMENT_DATA = Object.freeze({
     "NWB9_RearSight_Default": {},
     "NWB9_StockMount_Default": {},
     "NWB9_stock_Default": {},
+    "Osiris_Ammo_Standard": {},
+    "Osiris_BarrelExtension_Standard": {
+        "displayName": "Ranged Barrel"
+    },
+    "Osiris_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 5
+            },
+            {
+                "attribute": "HorizontalRecoil",
+                "value": -5
+            },
+            {
+                "attribute": "InitialRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Osiris_Barrel_Short": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 5
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -5
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Osiris_Barrel_Standard": {},
+    "Osiris_Body_Standard": {},
+    "Osiris_Bolt_Standard": {},
+    "Osiris_FirePin_Standard": {},
+    "Osiris_ForeGrip_Slitted": {
+        "displayName": "Slitted Rail Guard",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -15
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": 15
+            }
+        ]
+    },
+    "Osiris_ForeGrip_Standard": {},
+    "Osiris_ForeGrip_Vented": {
+        "displayName": "Vented Rail Guard",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 15
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -10
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -15
+            }
+        ]
+    },
+    "Osiris_Grip_Standard": {},
+    "Osiris_Mag_Extended": {
+        "displayName": "Extended Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": -5
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 8,
+            "ammoInventory": 40,
+            "ammoInventoryMax": 56,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_Mag_Short": {
+        "displayName": "Compact Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 5
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 5,
+            "ammoInventory": 50,
+            "ammoInventoryMax": 65,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 6,
+            "ammoInventory": 48,
+            "ammoInventoryMax": 60,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_StockMount_Standard": {},
+    "Osiris_Stock_Slim": {
+        "displayName": "Slim Stock",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 15
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -10
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -10
+            }
+        ]
+    },
+    "Osiris_Stock_Standard": {},
     "Outlaw_Barrel_Default": {},
     "Outlaw_Barrel_Long": {
         "displayName": "Ranged Barrel",
@@ -3557,6 +3760,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "perkType": "equipped",
         "description": "Every {WeaponFiredCount}th shot deals critical hit damage."
     },
+    "Perk_Nomad": {
+        "displayName": "Tap Fire",
+        "perkType": "equipped",
+        "description": "The first <Skill>3</> shots each time you pull the trigger have their headshot multiplier increased by {AdditionalHeadshotMultiplier}."
+    },
     "Perk_Numbskull": {
         "displayName": "Bounce Back",
         "perkType": "equipped",
@@ -3657,6 +3865,127 @@ const ATTACHMENT_DATA = Object.freeze({
         "perkType": "equipped",
         "description": "When killing an enemy, other enemies within {WithinRange} meters of that enemy lose {DecreasedAccuracy} accuracy for {DecayDuration}s. This effect stacks to a maximum of {MaxDecreasedAccuracy}."
     },
+    "Perk_Wolves": {
+        "displayName": "Alpha Wolf",
+        "perkType": "equipped",
+        "description": "When you kill an enemy, there's a {ConversionChance} chance to convert a non-Special enemy within {WithinRange} meters to fight on your side. Killing a Special enemy will guarantee this effect. You can have up to {MaxConvertedEnemies} converts."
+    },
+    "Pilum_BarrelExtension_Standard": {},
+    "Pilum_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 5
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -5
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "Pilum_Barrel_Short": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 5
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -5
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Pilum_Barrel_Standard": {},
+    "Pilum_Body_Standard": {},
+    "Pilum_Bolt_Standard": {},
+    "Pilum_ChargingHandle_Standard": {},
+    "Pilum_Grip_Standard": {},
+    "Pilum_Mag_Extended": {
+        "displayName": "Extended Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": -10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 30,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Quick": {
+        "displayName": "Quick-Pull Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 15
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 25,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Short": {
+        "displayName": "Compact Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 5
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 20,
+            "ammoInventory": 240,
+            "ammoInventoryMax": 280,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 25,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_StockAdapter_Standard": {},
+    "Pilum_StockMount_Standard": {},
+    "Pilum_Stock_Standard": {},
     "Pocket_Barrel_Standard": {},
     "Pocket_Body_Standard": {},
     "Pocket_Bolt_Standard": {},
@@ -4699,6 +5028,27 @@ const ATTACHMENT_DATA = Object.freeze({
     },
     "SPM11_RearSight_Default": {},
     "SPM11_SightMount_Default": {},
+    "Sight_AlphaWolf": {
+        "displayName": "Alpha Scope",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalGunkick",
+                "value": 5
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -5
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 7.5,
+            "targetingOnTopMagnification": 6
+        }
+    },
     "Sight_Box": {
         "displayName": "Box RDS",
         "attributeModifierMap": [
@@ -4982,6 +5332,23 @@ const ATTACHMENT_DATA = Object.freeze({
             "targetingMagnification": 1.1
         }
     },
+    "Sight_SlimWaywardOptic": {
+        "displayName": "Slim Wayward Optic",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 1.5,
+            "targetingOnTopMagnification": 1.3
+        }
+    },
     "Sight_Snapshot": {
         "displayName": "Snapshot Clear-Tag",
         "attributeModifierMap": [
@@ -5130,6 +5497,31 @@ const ATTACHMENT_DATA = Object.freeze({
         "targetingData": {
             "targetingMagnification": 1.5,
             "targetingOnTopMagnification": 2.3
+        }
+    },
+    "Sight_WaywardOptic": {
+        "displayName": "Wayward Optic",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "ScreenShakeAmplitude",
+                "value": 10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -10
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -5
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 2,
+            "targetingOnTopMagnification": 2
         }
     },
     "Spearfish_Ammo_Default": {},
@@ -5755,6 +6147,9 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "TAS12_Stock_TAS12_Stock_Standard": {},
+    "Tech_Laser_Wild": {
+        "displayName": "Tactical Laser"
+    },
     "VF7S_Ammo_Default": {},
     "VF7S_BarrelExt_Default": {},
     "VF7S_Barrel_CQC": {

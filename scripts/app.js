@@ -756,17 +756,19 @@ function applyLoadout(weapon, skills, attachments) {
         (damageStep) => {
             const baseDamage = damageStep.damage;
             let damage = baseDamage;
+            let pointBlankMultiplier = 1;
             let distance = isSkillMastered('PointBlank')
                 ? SKILLS['PointBlank'].Mdistancemodifier
                 : SKILLS['PointBlank'].distancemodifier
-            // Face to Face adds to the damage modifier within 5 metres
+            // Point Blank multiplies damage within its effective range.
             if (
                 isSkillEquipped('PointBlank') &&
                 damageStep.distance + rangeModifier <= distance
             ){const pointBlankModifier = isSkillMastered('PointBlank') 
                 ? SKILLS['PointBlank'].masteredmodifier 
                 : SKILLS['PointBlank'].basemodifier;
-                damage *= (damageModifier + pointBlankModifier);
+                pointBlankMultiplier = 1 + pointBlankModifier;
+                damage *= damageModifier * pointBlankMultiplier;
             }else damage *= damageModifier;
             if(isSkillEquipped('CallingShotgun')){
                 const CSvalue = SKILL_VALUES.CallingShotgun ?? 1;
@@ -776,7 +778,7 @@ function applyLoadout(weapon, skills, attachments) {
                 damage: damage,
                 distance: damageStep.distance + rangeModifier,
                 ...(fireData.pelletPopperInitialHits != null && {
-                    pelletPopperDamagePerBonus: baseDamage * pelletPopperDamageScale,
+                    pelletPopperDamagePerBonus: baseDamage * pelletPopperDamageScale * pointBlankMultiplier,
                 }),
             };
         }
@@ -802,29 +804,29 @@ function applyLoadout(weapon, skills, attachments) {
                 ? SKILLS['PointBlank'].masteredmodifier 
                 : SKILLS['PointBlank'].basemodifier;
         if (fireData.damageDistanceArray[0].distance > distance) {
-            // Insert face to face's 5m range at the start of the array
+            // Insert Point Blank's effective-range breakpoint at the start.
             fireData.damageDistanceArray.unshift({
                 damage:
                     WEAPON_DATA[weapon].fireData.damageDistanceArray[0].damage *
-                    (damageModifier + pointBlankModifier),
+                    (damageModifier * (1 + pointBlankModifier)),
                 distance: distance,
                 ...(fireData.pelletPopperInitialHits != null && {
                     pelletPopperDamagePerBonus: WEAPON_DATA[weapon].fireData
-                        .damageDistanceArray[0].damage * pelletPopperDamageScale,
+                        .damageDistanceArray[0].damage * pelletPopperDamageScale * (1 + pointBlankModifier),
                 }),
             });
         } else if (fireData.damageDistanceArray[0].distance < distance) {
-            // Insert face to face's 5m range second in the array
+            // Insert Point Blank's effective-range breakpoint after the first step.
             const damage =
                 WEAPON_DATA[weapon].fireData.damageDistanceArray[1].damage *
-                (damageModifier + pointBlankModifier);
+                (damageModifier * (1 + pointBlankModifier));
 
             fireData.damageDistanceArray.splice(1, 0, {
                 damage: damage,
                 distance: distance,
                 ...(fireData.pelletPopperInitialHits != null && {
                     pelletPopperDamagePerBonus: WEAPON_DATA[weapon].fireData
-                        .damageDistanceArray[1].damage * pelletPopperDamageScale,
+                        .damageDistanceArray[1].damage * pelletPopperDamageScale * (1 + pointBlankModifier),
                 }),
             });
             
@@ -1739,8 +1741,9 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         }
         rounds++;
         if (fireData.pelletPopperInitialHits != null) {
-            // All pellets use the previous round's bonus; armor and visor hits count.
-            pelletPopperState = updatePelletPopperState(pelletPopperRoundHits, projectiles, shotTime);
+            // A visor-breaking round still grants the full pellet bonus for the next round.
+            pelletPopperState = updatePelletPopperState(
+                hitsVisor ? projectiles : pelletPopperRoundHits, projectiles, shotTime);
         }
         if (hitsVisor && enemy.displayName === 'Shield') {
             sharpStartingStacks = 0;
