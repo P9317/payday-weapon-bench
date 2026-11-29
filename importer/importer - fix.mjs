@@ -16,22 +16,6 @@ try {
     );
 }
 
-// Retain manually completed descriptions when an export lacks its skill asset.
-let previousAttachments = {};
-try {
-    const existing = await fs.readFile('../scripts/attachments.js', 'utf8');
-    const json = existing.match(/^const ATTACHMENT_DATA = Object\.freeze\(([\s\S]*)\);\s*$/)?.[1];
-    if (json) previousAttachments = JSON.parse(json);
-} catch (error) {
-    // A missing file is expected on a fresh checkout; anything else is worth reporting.
-    if (error.code !== 'ENOENT') {
-        console.warn(
-            '[WARNING] 无法读取已有的 attachments.js，手动完成的描述将无法沿用',
-            error
-        );
-    }
-}
-
 // Manual icon overrides for weapons whose UI icon asset is not in the export.
 let weaponIconOverrides = {};
 try {
@@ -47,68 +31,31 @@ try {
     }
 }
 
-// Retain the previous icons when an export does not contain its UI textures.
-let previousWeapons = {};
-try {
-    const existing = await fs.readFile('../scripts/weapons.js', 'utf8');
-    const json = existing.match(/^const WEAPON_DATA = Object\.freeze\(([\s\S]*)\);\s*$/)?.[1];
-    if (json) previousWeapons = JSON.parse(json);
-} catch (error) {
-    // A missing file is expected on a fresh checkout; anything else is worth reporting.
-    if (error.code !== 'ENOENT') {
-        console.warn(
-            '[WARNING] 无法读取已有的 weapons.js，旧图标将无法沿用',
-            error
-        );
+async function readWebsiteData(filePath, constantName) {
+    try {
+        const existing = (await fs.readFile(filePath, 'utf8')).trim();
+        const prefix = `const ${constantName} = Object.freeze(`;
+        if (!existing.startsWith(prefix) || !existing.endsWith(');')) {
+            throw new SyntaxError(`无法识别 ${constantName} 的数据格式`);
+        }
+        const data = JSON.parse(existing.slice(prefix.length, -2));
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            throw new TypeError(`${constantName} 应为对象`);
+        }
+        return data;
+    } catch (error) {
+        if (error.code === 'ENOENT') return {};
+        throw new Error(`无法读取已有的 ${filePath}，已中止导入以保留网站数据。`, { cause: error });
     }
 }
 
-/**
- * 旧 weapons.js 里的武器数据。
- *
- * 导出目录偶尔会改变大小写
- * （例如 Fsa12 -> fsa12），所以名字对不上时
- * 再按不区分大小写找一次。
- */
-function getPreviousWeapon(weaponName) {
+function getPreviousWeapon(previousWeapons, weaponName) {
+    if (Object.hasOwn(previousWeapons, weaponName)) return previousWeapons[weaponName];
 
-    if (
-        Object.hasOwn(
-            previousWeapons,
-            weaponName
-        )
-    ) {
-
-        return previousWeapons[
-            weaponName
-        ];
-
-    }
-
-
-    const lowerName =
-        weaponName
-            .toLowerCase();
-
-
-    const key =
-        Object
-            .keys(
-                previousWeapons
-            )
-            .find(
-                (candidate) =>
-                    candidate
-                        .toLowerCase()
-                        ===
-                        lowerName
-            );
-
-
-    return key
-        ? previousWeapons[key]
-        : null;
-
+    // 导出目录的名称有时只会改变大小写，例如 Fsa12 -> fsa12。
+    const lowerName = weaponName.toLowerCase();
+    const key = Object.keys(previousWeapons).find((candidate) => candidate.toLowerCase() === lowerName);
+    return key ? previousWeapons[key] : null;
 }
 
 // Single-item failures are collected instead of aborting the whole import,
@@ -293,6 +240,30 @@ const weaponOutput = {};
 const attachmentOutput = {};
 const weaponIdsByDataPath = new Map();
 const weaponIdsByDataName = new Map();
+const perkSlotPattern = /^perk\d*$/i;
+
+function mergePreviousWeaponPerks(weapon, previousWeapon) {
+    const slots = weapon.modularConfiguration;
+    const previousSlots = previousWeapon?.modularConfiguration ?? {};
+
+    for (const name of new Set([...Object.keys(previousSlots), ...Object.keys(slots)])) {
+        if (!perkSlotPattern.test(name)) continue;
+
+        const previous = previousSlots[name];
+        const current = slots[name];
+        // If the default changes, keep the previous default as a selectable perk.
+        const defaultPart = current?.defaultPart ?? previous?.defaultPart ?? null;
+        const parts = new Set([
+            previous?.defaultPart,
+            ...(previous?.uniqueParts ?? []),
+            ...(current?.uniqueParts ?? [])
+        ]);
+        slots[name] = {
+            defaultPart,
+            uniqueParts: [...parts].filter((part) => part && part !== defaultPart)
+        };
+    }
+}
 
 function normaliseDataPath(filePath) {
     return path.resolve(filePath).replace(/\\/g, '/').toLowerCase();
@@ -900,6 +871,9 @@ const properties =
 
 try {
 
+    const previousWeapons = await readWebsiteData('../scripts/weapons.js', 'WEAPON_DATA');
+    const previousAttachments = await readWebsiteData('../scripts/attachments.js', 'ATTACHMENT_DATA');
+
     /*
      * ============================================================
      * 扫描 PAYDAY3/Content
@@ -1341,6 +1315,7 @@ try {
 
             const previousIcon =
                 getPreviousWeapon(
+                    previousWeapons,
                     weapon.name
                 )
                 ?.displayIcon;
@@ -2860,11 +2835,35 @@ console.log(
 
     /*
      * ============================================================
-     * 武器排序
+     * 合并武器天赋并排序
      * ============================================================
      */
 
-    // Merge preset perks before generating weapons.js; keep the prototype's default.
+    for (const [id, weapon] of Object.entries(weaponOutput)) {
+        mergePreviousWeaponPerks(weapon, getPreviousWeapon(previousWeapons, id));
+    }
+
+    // An incomplete export can omit a weapon that still has saved perks.
+    const importedWeaponIds = new Set(Object.keys(weaponOutput).map((id) => id.toLowerCase()));
+    const retainedWeaponParts = new Set();
+    for (const [id, weapon] of Object.entries(previousWeapons)) {
+        if (importedWeaponIds.has(id.toLowerCase())) continue;
+
+        const slots = weapon.modularConfiguration ?? {};
+        const hasSavedPerks = Object.entries(slots).some(([name, slot]) =>
+            perkSlotPattern.test(name) && (slot.defaultPart || slot.uniqueParts?.length)
+        );
+        if (!hasSavedPerks) continue;
+
+        mergePreviousWeaponPerks(weapon, weapon);
+        weaponOutput[id] = weapon;
+        for (const { defaultPart, uniqueParts } of Object.values(slots)) {
+            if (defaultPart) retainedWeaponParts.add(defaultPart);
+            for (const part of uniqueParts ?? []) retainedWeaponParts.add(part);
+        }
+    }
+
+    // Add preset perks after restoring the saved lists so repeated IDs are skipped.
     try {
 
         await importPresetPerks(files);
@@ -3046,6 +3045,7 @@ console.log(
         }
 
         if (key.startsWith('Perk_')) {
+            attachmentOutput[key].displayName ??= previousAttachments[key]?.displayName;
             const icon = attachmentData.DisplayIcon?.AssetPathName ??
                 attachmentData.DisplayIconResource?.AssetPathName ?? '';
             const type = icon.match(/Perk(Persistent|Equipped)(?:_|Frame)/i)?.[1]?.toLowerCase() ??
@@ -3384,9 +3384,15 @@ console.log(
 
     /*
      * ============================================================
-     * 配件排序
+     * 保留旧天赋定义并排序配件
      * ============================================================
      */
+
+    for (const [id, attachment] of Object.entries(previousAttachments)) {
+        if (id.startsWith('Perk_') || retainedWeaponParts.has(id)) {
+            attachmentOutput[id] ??= attachment;
+        }
+    }
 
     const sortedAttachmentData =
 
