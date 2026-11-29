@@ -3744,7 +3744,7 @@ const ATTACHMENT_DATA = Object.freeze({
     "Perk_Lawman": {
         "displayName": "Quickshot",
         "perkType": "equipped",
-        "description": "After a critical hit, your weapon cycle speed is increased by {IncreasedReloadSpeed}."
+        "description": "After a critical hit, your weapon cycle speed is increased by 150%."
     },
     "Perk_LeadFed": {
         "displayName": "Ammo Feed",
@@ -3763,12 +3763,12 @@ const ATTACHMENT_DATA = Object.freeze({
     "Perk_Nomad": {
         "displayName": "Tap Fire",
         "perkType": "equipped",
-        "description": "The first <Skill>3</> shots each time you pull the trigger have their headshot multiplier increased by {AdditionalHeadshotMultiplier}."
+        "description": "The first <Skill>3</> shots each time you pull the trigger have their headshot multiplier increased by 50%."
     },
     "Perk_Numbskull": {
         "displayName": "Bounce Back",
         "perkType": "equipped",
-        "description": "Every critical hit has a {HitChance} chance to deal damage to an enemy within a {WithinRange}m radius."
+        "description": "Every critical hit has a 25% chance to deal damage to an enemy within a 5m radius."
     },
     "Perk_PelletPopper_Vendor_Permission": {},
     "Perk_Pelletpopper": {
@@ -3789,7 +3789,7 @@ const ATTACHMENT_DATA = Object.freeze({
     "Perk_Rapido": {
         "displayName": "Viper Strike",
         "perkType": "equipped",
-        "description": "After reloading, your ADS, reload, and weapon swap speed is increased by {IncreasedEquipSpeed} for {BuffDuration} seconds."
+        "description": "After reloading, your ADS, reload, and weapon swap speed is increased by 50% for 5 seconds."
     },
     "Perk_Resilient": {
         "displayName": "Resilient",
@@ -3843,7 +3843,7 @@ const ATTACHMENT_DATA = Object.freeze({
     "Perk_Trickshot": {
         "displayName": "Trickshot",
         "perkType": "equipped",
-        "description": "This weapon's swap speed is increased by {IncreasedEquipSpeed}. When you swap to this weapon, it deals {IncreasedDamage} extra damage for {BuffDuration} seconds."
+        "description": "This weapon's swap speed is increased by 200%. When you swap to this weapon, it deals 20% extra damage for 3 seconds."
     },
     "Perk_Trip": {
         "displayName": "Knockback",
@@ -3868,7 +3868,7 @@ const ATTACHMENT_DATA = Object.freeze({
     "Perk_Wolves": {
         "displayName": "Alpha Wolf",
         "perkType": "equipped",
-        "description": "When you kill an enemy, there's a {ConversionChance} chance to convert a non-Special enemy within {WithinRange} meters to fight on your side. Killing a Special enemy will guarantee this effect. You can have up to {MaxConvertedEnemies} converts."
+        "description": "When you kill an enemy, there's a 15% chance to convert a non-Special enemy within 6.5 meters to fight on your side. Killing a Special enemy will guarantee this effect. You can have up to 2 converts."
     },
     "Pilum_BarrelExtension_Standard": {},
     "Pilum_Barrel_Long": {
