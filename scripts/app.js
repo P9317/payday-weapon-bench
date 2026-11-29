@@ -3237,10 +3237,13 @@ function updateWeaponStats(selectedWeapon) {
     document.querySelector('#stat-armor-penetration').innerHTML = apDisplay;
 
     const fireModeStat = document.querySelector('#stat-fire-type');
-    fireModeStat.innerHTML = fireData.fireType;
+    fireModeStat.innerHTML = '';
+    const fireModeName = fireModeStat.appendChild(document.createElement('span'));
+    fireModeName.textContent = fireData.fireType;
+    setLocalizationAttributes(fireModeName, 'fire-mode-' + fireData.fireType.toLowerCase());
 
     if (fireData.fireType == 'Burst') {
-        fireModeStat.innerHTML += '/';
+        fireModeStat.append('/');
 
         const burstStat = fireModeStat.appendChild(
             document.createElement('span')
@@ -3859,10 +3862,10 @@ function updateDamageStats(selectedWeapon) {
         difficultySelect.classList = ['enemy-difficulty'];
         difficultySelect.dataset.enemy = enemy;
         difficultySelect.innerHTML = `
-            <option value="normal">Normal</option>
-            <option value="hard">Hard</option>
-            <option value="veryHard">Very Hard</option>
-            <option value="overkill">Overkill</option>
+            <option value="normal" data-localisation-key="difficulty-normal">Normal</option>
+            <option value="hard" data-localisation-key="difficulty-hard">Hard</option>
+            <option value="veryHard" data-localisation-key="difficulty-very-hard">Very Hard</option>
+            <option value="overkill" data-localisation-key="difficulty-overkill">Overkill</option>
         `;
         difficultySelect.value = enemyDifficulties[enemy] || 'overkill';
         difficultySelect.onchange = (event) => {
