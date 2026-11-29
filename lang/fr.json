@@ -362,7 +362,7 @@
     "Vampire": "Vampire",
     "Veteran": "Militaire",
     "Fog of War": "Brouillard de guerre",
-    "Killer Motor": "Moteur meurtrier",			/// Note: Why do you need the ARGES M135 new perk on the translation list ? ( Futur leak of the overkill Weapons added for a futur time (O w O )? )
+    "Killer Motor": "Moteur meurtrier",			
     "12G Grim Compensator": "Compensateur Grim pour 12G", 
     "Torqued Choke": "Choke serré au couple",
     "Breacher Muzzle ": "Embout Rupture",
@@ -376,7 +376,7 @@
     "Brute Cylinder": "Cylindre Brute",
     "Engraved Cylinder": "Cylindre gravé",
     "Smooth Cylinder": "Cylindre lisse",
-	"Lethal Cadence": "Cadence mortelle",		/// Note: This is the name of the Lawman perk, i don't know why it whas not on the list, and i saw you put the "Quickshot" name instead of this one on the Spearfish 1895.
+	"Lethal Cadence": "Cadence mortelle",		
     "Bounce Back": "Rebond",
     "Double-Cross": "Du plomb dans l'aile",
     "Viper Strike": "Morsure de vipère",
