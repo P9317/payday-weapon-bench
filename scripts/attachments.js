@@ -3742,7 +3742,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "description": "When you lose an armor plate, you gain GRIT: take 10% less damage for 20s."
     },
     "Perk_Lawman": {
-        "displayName": "Quickshot",
+        "displayName": "Lethal Cadence",
         "perkType": "equipped",
         "description": "After a critical hit, your weapon cycle speed is increased by 150%."
     },
