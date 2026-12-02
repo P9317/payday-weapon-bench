@@ -5033,19 +5033,15 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 65.2,
-                    "distance": 500
-                },
-                {
-                    "damage": 65.2,
                     "distance": 2000
                 },
                 {
                     "damage": 35,
-                    "distance": 2500
+                    "distance": 3000
                 },
                 {
                     "damage": 29,
-                    "distance": 3500
+                    "distance": 10000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
@@ -10413,34 +10409,30 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 260,
+                    "damage": 319,
                     "distance": 1000
                 },
                 {
-                    "damage": 260,
-                    "distance": 1300
-                },
-                {
-                    "damage": 180,
-                    "distance": 1900
+                    "damage": 205,
+                    "distance": 2500
                 },
                 {
                     "damage": 145,
-                    "distance": 2500
+                    "distance": 10000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
                     "multiplier": 5,
-                    "distance": 1400
+                    "distance": 1500
                 },
                 {
                     "multiplier": 4.5,
-                    "distance": 1900
+                    "distance": 2000
                 },
                 {
                     "multiplier": 3.5,
-                    "distance": 2600
+                    "distance": 10000
                 }
             ],
             "ammoLoaded": 5,
@@ -10451,7 +10443,7 @@ const WEAPON_DATA = Object.freeze({
                 "max": 2
             },
             "armorPenetration": 6,
-            "roundsPerMinute": 75
+            "roundsPerMinute": 100
         },
         "spreadData": {
             "start": 2,
