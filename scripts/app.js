@@ -159,12 +159,11 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/Skills2_Profesional_Sniper_Graze.png',
         'images/payday/Skills2_Profesional_Sniper_Graze_ACED.png',
         'images/payday/T_UI_SkillIcon_SMGenius.png',
-        'images/payday/Skills2_Conman_Casing_Hulk_Out.png',
-        'images/payday/Skills2_Conman_Casing_Hulk_Out_ACED.png',
-        'images/payday/Skills2_Hacking_Flashbang_Flashbang_Master.png',
-        'images/payday/Skills2_Hacking_Flashbang_Flashbang_Master_ACED.png',
-        'images/payday/Skills2_Mechanic_Shock_Electric_Tenderiser.png',
-        'images/payday/Skills2_Mechanic_Shock_Electric_Tenderiser_ACED.png'
+        'images/payday/T_UI_SkillIcon_SeeingRed.png',
+        'images/payday/T_UI_SkillIcon_Sunburn.png',
+        'images/payday/T_UI_SkillIcon_BurnDamage.png',
+        'images/payday/T_UI_SkillIcon_ElectricTenderizer.png',
+        'images/payday/T_UI_SkillIcon_HighlyConductive.png',
         ];
 
 const SKILLS = {
@@ -338,47 +337,38 @@ const SKILLS = {
         allowedClasses: ['Pistol','Revolver'],
         directMastered: true,
     },
-    Sunburn:{
+    Sunburn: {
         name: 'skills-Sunburn',
         description: 'skills-Sunburn-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Hacking_Flashbang_Flashbang_Master.png',
-            mastered: 'images/Skills2.0/Skills2_Hacking_Flashbang_Flashbang_Master_ACED.png',
-        },
-        modifier: 0.1,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_Sunburn.png',
     },
-    ElecTenderizer:{
+    SoftenedUp: {
+        name: 'skills-SoftenedUp',
+        description: 'skills-SoftenedUp-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_BurnDamage.png',
+        modifier: 0.2,
+    },
+    ElecTenderizer: {
         name: 'skills-ElecTenderizer',
         description: 'skills-ElecTenderizer-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Mechanic_Shock_Electric_Tenderiser.png',
-            mastered: 'images/Skills2.0/Skills2_Mechanic_Shock_Electric_Tenderiser_ACED.png',
-        },
-        basemodifier: 0.1,
-        masteredmodifier: 0.25,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_ElectricTenderizer.png',
+        modifier: 0.05,
     },
     HighlyConductive: {
         name: 'skills-HighlyConductive',
         description: 'skills-HighlyConductive-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Mechanic_Shock_Armor_Conductor.png',
-            mastered: 'images/Skills2.0/Skills2_Mechanic_Shock_Armor_Conductor_ACED.png',
-        },
-        directBasiced: true,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_HighlyConductive.png',
     },
     HulkOut:{
         name: 'skills-HulkOut',
         description: 'skills-HulkOut-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Conman_Casing_Hulk_Out.png',
-            mastered: 'images/Skills2.0/Skills2_Conman_Casing_Hulk_Out_ACED.png',
-        },
-        basemodifier: 0.02,
-        masteredmodifier: 0.05,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_SeeingRed.png',
+        modifier: 0.15,
     },
     BulletFrenzy:{
         name: 'skills-BulletFrenzy',
@@ -415,6 +405,7 @@ const SKILL_VALUES = {
     CallingShotgun: 1,
     Bullseye: 1,
     BullseyeMode: 'Unmarkmodifier',
+    ElecTenderizer: 1,
     HighlyConductive: 1,
 };
 
@@ -603,9 +594,6 @@ function applyLoadout(weapon, skills, attachments) {
         fireData.pelletPopperInitialHits = normalizePelletPopperHits(
             pelletPopperHits, fireData.projectilesPerFiredRound);
     }
-    // Double-Cross adds to the base-damage group, before Sunburn's multiplier.
-    const pelletPopperDamageScale = isSkillEquipped('Sunburn')
-        ? 1 + SKILLS.Sunburn.modifier * (SKILL_VALUES.Sunburn ?? 1) : 1;
 
     fireData.ammoLoaded = (equippedMag ?? fireData).ammoLoaded ?? 10;
     if (skills.includes('BreakingPoint') && matchesSkillWeapon(SKILLS.BreakingPoint, WEAPON_DATA[weapon])) {
@@ -676,11 +664,7 @@ function applyLoadout(weapon, skills, attachments) {
     ]) {
         if (skills.includes(skill)) damageModifier += SKILLS[skill].modifier;
     }
-    if(isSkillMastered('HulkOut')){
-        damageModifier += SKILLS.HulkOut.masteredmodifier * (SKILL_VALUES.HulkOut ?? 1);
-    }else if(isSkillEquipped('HulkOut')){
-        damageModifier += SKILLS.HulkOut.basemodifier * (SKILL_VALUES.HulkOut ?? 1);
-    }
+    if (skills.includes('HulkOut')) damageModifier += SKILLS.HulkOut.modifier;
     if(isSkillMastered('BulletFrenzy')){
         damageModifier += SKILLS.BulletFrenzy.masteredmodifier;
     }else if(isSkillEquipped('BulletFrenzy')){
@@ -699,15 +683,9 @@ function applyLoadout(weapon, skills, attachments) {
         else 
             damageModifier += BullseyeModifier*(SKILLS['Bullseye'].Markmodifier ?? 0.1)
     }
-    if(isSkillEquipped('Sunburn')){
-        damageModifier *= (1+SKILLS['Sunburn'].modifier * (SKILL_VALUES['Sunburn'] ?? 1));
+    if (fireData.hotStreakInitial != null || fireData.annihilationEnabled) {
+        fireData.initialDamageMultiplier = damageModifier;
     }
-    if(isSkillMastered('ElecTenderizer')){
-        damageModifier += SKILLS['ElecTenderizer'].masteredmodifier * (SKILL_VALUES['ElecTenderizer'] ?? 1);
-    }else if(isSkillEquipped('ElecTenderizer')){
-        damageModifier += SKILLS['ElecTenderizer'].basemodifier * (SKILL_VALUES['ElecTenderizer'] ?? 1);
-    }
-    if (fireData.hotStreakInitial != null) fireData.hotStreakBaseMultiplier = damageModifier;
     fireData.damageDistanceArray = fireData.damageDistanceArray.map(
         (damageStep) => {
             const baseDamage = damageStep.damage;
@@ -720,7 +698,7 @@ function applyLoadout(weapon, skills, attachments) {
                 damage: damage,
                 distance: damageStep.distance + rangeModifier,
                 ...(fireData.pelletPopperInitialHits != null && {
-                    pelletPopperDamagePerBonus: baseDamage * pelletPopperDamageScale,
+                    pelletPopperDamagePerBonus: baseDamage,
                 }),
             };
         }
@@ -1249,7 +1227,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
     let annihilationHits = 0;
     let hotStreakStacks = fireData.hotStreakInitial ?? 0;
     // Initial stacks and distance bonuses are already included in the displayed damage.
-    const additiveBase = (fireData.hotStreakBaseMultiplier ?? 1) * rangeMultiplier;
+    const additiveBase = (fireData.initialDamageMultiplier ?? 1) * rangeMultiplier;
     let pelletPopperState = updatePelletPopperState(
         fireData.pelletPopperInitialHits ?? 0, projectiles, 0);
 
@@ -1310,9 +1288,6 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 // not also deliver its unused pellets to the enemy's health.
                 if (remainingVisor <= visorTolerance) break;
                 continue;
-            }
-            if (enemy.displayName === 'Bulldozer' && isSkillEquipped('Sunburn')) {
-                damage /= 1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1);
             }
             const effectivePenetration = getDynamicArmorPenetration(fireData, stacks, midasStacks, breakingBonus);
             const hitsArmor = armorBlocksHit(remainingArmor, layerValue, effectivePenetration, armorTolerance);
@@ -1448,9 +1423,6 @@ function weaponShotsToKillPerShot(
     const readHit = (index) => {
         if (index % projectiles === 0) roundCrackedBonus = crackedBonus;
         let damage = damageForProjectile(index);
-        if (enemyName === 'Bulldozer' && isSkillEquipped('Sunburn')) {
-            damage /= 1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1);
-        }
         const hardCastArmorDamage = damage * baseArmorMultiplier * headshotArmorBonus;
         return { damage, hardCastArmorDamage, armorDamage: hardCastArmorDamage * smgArmorBonus };
     };
@@ -1968,20 +1940,25 @@ function populateSkills(weapon) {
         // overlay img is now provided in template (no dynamic creation needed)
         const overlay = skillLabel.querySelector('.skill-mastered-overlay');
 //skill value span
-        if ((skill === 'BreakingPoint' || skill === 'SMGenius') && !skillInput.disabled) {
+        const isShock = skill === 'ElecTenderizer' || skill === 'HighlyConductive';
+        if ((skill === 'BreakingPoint' || skill === 'SMGenius' || isShock) && !skillInput.disabled) {
             const counter = document.createElement('div');
             const isAmmo = skill === 'BreakingPoint';
-            const tooltipKey = isAmmo ? 'skills-initial-ammo' : 'skills-initial-stacks';
+            const tooltipKey = isShock ? 'skills-shock-hits' : isAmmo ? 'skills-initial-ammo' : 'skills-initial-stacks';
             counter.className = 'skill-stepper';
-            counter.id = isAmmo ? 'breaking-point-counter' : 'hot-streak-counter';
+            counter.id = isShock ? id + '-counter' : isAmmo ? 'breaking-point-counter' : 'hot-streak-counter';
             counter.hidden = true;
             addTooltipEvents(counter, () => getLocalisation(tooltipKey));
             const field = document.createElement('input');
             field.type = 'number';
-            field.min = isAmmo ? '1' : '0';
+            field.min = isAmmo || isShock ? '1' : '0';
+            if (isShock) {
+                field.max = MAX_SHOCK_GRENADE_HITS;
+                field.value = SKILL_VALUES[skill];
+            }
             field.setAttribute('aria-label', getLocalisation(tooltipKey));
             const setValue = value => {
-                SKILL_VALUES[skill] = Math.max(Number(field.min), Math.min(Number(field.max), Math.floor(value)));
+                field.value = SKILL_VALUES[skill] = Math.max(Number(field.min), Math.min(Number(field.max), Math.floor(value)));
                 updateStatsAfterChange();
             };
             field.addEventListener('change', () => setValue(field.value === '' ? (isAmmo ? Number(field.max) : 0) : field.valueAsNumber));
@@ -2005,24 +1982,11 @@ function populateSkills(weapon) {
         if (skill === 'Bullseye') {
             createSkillCounter(selectableSkill, 'Bullseye', 'Bullseye-counter', 'Bullseye-value', 'Bullseye-minus', 'Bullseye-plus', 1, 12, true);
         }
-        if (skill === 'Sunburn') {
-            createSkillCounter(selectableSkill, 'Sunburn', 'Sunburn-counter', 'Sunburn-value', 'Sunburn-minus', 'Sunburn-plus');
-        }
-        if (skill === 'ElecTenderizer') {
-            createSkillCounter(selectableSkill, 'ElecTenderizer', 'ElecTenderizer-counter', 'ElecTenderizer-value', 'ElecTenderizer-minus', 'ElecTenderizer-plus', 1, MAX_SHOCK_GRENADE_HITS);
-        }
-        if (skill === 'HighlyConductive') {
-            createSkillCounter(selectableSkill, 'HighlyConductive', 'HighlyConductive-counter', 'HighlyConductive-value', 'HighlyConductive-minus', 'HighlyConductive-plus', 1, MAX_SHOCK_GRENADE_HITS);
-        }
-        if (skill === 'HulkOut') {
-            createSkillCounter(selectableSkill, 'HulkOut', 'HulkOut-counter', 'HulkOut-value', 'HulkOut-minus', 'HulkOut-plus');
-        }
-
-
          const applyVisualState = (state) => {
              // Keep data-state on both input and label in sync (some CSS targets input[data-state])
              skillInput.dataset.state = state;
              skillLabel.dataset.state = state;
+             if (isShock && !skillInput.disabled) selectableSkill.querySelector('.skill-stepper').hidden = state === '0';
 
              // checked should be true for both basic(1) and mastered(2), false for none(0)
              skillInput.checked = state !== '0';
@@ -3049,7 +3013,28 @@ function updateWeaponStats(selectedWeapon) {
     );
 }
 
+// Resolve grenade effects once per target, before bullet impacts can trigger Cracked.
+function grenadeEffects(enemy) {
+    let armor = enemy.armor, layers = enemy.armorLayer;
+    if (enemy.displayName === 'Bulldozer') return { armor, layers, multiplier: 1 };
+    const hits = skill => isSkillEquipped(skill)
+        ? Math.min(MAX_SHOCK_GRENADE_HITS, Math.max(1, Math.floor(SKILL_VALUES[skill]))) : 0;
+    if (enemy.displayName !== 'Drone' && layers > 0) {
+        const originalLayers = layers;
+        if (isSkillEquipped('Sunburn')) layers = Math.floor(layers / 2);
+        layers = Math.max(0, layers - hits('HighlyConductive'));
+        if (layers !== originalLayers) armor *= layers / originalLayers;
+    }
+    const frag = isSkillEquipped('SoftenedUp') ? SKILLS.SoftenedUp.modifier : 0;
+    const shock = hits('ElecTenderizer') * SKILLS.ElecTenderizer.modifier;
+    return { armor, layers, multiplier: (1 + frag) * (1 + shock) };
+}
+
 function shotsToKillAtDistances(weapon, enemy, headshots) {
+    const effects = grenadeEffects(enemy);
+    const bypassArmor = enemy.displayName === 'Bulldozer' && headshots;
+    const enemyArmor = bypassArmor ? 0 : effects.armor;
+    const enemyArmorLayer = bypassArmor ? 0 : effects.layers;
     const fireData = weapon.fireData;
     const sprayAndPrayActive = isSprayAndPrayActive(fireData, enemy);
 
@@ -3083,7 +3068,7 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                 (damageStep) => damageStep.distance >= distance
             ) ?? fireData.damageDistanceArray.slice(-1)[0]
         );
-        const damage = selectedDamageStep.damage;
+        const damage = selectedDamageStep.damage * effects.multiplier;
         const usesCriticalDamage = headshots || sprayAndPrayActive;
         let multiplier = usesCriticalDamage
             ? (
@@ -3097,30 +3082,6 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
 
         if (usesCriticalDamage && isSkillEquipped('SkullTrauma')) {
             multiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
-        }
-
-        let enemyArmor = enemy.armor;
-        let enemyArmorLayer = enemy.armorLayer;
-        if (enemy.displayName == 'Bulldozer' && headshots) enemyArmor = enemyArmorLayer = 0;
-        if (
-            isSkillMastered('Sunburn') &&
-            enemy.displayName != 'Bulldozer'&&enemy.displayName != 'Drone'&&
-            enemy.armorLayer > 0
-        ){
-            let decreaselayer = Math.ceil(enemy.armorLayer/2);
-            enemyArmor -= (decreaselayer/enemy.armorLayer)*enemyArmor;
-            enemyArmorLayer -= decreaselayer;
-        }
-        if (
-            isSkillEquipped('HighlyConductive') &&
-            enemy.displayName != 'Bulldozer' && enemy.displayName != 'Drone' &&
-            enemyArmorLayer > 0
-        ) {
-            const hits = Math.min(MAX_SHOCK_GRENADE_HITS,
-                Math.max(1, Math.floor(SKILL_VALUES.HighlyConductive ?? 1)));
-            const lostLayers = Math.min(enemyArmorLayer, hits);
-            enemyArmor -= (lostLayers / enemyArmorLayer) * enemyArmor;
-            enemyArmorLayer -= lostLayers;
         }
 
 //        const shotsToKill = weaponShotsToKill(
@@ -3147,7 +3108,7 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
             ? (index, startingStacks = initialStacks, stackOffset = 0, applySharpshooter = true,
                 mixedStacks, pelletPopperBonus = getPelletPopperBonus(fireData.pelletPopperInitialHits ?? 0, projectiles)) => {
                 let shotDamage = damageWithoutSharpshooter +
-                    (selectedDamageStep.pelletPopperDamagePerBonus ?? 0) * pelletPopperBonus;
+                    (selectedDamageStep.pelletPopperDamagePerBonus ?? 0) * pelletPopperBonus * effects.multiplier;
                 if (fireData.triggerHappyEnabled) {
                     const roundIndex = Math.floor(index / projectiles);
                     // One stack per fired round; reload starts a new firing streak.
@@ -3164,15 +3125,10 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
         const headshotBonus = headshots
             ? 1 + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0)
             : 1;
-        const visorDamage = (shotDamage) => {
-            const baseDamage = isSkillEquipped('Sunburn')
-                ? shotDamage / (1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1))
-                : shotDamage;
-            return enemy.displayName === 'Bulldozer'
-                ? (baseDamage + baseDamage * multiplier * 0.2) * headshotBonus *
-                    (isSkillEquipped('SMGAdept') ? 1 + SKILLS.SMGAdept.modifier : 1)
-                : baseDamage;
-        };
+        const visorDamage = (shotDamage) => enemy.displayName === 'Bulldozer'
+            ? (shotDamage + shotDamage * multiplier * 0.2) * headshotBonus *
+                (isSkillEquipped('SMGAdept') ? 1 + SKILLS.SMGAdept.modifier : 1)
+            : shotDamage;
         if (fireData.hotStreakInitial != null || fireData.initialMissing != null || fireData.annihilationEnabled || fireData.pelletPopperInitialHits != null || (fireData.targetPracticeEnabled && (criticalHits ||
             (headshots && enemy.displayName === 'Bulldozer') || fireData.targetPracticeInitiallyActive)) ||
             (sprayAndPrayActive && !criticalHits) || (fireData.hotLeadEnabled && (criticalHits ||
