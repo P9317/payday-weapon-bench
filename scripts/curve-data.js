@@ -86,43 +86,43 @@ const CURVE_DATA = Object.freeze({
     "ViewKickRecoverySpeed": [
         {
             "point": -250,
-            "value": 1.6
+            "value": 0.4
         },
         {
             "point": -100,
-            "value": 1.5
-        },
-        {
-            "point": -50,
-            "value": 1.4
-        },
-        {
-            "point": -20,
-            "value": 1.1
-        },
-        {
-            "point": -1,
-            "value": 1.01
-        },
-        {
-            "point": 10,
-            "value": 0.9
-        },
-        {
-            "point": 30,
-            "value": 0.8
-        },
-        {
-            "point": 50,
-            "value": 0.6
-        },
-        {
-            "point": 100,
             "value": 0.5
         },
         {
+            "point": -50,
+            "value": 0.6
+        },
+        {
+            "point": -40,
+            "value": 0.8
+        },
+        {
+            "point": -20,
+            "value": 0.9
+        },
+        {
+            "point": -1,
+            "value": 0.99
+        },
+        {
+            "point": 30,
+            "value": 1.3
+        },
+        {
+            "point": 50,
+            "value": 1.4
+        },
+        {
+            "point": 100,
+            "value": 1.5
+        },
+        {
             "point": 250,
-            "value": 0.4
+            "value": 1.6
         }
     ],
     "ViewKickRecoveryDelay": [

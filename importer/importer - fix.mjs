@@ -16,6 +16,15 @@ try {
     );
 }
 
+// Dual Atlantis has no base sprite. Use its Chulak preset until a base icon is exported.
+const fallbackSprites = {
+    Dual_Atlantis: '/Game/DLCs/WPN_PRIM_Atlantis/UI/Weapons/T_UI_Icon_Preset_Dual_Atlantis_Chulak_Sprite'
+};
+
+function exportedAssetPath(reference, extension) {
+    return reference.replace(/^\/Game\//, 'PAYDAY3/Content/').split('.')[0] + extension;
+}
+
 // Manual icon overrides for weapons whose UI icon asset is not in the export.
 let weaponIconOverrides = {};
 try {
@@ -236,11 +245,62 @@ const DEFAULT_WEAPON_TIMES = {
     sprintExit: 0.150,
 };
 
-const weaponOutput = {};
+const weaponOutput = Object.create(null);
 const attachmentOutput = {};
 const weaponIdsByDataPath = new Map();
 const weaponIdsByDataName = new Map();
 const perkSlotPattern = /^perk\d*$/i;
+
+// 目录名用于读文件，站点 ID 用于索引。先规划全部 ID，避免扫描顺序决定覆盖结果。
+function assignWeaponIds(folders, previous) {
+    const groups = new Map();
+    for (const folder of folders) {
+        const key = folder.name.toLowerCase();
+        const category = path.basename(folder.parentPath);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ folder, category });
+    }
+
+    const ids = new Map();
+    const sources = new Map();
+    for (const [key, group] of groups) {
+        const oldId = Object.keys(previous).find(id => id.toLowerCase() === key);
+        const oldCategory = oldId ? previous[oldId].category?.toLowerCase() : null;
+        // 单持优先保留短 ID。即使只导出双持 Atlantis，也使用已确定的新 ID。
+        const categories = new Set(group.map(item => item.category.toLowerCase()));
+        if (oldCategory) categories.add(oldCategory);
+        if (key === 'atlantis') categories.add('smg');
+        const primary = oldCategory && oldCategory !== 'dual'
+            ? oldCategory : [...categories].sort().find(c => c !== 'dual') ?? 'dual';
+
+        for (const { folder, category } of group) {
+            const qualified = category + '_' + folder.name;
+            const prior = getPreviousWeapon(previous, qualified);
+            const usePrefix = category.toLowerCase() !== primary ||
+                (!oldId && prior?.category === category);
+            const id = usePrefix ? qualified : folder.name;
+            const index = id.toLowerCase();
+            const source = path.join(folder.parentPath, folder.name);
+            if (index === "__proto__" || sources.has(index) || (usePrefix && groups.has(index)) ||
+                (usePrefix && prior && prior.category !== category)) {
+                throw new Error(`武器 ID 冲突 ${id}: ${source} 与 ${sources.get(index) ?? qualified}，已中止导入`);
+            }
+            sources.set(index, source);
+            ids.set(folder, id);
+        }
+
+        // 旧版可能把双持数据写在短 ID 下，迁移后再合并历史天赋和图标。
+        if (oldCategory === 'dual' && primary !== 'dual') {
+            const target = 'Dual_' + oldId;
+            if (getPreviousWeapon(previous, target) || groups.has(target.toLowerCase())) {
+                throw new Error(`迁移武器 ID 失败，${target} 已存在`);
+            }
+            previous[target] = previous[oldId];
+            delete previous[oldId];
+        }
+    }
+    return ids;
+}
 
 function mergePreviousWeaponPerks(weapon, previousWeapon) {
     const slots = weapon.modularConfiguration;
@@ -1030,6 +1090,7 @@ try {
      * ============================================================
      */
 
+    const weaponIds = assignWeaponIds(weapons, previousWeapons);
     for (
         const weapon
         of weapons
@@ -1040,6 +1101,7 @@ try {
          * 只记录错误并继续处理下一个武器。
          */
 
+        const weaponId = weaponIds.get(weapon);
         try {
 
         /*
@@ -1140,7 +1202,7 @@ try {
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 找不到 DA_WeaponData，跳过`
+                `[WARNING] ${weaponId} 找不到 DA_WeaponData，跳过`
             );
 
             continue;
@@ -1166,11 +1228,11 @@ try {
 
             )[0].Properties;
 
-        weaponIdsByDataPath.set(normaliseDataPath(weaponDataPath), weapon.name);
+        weaponIdsByDataPath.set(normaliseDataPath(weaponDataPath), weaponId);
         const dataName = path.basename(weaponDataFileName, '.json');
         // Names are a fallback only when the preset does not include an ObjectPath.
         weaponIdsByDataName.set(dataName, weaponIdsByDataName.has(dataName)
-            ? null : weapon.name);
+            ? null : weaponId);
 
 
         /*
@@ -1187,93 +1249,20 @@ try {
          */
 
         let iconData = null;
-
-        try {
-
-            const iconDataPath =
-                weaponData
-                    .DisplayIcon
-                    .AssetPathName
-
-                    .replace(
-                        '/Game',
-                        'PAYDAY3/Content'
-                    )
-
-                    .split('.')[0]
-
-                +
-
-                '.json';
-
-
-            const iconDataFile =
-                JSON.parse(
-
-                    await fs.readFile(
-                        iconDataPath,
-                        'utf8'
-                    )
-
-                );
-
-
-            iconData =
-                iconDataFile[1]
-
-                    ? iconDataFile[1]
-                        .Properties
-
-                    : iconDataFile[0]
-                        .Properties;
-
+        const sprite = weaponData.DisplayIcon?.AssetPathName ||
+            (weaponIconOverrides[weaponId]?.source ? null : fallbackSprites[weaponId]);
+        if (sprite) {
+            try {
+                const exports = JSON.parse(await fs.readFile(exportedAssetPath(sprite, '.json'), 'utf8'));
+                iconData = exports.find(item => item.Properties?.BakedSourceTexture?.ObjectPath)?.Properties;
+            } catch (err) {
+                console.warn(`[WARNING] ${weaponId} 图标数据无法读取: ${err.message}`);
+            }
         }
 
-        catch (err) {
-
-            console.warn(
-                `[WARNING] ${weapon.name} 图标数据无法读取: ${err.message}`
-            );
-
-        }
-
-
-        const sourceTexturePath =
-            iconData
-                ?.BakedSourceTexture
-                ?.ObjectPath;
-
-
-        let iconName =
-            sourceTexturePath ?
-
-                path
-                    .basename(
-                        sourceTexturePath
-                    )
-                    .replace(
-                        '.0',
-                        '.png'
-                    )
-
-                :
-
-                null;
-
-
-        let iconFile =
-            sourceTexturePath ?
-
-                sourceTexturePath
-                    .replace(
-                        '.0',
-                        '.png'
-                    )
-
-                :
-
-                null;
-
+        const sourceTexturePath = iconData?.BakedSourceTexture?.ObjectPath;
+        let iconFile = sourceTexturePath ? exportedAssetPath(sourceTexturePath, '.png') : null;
+        let iconName = iconFile ? path.basename(iconFile) : null;
 
         let iconOffset = {
 
@@ -1309,14 +1298,14 @@ try {
 
             const iconOverride =
                 weaponIconOverrides[
-                    weapon.name
+                    weaponId
                 ];
 
 
             const previousIcon =
                 getPreviousWeapon(
                     previousWeapons,
-                    weapon.name
+                    weaponId
                 )
                 ?.displayIcon;
 
@@ -1359,7 +1348,7 @@ try {
 
 
                 console.log(
-                    `[Icon] ${weapon.name} 使用 icon-overrides.json: ${iconName} @ ${iconOffset.x},${iconOffset.y}`
+                    `[Icon] ${weaponId} 使用 icon-overrides.json: ${iconName} @ ${iconOffset.x},${iconOffset.y}`
                 );
 
             }
@@ -1401,7 +1390,7 @@ try {
 
 
                 console.log(
-                    `[Icon] ${weapon.name} 沿用旧图标: ${iconName}`
+                    `[Icon] ${weaponId} 沿用旧图标: ${iconName}`
                 );
 
             }
@@ -1409,7 +1398,7 @@ try {
             else {
 
                 console.warn(
-                    `[WARNING] ${weapon.name} 没有导出图标，旧数据里也没有，武器将不含图标`
+                    `[WARNING] ${weaponId} 没有导出图标，旧数据里也没有，武器将不含图标`
                 );
 
             }
@@ -1437,7 +1426,7 @@ try {
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 找不到 DA_FireData，跳过`
+                `[WARNING] ${weaponId} 找不到 DA_FireData，跳过`
             );
 
             continue;
@@ -1484,7 +1473,7 @@ try {
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 找不到 DA_SpreadData，跳过`
+                `[WARNING] ${weaponId} 找不到 DA_SpreadData，跳过`
             );
 
             continue;
@@ -1531,7 +1520,7 @@ try {
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 找不到 DA_RecoilData，跳过`
+                `[WARNING] ${weaponId} 找不到 DA_RecoilData，跳过`
             );
 
             continue;
@@ -1598,7 +1587,7 @@ try {
             ) {
 
                 console.warn(
-                    `[WARNING] ${weapon.name} 存在无法解析的配件槽`
+                    `[WARNING] ${weaponId} 存在无法解析的配件槽`
                 );
 
                 continue;
@@ -1616,7 +1605,7 @@ try {
             ) {
 
                 console.warn(
-                    `[WARNING] ${weapon.name} 存在无法解析的 SLOT`
+                    `[WARNING] ${weaponId} 存在无法解析的 SLOT`
                 );
 
                 continue;
@@ -1809,7 +1798,7 @@ try {
              */
 
             console.log(
-                `[WeaponParts] ${weapon.name} / ${slot}`
+                `[WeaponParts] ${weaponId} / ${slot}`
             );
 
 
@@ -1847,12 +1836,12 @@ try {
 const DLC =
     resolveWeaponDlc(
         weapon.parentPath,
-        weapon.name
+        weaponId
     );
 
 
 console.log(
-    `[DLC] ${weapon.name} -> ${DLC ?? 'Base / Free'}`
+    `[DLC] ${weaponId} -> ${DLC ?? 'Base / Free'}`
 );
 
 
@@ -1875,7 +1864,7 @@ console.log(
          */
 
         console.log(
-            `\n[Weapon] ${weapon.name}`
+            `\n[Weapon] ${weaponId}`
         );
 
 
@@ -1884,7 +1873,7 @@ console.log(
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 缺少 DisplayName`
+                `[WARNING] ${weaponId} 缺少 DisplayName`
             );
 
         }
@@ -1895,7 +1884,7 @@ console.log(
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 缺少 TypeClassText`
+                `[WARNING] ${weaponId} 缺少 TypeClassText`
             );
 
         }
@@ -2026,7 +2015,7 @@ console.log(
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 无法确定武器类型`
+                `[WARNING] ${weaponId} 无法确定武器类型`
             );
 
 
@@ -2077,7 +2066,7 @@ console.log(
         ) {
 
             console.warn(
-                `[WARNING] ${weapon.name} 的武器类型 "${weaponClass}" 站点暂不支持，已跳过。`
+                `[WARNING] ${weaponId} 的武器类型 "${weaponClass}" 站点暂不支持，已跳过。`
                 +
                 '如需导入，请把该类型同时加入 importer 的 KNOWN_WEAPON_CLASSES 和 scripts/app.js 的 weaponClasses。'
             );
@@ -2088,7 +2077,7 @@ console.log(
 
 
         console.log(
-            `[Weapon] ${weapon.name} -> ${weaponClass}`
+            `[Weapon] ${weaponId} -> ${weaponClass}`
         );
 
 
@@ -2099,8 +2088,12 @@ console.log(
          */
 
         weaponOutput[
-            weapon.name
+            weaponId
         ] = {
+            // 缺少标签容器的旧导出记为 null，保留完整特性标签并排除 UI.Hidden 等无关项。
+            traits: Array.isArray(weaponData.ContextTagContainer)
+                ? weaponData.ContextTagContainer.filter(tag => typeof tag === 'string' && tag.startsWith('Weapon.Trait.'))
+                : null,
 
 
             /*
@@ -2123,7 +2116,7 @@ console.log(
 
                 ??
 
-                weapon.name,
+                weaponId,
 
 
             class:
@@ -2778,8 +2771,8 @@ console.log(
 
         try {
 
-            if (iconFile) {
-
+            // 部分导出只含 Sprite JSON，站点已有对应图集时直接复用。
+            if (iconFile && !(await fs.stat(`../images/${iconName}`).catch(() => null))?.isFile()) {
                 await fs.copyFile(
 
                     iconFile,
@@ -2810,7 +2803,7 @@ console.log(
             ) {
 
                 console.warn(
-                    `[WARNING] ${weapon.name} 图标复制失败，页面上这张图会缺失: ${iconFile} -> ${iconName}: ${err.message}`
+                    `[WARNING] ${weaponId} 图标复制失败，页面上这张图会缺失: ${iconFile} -> ${iconName}: ${err.message}`
                 );
 
             }
@@ -2826,7 +2819,7 @@ console.log(
              * 记录后继续导入下一个武器。
              */
 
-            recordFailure(`[Weapon] ${weapon.name}`, error);
+            recordFailure(`[Weapon] ${weaponId}`, error);
 
         }
 
@@ -2991,7 +2984,7 @@ console.log(
                     'utf8'
                 )
 
-            )[0].Properties;
+            )[0].Properties ?? {}; // 部分默认配件没有覆盖属性。
 
 
         /*
