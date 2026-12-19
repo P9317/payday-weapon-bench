@@ -182,6 +182,7 @@ body {
     scale: 80%;
 
     background: var(--image-url) var(--image-x-offset) var(--image-y-offset) no-repeat;
+    background-size: var(--weapon-icon-size, auto);
 
     pointer-events: none;
 
@@ -335,6 +336,7 @@ h1 {
 }
 
 #weapon-name h3 {
+    white-space: nowrap;
     position: absolute;
     top: -0.5em;
 

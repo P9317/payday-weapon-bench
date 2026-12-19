@@ -1,5 +1,8 @@
 const WEAPON_DATA = Object.freeze({
     "A114": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "SA A144",
         "class": "Marksman",
         "category": "Marksman",
@@ -15,29 +18,21 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 92,
-                    "distance": 1000
-                },
-                {
-                    "damage": 90,
-                    "distance": 2000
+                    "distance": 1500
                 },
                 {
                     "damage": 88,
-                    "distance": 2500
+                    "distance": 3000
                 },
                 {
                     "damage": 80,
-                    "distance": 3000
+                    "distance": 5000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
                     "multiplier": 2.5,
                     "distance": 2000
-                },
-                {
-                    "multiplier": 2.2,
-                    "distance": 2500
                 },
                 {
                     "multiplier": 2.2,
@@ -93,80 +88,80 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.12,
                 "recoilPattern": [
                     {
-                        "x": 0.2,
-                        "y": 3.6
+                        "x": 0.14,
+                        "y": 2.52
                     },
                     {
-                        "x": -0.1,
-                        "y": 6.9
+                        "x": -0.07,
+                        "y": 4.83
                     },
                     {
-                        "x": 0.3,
-                        "y": 9.6
+                        "x": 0.21000001,
+                        "y": 6.7200003
                     },
                     {
-                        "x": 0.7,
-                        "y": 10.829999
+                        "x": 0.48999998,
+                        "y": 7.5809994
                     },
                     {
-                        "x": 0.8,
-                        "y": 14.700001
+                        "x": 0.56,
+                        "y": 10.29
                     },
                     {
-                        "x": 1.1,
-                        "y": 17.400002
+                        "x": 0.77,
+                        "y": 12.180001
                     },
                     {
-                        "x": 0.8,
-                        "y": 19.5
+                        "x": 0.56,
+                        "y": 13.65
                     },
                     {
-                        "x": 1.05,
-                        "y": 21.900002
+                        "x": 0.73499995,
+                        "y": 15.330001
                     },
                     {
-                        "x": 0.75,
-                        "y": 23.700003
+                        "x": 0.525,
+                        "y": 16.590002
                     },
                     {
-                        "x": 0.85,
-                        "y": 26.699999
+                        "x": 0.595,
+                        "y": 18.689999
                     },
                     {
-                        "x": 0.5,
-                        "y": 27.599998
+                        "x": 0.35,
+                        "y": 19.319998
                     },
                     {
-                        "x": 0.3,
-                        "y": 30.900002
+                        "x": 0.21000001,
+                        "y": 21.630001
                     },
                     {
-                        "x": -0.05,
-                        "y": 30
+                        "x": -0.035,
+                        "y": 21
                     },
                     {
-                        "x": -0.25,
-                        "y": 32.4
+                        "x": -0.175,
+                        "y": 22.68
                     },
                     {
-                        "x": -0.55,
-                        "y": 32.1
+                        "x": -0.385,
+                        "y": 22.47
                     },
                     {
-                        "x": -0.55,
-                        "y": 35.699997
+                        "x": -0.385,
+                        "y": 24.989998
                     },
                     {
-                        "x": -0.9,
-                        "y": 36
+                        "x": -0.63,
+                        "y": 25.199999
                     },
                     {
-                        "x": -0.9,
-                        "y": 38.1
+                        "x": -0.63,
+                        "y": 26.669998
                     },
                     {
-                        "x": -1.1,
-                        "y": 41.1
+                        "x": -0.77,
+                        "y": 28.769999
                     }
                 ],
                 "resetTime": 0.2,
@@ -329,6 +324,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.6666665
     },
     "ATK7": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "ATK-7",
         "class": "SMG",
         "category": "SMG",
@@ -343,8 +341,8 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 79.2,
-                    "distance": 200
+                    "damage": 107,
+                    "distance": 1000
                 },
                 {
                     "damage": 79.2,
@@ -352,25 +350,21 @@ const WEAPON_DATA = Object.freeze({
                 },
                 {
                     "damage": 38,
-                    "distance": 2500
-                },
-                {
-                    "damage": 28,
-                    "distance": 3000
+                    "distance": 4000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 1.25,
-                    "distance": 1500
+                    "multiplier": 1.7,
+                    "distance": 1000
                 },
                 {
-                    "multiplier": 1.1,
+                    "multiplier": 1.25,
                     "distance": 2500
                 },
                 {
                     "multiplier": 1,
-                    "distance": 3000
+                    "distance": 4000
                 }
             ],
             "ammoLoaded": 30,
@@ -423,67 +417,67 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.05,
                 "recoilPattern": [
                     {
-                        "x": 0.089999996,
-                        "y": 0.089999996
+                        "x": 0.09,
+                        "y": 0.09
                     },
                     {
-                        "x": 0.1875,
-                        "y": 0.3501
+                        "x": -0.058,
+                        "y": 0.35
                     },
                     {
-                        "x": 0.22500001,
-                        "y": 0.71999997
+                        "x": -0.006,
+                        "y": 0.72
                     },
                     {
-                        "x": 0.45000002,
+                        "x": 0.167,
                         "y": 0.99
                     },
                     {
-                        "x": 0.585,
-                        "y": 1.4399999
+                        "x": 0.187,
+                        "y": 1.44
                     },
                     {
-                        "x": 0.90000004,
-                        "y": 1.4399999
+                        "x": 0.425,
+                        "y": 1.647
                     },
                     {
-                        "x": 0.99,
+                        "x": 0.447,
                         "y": 1.89
                     },
                     {
-                        "x": 1.0649999,
+                        "x": 0.26,
                         "y": 2.16
                     },
                     {
-                        "x": 0.945,
+                        "x": 0.174,
                         "y": 2.43
                     },
                     {
-                        "x": 0.90000004,
+                        "x": 0.382,
                         "y": 2.79
                     },
                     {
-                        "x": 0.81000006,
-                        "y": 2.9250002
+                        "x": 0.689,
+                        "y": 2.925
                     },
                     {
-                        "x": 0.54,
-                        "y": 3.2400002
+                        "x": 0.78,
+                        "y": 3.24
                     },
                     {
-                        "x": 0.54,
-                        "y": 3.6000001
+                        "x": 0.961,
+                        "y": 3.6
                     },
                     {
-                        "x": 0.6,
+                        "x": 1.253,
                         "y": 3.87
                     },
                     {
-                        "x": 0.63,
+                        "x": 1.389,
                         "y": 4.23
                     },
                     {
-                        "x": 0.945,
+                        "x": 1.382,
                         "y": 4.5
                     }
                 ],
@@ -628,7 +622,343 @@ const WEAPON_DATA = Object.freeze({
         "reloadTime": 2.1666665,
         "reloadEmptyTime": 2.3333335
     },
+    "Atlantis": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
+        "displayName": "Atlantis S90",
+        "class": "SMG",
+        "category": "SMG",
+        "dlc": null,
+        "displayIcon": {
+            "offset": {
+                "x": 0,
+                "y": 0
+            },
+            "source": "T_UI_Icon_WeaponData_SMG_Atlantis.png"
+        },
+        "fireData": {
+            "damageDistanceArray": [
+                {
+                    "damage": 74,
+                    "distance": 1000
+                },
+                {
+                    "damage": 53,
+                    "distance": 2000
+                },
+                {
+                    "damage": 31,
+                    "distance": 10000
+                }
+            ],
+            "criticalDamageMultiplierDistanceArray": [
+                {
+                    "multiplier": 1.8,
+                    "distance": 2000
+                },
+                {
+                    "multiplier": 1.35,
+                    "distance": 4000
+                },
+                {
+                    "multiplier": 1.15,
+                    "distance": 10000
+                }
+            ],
+            "ammoLoaded": 50,
+            "ammoInventory": 250,
+            "ammoInventoryMax": 450,
+            "ammoPickup": {
+                "min": 6,
+                "max": 12
+            },
+            "fireType": "Auto",
+            "armorPenetration": 2,
+            "roundsPerMinute": 950
+        },
+        "spreadData": {
+            "increase": 0.33,
+            "resetTime": 0.3,
+            "decayRate": 0,
+            "cap": 5,
+            "stanceMultipliers": {
+                "stand": {},
+                "standMove": {
+                    "spread": 1.2,
+                    "start": 1.15,
+                    "cap": 1.05,
+                    "increment": 1.1
+                },
+                "crouch": {
+                    "spread": 0.5,
+                    "cap": 1.75
+                },
+                "crouchMove": {
+                    "spread": 0.75
+                },
+                "target": {
+                    "spread": 0
+                },
+                "targetMove": {
+                    "spread": 0.15,
+                    "start": 0.33
+                }
+            },
+            "radiusMultipliers": {}
+        },
+        "recoilData": {
+            "viewKick": {
+                "deflectSpeed": 40,
+                "recoverSpeed": 30,
+                "recoverWaitTime": 0.075,
+                "recoilPattern": [
+                    {
+                        "x": 0.15,
+                        "y": 0.1
+                    },
+                    {
+                        "x": 0.2,
+                        "y": 0.7
+                    },
+                    {
+                        "x": 0.25,
+                        "y": 1.2
+                    },
+                    {
+                        "x": 0.3,
+                        "y": 1.5
+                    },
+                    {
+                        "x": 0.25,
+                        "y": 1.765
+                    },
+                    {
+                        "x": 0.45,
+                        "y": 2
+                    },
+                    {
+                        "x": 0.8,
+                        "y": 2.35
+                    },
+                    {
+                        "x": 1,
+                        "y": 2.75
+                    },
+                    {
+                        "x": 0.9,
+                        "y": 3
+                    },
+                    {
+                        "x": 1.1,
+                        "y": 3.33
+                    },
+                    {
+                        "x": 1.3,
+                        "y": 3.7
+                    },
+                    {
+                        "x": 1,
+                        "y": 4.3
+                    },
+                    {
+                        "x": 0.9,
+                        "y": 4.5
+                    },
+                    {
+                        "x": 0.65,
+                        "y": 5
+                    },
+                    {
+                        "x": 0.4,
+                        "y": 5.4
+                    },
+                    {
+                        "x": 0.25,
+                        "y": 5.8
+                    },
+                    {
+                        "x": 0.3,
+                        "y": 6.5
+                    },
+                    {
+                        "x": 0.5,
+                        "y": 7
+                    },
+                    {
+                        "x": 0.8,
+                        "y": 7.7
+                    },
+                    {
+                        "x": 0.75,
+                        "y": 8.2
+                    },
+                    {
+                        "x": 0.65,
+                        "y": 8.6
+                    },
+                    {
+                        "x": 0.9,
+                        "y": 9
+                    },
+                    {
+                        "x": 1.2,
+                        "y": 9.2
+                    },
+                    {
+                        "x": 1,
+                        "y": 10
+                    },
+                    {
+                        "x": 0.8,
+                        "y": 10.6
+                    },
+                    {
+                        "x": 1.1,
+                        "y": 11
+                    },
+                    {
+                        "x": 1.5,
+                        "y": 11.5
+                    },
+                    {
+                        "x": 1.2,
+                        "y": 12.1
+                    },
+                    {
+                        "x": 0.85,
+                        "y": 12.5
+                    },
+                    {
+                        "x": 0.7,
+                        "y": 13.1
+                    }
+                ],
+                "resetTime": 0.2,
+                "loopStart": 20,
+                "initialNum": 5,
+                "hipfireMultiplier": 1.75
+            },
+            "gunKick": {
+                "deflectSpeed": 50,
+                "recoverSpeed": 2.5,
+                "verticalTop": {
+                    "min": 0.05,
+                    "max": 0.15
+                },
+                "verticalBottom": {
+                    "min": 0.075,
+                    "max": 0.15
+                },
+                "verticalMultiplier": {
+                    "start": 0
+                },
+                "horizontalRight": {
+                    "min": 0.15,
+                    "max": 0.75
+                },
+                "horizontalLeft": {
+                    "min": 0.15,
+                    "max": 0.75
+                },
+                "horizontalMultiplier": {
+                    "start": 0,
+                    "threshold": 1.35
+                }
+            }
+        },
+        "modularConfiguration": {
+            "body": {
+                "defaultPart": "Atlantis_Body_Standard",
+                "uniqueParts": []
+            },
+            "barrel": {
+                "defaultPart": "Atlantis_Barrel_Standard",
+                "uniqueParts": [
+                    "Atlantis_Barrel_Short",
+                    "Atlantis_Barrel_Long"
+                ]
+            },
+            "barrelExtension": {
+                "defaultPart": "Atlantis_BarrelExtension_Standard",
+                "uniqueParts": [
+                    "BarrelExt_SnubSilencer",
+                    "BarrelExt_ObeliskSilencer",
+                    "BarrelExt_CompactComp",
+                    "BarrelExt_SkeletonizedComp",
+                    "BarrelExt_PartedComp",
+                    "BarrelExt_WhisperWrap",
+                    "BarrelExt_IDM2",
+                    "BarrelExt_CratedMuzzle"
+                ]
+            },
+            "mag": {
+                "defaultPart": "Atlantis_Mag_Standard",
+                "uniqueParts": [
+                    "Atlantis_Mag_Quick",
+                    "Atlantis_Mag_Compact"
+                ]
+            },
+            "chargingHandle": {
+                "defaultPart": "Atlantis_Charginghandle_Standard",
+                "uniqueParts": []
+            },
+            "sight": {
+                "defaultPart": "Atlantis_RearSight_Standard",
+                "uniqueParts": [
+                    "Sight_Slate",
+                    "Sight_Box",
+                    "Sight_LED",
+                    "Sight_Snapshot",
+                    "Sight_LucidRDS",
+                    "Sight_ClassicRDS",
+                    "Sight_Compact",
+                    "Sight_Sheath",
+                    "Sight_Projection",
+                    "Sight_LightHolographic",
+                    "Sight_SquareClaim",
+                    "Sight_Seymour"
+                ]
+            },
+            "grip": {
+                "defaultPart": "Atlantis_Grip_Standard",
+                "uniqueParts": [
+                    "Atlantis_Grip_Friction",
+                    "Atlantis_Grip_Grained",
+                    "Atlantis_Grip_Ribbed"
+                ]
+            },
+            "stock": {
+                "defaultPart": "Atlantis_Stock_Standard",
+                "uniqueParts": [
+                    "Atlantis_Stock_Sling",
+                    "Atlantis_Stock_Padded",
+                    "Atlantis_Stock_Extended"
+                ]
+            },
+            "perk1": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "Perk_Vampire",
+                    "Perk_Runner",
+                    "Perk_Glass"
+                ]
+            },
+            "sightMount": {
+                "defaultPart": "Atlantis_SightMount_Standard",
+                "uniqueParts": []
+            }
+        },
+        "equipTime": 0.37497592,
+        "unequipTime": 0.56665,
+        "sprintExitTime": 0.19951761,
+        "reloadTime": 2.1270938,
+        "reloadEmptyTime": 2.6657174
+    },
     "Bison": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Sforza Bison",
         "class": "Revolver",
         "category": "Revolver",
@@ -870,6 +1200,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 3.1666665
     },
     "CAR4": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "CAR-4",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -885,14 +1218,10 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 90,
-                    "distance": 200
-                },
-                {
-                    "damage": 90,
                     "distance": 1500
                 },
                 {
-                    "damage": 85,
+                    "damage": 87,
                     "distance": 2500
                 },
                 {
@@ -1200,6 +1529,10 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Veteran",
                     "Perk_Nomad"
                 ]
+            },
+            "tech": {
+                "defaultPart": null,
+                "uniqueParts": []
             }
         },
         "equipTime": 0.40000004,
@@ -1209,6 +1542,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.6666667
     },
     "Castigo44": {
+        "traits": [
+            "Weapon.Trait.Cannon"
+        ],
         "displayName": "J&M Castigo 44",
         "class": "Revolver",
         "category": "Revolver",
@@ -1224,10 +1560,6 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 160.1,
-                    "distance": 700
-                },
-                {
-                    "damage": 160.1,
                     "distance": 1500
                 },
                 {
@@ -1241,15 +1573,15 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 4,
+                    "multiplier": 5,
                     "distance": 1500
                 },
                 {
-                    "multiplier": 3.2,
+                    "multiplier": 4,
                     "distance": 2000
                 },
                 {
-                    "multiplier": 2.4,
+                    "multiplier": 3,
                     "distance": 2500
                 }
             ],
@@ -1260,7 +1592,7 @@ const WEAPON_DATA = Object.freeze({
                 "min": 2,
                 "max": 3
             },
-            "armorPenetration": 2,
+            "armorPenetration": 3,
             "roundsPerMinute": 300
         },
         "spreadData": {
@@ -1482,6 +1814,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.4999998
     },
     "Commando": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Ziv Commando",
         "class": "SMG",
         "category": "SMG",
@@ -1496,7 +1831,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 60,
+                    "damage": 81,
                     "distance": 1000
                 },
                 {
@@ -1514,16 +1849,16 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
+                    "multiplier": 1.7,
+                    "distance": 1000
+                },
+                {
                     "multiplier": 1.3,
-                    "distance": 2000
+                    "distance": 2500
                 },
                 {
                     "multiplier": 1.15,
-                    "distance": 3000
-                },
-                {
-                    "multiplier": 1,
-                    "distance": 3500
+                    "distance": 4000
                 }
             ],
             "ammoLoaded": 25,
@@ -1795,6 +2130,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.8333334
     },
     "Compact7": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "SG Compact-7",
         "class": "SMG",
         "category": "SMG",
@@ -1809,8 +2147,8 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 59.2,
-                    "distance": 1000
+                    "damage": 80,
+                    "distance": 1500
                 },
                 {
                     "damage": 59.2,
@@ -1818,21 +2156,17 @@ const WEAPON_DATA = Object.freeze({
                 },
                 {
                     "damage": 38,
-                    "distance": 3000
-                },
-                {
-                    "damage": 32,
                     "distance": 4000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 1.2,
-                    "distance": 2000
+                    "multiplier": 1.9,
+                    "distance": 1500
                 },
                 {
-                    "multiplier": 1.1,
-                    "distance": 3000
+                    "multiplier": 1.4,
+                    "distance": 2500
                 },
                 {
                     "multiplier": 1,
@@ -2106,7 +2440,328 @@ const WEAPON_DATA = Object.freeze({
         "reloadTime": 1.9000001,
         "reloadEmptyTime": 1.9945579
     },
+    "Dual_Atlantis": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
+        "displayName": "Dual Atlantis",
+        "class": "SMG",
+        "category": "Dual",
+        "dlc": null,
+        "displayIcon": {
+            "offset": {
+                "x": 0,
+                "y": 0
+            },
+            "source": "T_UI_Icon_Preset_Dual_Atlantis_Chulak.png"
+        },
+        "fireData": {
+            "damageDistanceArray": [
+                {
+                    "damage": 54.85,
+                    "distance": 1000
+                },
+                {
+                    "damage": 45,
+                    "distance": 2000
+                },
+                {
+                    "damage": 31,
+                    "distance": 10000
+                }
+            ],
+            "criticalDamageMultiplierDistanceArray": [
+                {
+                    "multiplier": 1.65,
+                    "distance": 2000
+                },
+                {
+                    "multiplier": 1.35,
+                    "distance": 4000
+                },
+                {
+                    "multiplier": 1.15,
+                    "distance": 10000
+                }
+            ],
+            "ammoLoaded": 100,
+            "ammoInventory": 200,
+            "ammoInventoryMax": 300,
+            "ammoPickup": {
+                "min": 8,
+                "max": 15
+            },
+            "fireType": "Auto",
+            "armorPenetration": 2,
+            "roundsPerMinute": 950
+        },
+        "spreadData": {
+            "start": 2,
+            "increase": 0.33,
+            "decayRate": 0,
+            "cap": 5,
+            "stanceMultipliers": {
+                "stand": {},
+                "standMove": {
+                    "spread": 1.2,
+                    "start": 1.15,
+                    "cap": 1.05,
+                    "increment": 1.1
+                },
+                "crouch": {
+                    "spread": 0.5,
+                    "cap": 1.75
+                },
+                "crouchMove": {
+                    "spread": 0.75
+                },
+                "target": {
+                    "spread": 0.15,
+                    "cap": 1.5
+                },
+                "targetMove": {
+                    "spread": 0.25,
+                    "cap": 1.5
+                }
+            },
+            "radiusMultipliers": {}
+        },
+        "recoilData": {
+            "viewKick": {
+                "deflectSpeed": 40,
+                "recoverSpeed": 30,
+                "recoverWaitTime": 0.075,
+                "recoilPattern": [
+                    {
+                        "x": 0.075,
+                        "y": 0.05
+                    },
+                    {
+                        "x": 0.1,
+                        "y": 0.35
+                    },
+                    {
+                        "x": 0.125,
+                        "y": 0.6
+                    },
+                    {
+                        "x": 0.15,
+                        "y": 0.75
+                    },
+                    {
+                        "x": 0.125,
+                        "y": 0.8825
+                    },
+                    {
+                        "x": 0.225,
+                        "y": 1
+                    },
+                    {
+                        "x": 0.4,
+                        "y": 1.175
+                    },
+                    {
+                        "x": 0.5,
+                        "y": 1.375
+                    },
+                    {
+                        "x": 0.45,
+                        "y": 1.5
+                    },
+                    {
+                        "x": 0.55,
+                        "y": 1.665
+                    },
+                    {
+                        "x": 0.65,
+                        "y": 1.85
+                    },
+                    {
+                        "x": 0.5,
+                        "y": 2.15
+                    },
+                    {
+                        "x": 0.45,
+                        "y": 2.25
+                    },
+                    {
+                        "x": 0.325,
+                        "y": 2.5
+                    },
+                    {
+                        "x": 0.2,
+                        "y": 2.7
+                    },
+                    {
+                        "x": 0.125,
+                        "y": 2.9
+                    },
+                    {
+                        "x": 0.15,
+                        "y": 3.25
+                    },
+                    {
+                        "x": 0.25,
+                        "y": 3.5
+                    },
+                    {
+                        "x": 0.4,
+                        "y": 3.85
+                    },
+                    {
+                        "x": 0.375,
+                        "y": 4.1
+                    },
+                    {
+                        "x": 0.325,
+                        "y": 4.3
+                    },
+                    {
+                        "x": 0.45,
+                        "y": 4.5
+                    },
+                    {
+                        "x": 0.6,
+                        "y": 4.6
+                    },
+                    {
+                        "x": 0.5,
+                        "y": 5
+                    },
+                    {
+                        "x": 0.4,
+                        "y": 5.3
+                    },
+                    {
+                        "x": 0.55,
+                        "y": 5.5
+                    },
+                    {
+                        "x": 0.75,
+                        "y": 5.75
+                    },
+                    {
+                        "x": 0.6,
+                        "y": 6.05
+                    },
+                    {
+                        "x": 0.425,
+                        "y": 6.25
+                    },
+                    {
+                        "x": 0.35,
+                        "y": 6.55
+                    }
+                ],
+                "resetTime": 0.2,
+                "loopStart": 20,
+                "initialNum": 5,
+                "hipfireMultiplier": 1.75
+            },
+            "gunKick": {
+                "deflectSpeed": 50,
+                "recoverSpeed": 2.5,
+                "verticalTop": {
+                    "min": 0.05,
+                    "max": 0.15
+                },
+                "verticalBottom": {
+                    "min": 0.075,
+                    "max": 0.15
+                },
+                "verticalMultiplier": {
+                    "start": 0
+                },
+                "horizontalRight": {
+                    "min": 0.15,
+                    "max": 0.75
+                },
+                "horizontalLeft": {
+                    "min": 0.15,
+                    "max": 0.75
+                },
+                "horizontalMultiplier": {
+                    "start": 0,
+                    "threshold": 1.35
+                }
+            }
+        },
+        "modularConfiguration": {
+            "body": {
+                "defaultPart": "Atlantis_Body_Standard",
+                "uniqueParts": []
+            },
+            "barrel": {
+                "defaultPart": "Atlantis_Barrel_Standard",
+                "uniqueParts": [
+                    "Atlantis_Barrel_Short",
+                    "Atlantis_Barrel_Long"
+                ]
+            },
+            "barrelExtension": {
+                "defaultPart": "Atlantis_BarrelExtension_Standard",
+                "uniqueParts": [
+                    "BarrelExt_SnubSilencer",
+                    "BarrelExt_ObeliskSilencer",
+                    "BarrelExt_CompactComp",
+                    "BarrelExt_SkeletonizedComp",
+                    "BarrelExt_PartedComp",
+                    "BarrelExt_WhisperWrap",
+                    "BarrelExt_IDM2",
+                    "BarrelExt_CratedMuzzle"
+                ]
+            },
+            "mag": {
+                "defaultPart": "Dual_Atlantis_Mag_Standard",
+                "uniqueParts": [
+                    "Dual_Atlantis_Mag_Quick",
+                    "Dual_Atlantis_Mag_Compact"
+                ]
+            },
+            "chargingHandle": {
+                "defaultPart": "Atlantis_Charginghandle_Standard",
+                "uniqueParts": []
+            },
+            "sight": {
+                "defaultPart": "Atlantis_RearSight_Standard",
+                "uniqueParts": []
+            },
+            "grip": {
+                "defaultPart": "Atlantis_Grip_Standard",
+                "uniqueParts": [
+                    "Atlantis_Grip_Friction",
+                    "Atlantis_Grip_Grained",
+                    "Atlantis_Grip_Ribbed"
+                ]
+            },
+            "stock": {
+                "defaultPart": "Atlantis_Stock_Standard",
+                "uniqueParts": [
+                    "Atlantis_Stock_Sling",
+                    "Atlantis_Stock_Padded",
+                    "Atlantis_Stock_Extended"
+                ]
+            },
+            "perk1": {
+                "defaultPart": null,
+                "uniqueParts": [
+                    "Perk_Vampire",
+                    "Perk_Runner",
+                    "Perk_Glass",
+                    "Perk_Chulak"
+                ]
+            }
+        },
+        "equipTime": 0.9,
+        "unequipTime": 0.6666667,
+        "sprintExitTime": 0.28401795,
+        "reloadTime": 4.3333335,
+        "reloadEmptyTime": 4.6890492
+    },
     "FIK22": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "FIK 22 TLR",
         "class": "Marksman",
         "category": "Marksman",
@@ -2122,10 +2777,6 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 54,
-                    "distance": 900
-                },
-                {
-                    "damage": 54,
                     "distance": 2000
                 },
                 {
@@ -2139,15 +2790,15 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 3.8,
-                    "distance": 2000
-                },
-                {
-                    "multiplier": 4.2,
+                    "multiplier": 4.8,
                     "distance": 2500
                 },
                 {
-                    "multiplier": 4.76,
+                    "multiplier": 4.2,
+                    "distance": 3000
+                },
+                {
+                    "multiplier": 3.2,
                     "distance": 3000
                 }
             ],
@@ -2430,6 +3081,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.666667
     },
     "GarstiniViper": {
+        "traits": [
+            "Weapon.Trait.Cannon"
+        ],
         "displayName": "Garstini Viper .50AE",
         "class": "Pistol",
         "category": "Pistol",
@@ -2445,10 +3099,6 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 137,
-                    "distance": 1000
-                },
-                {
-                    "damage": 137,
                     "distance": 1500
                 },
                 {
@@ -2457,21 +3107,21 @@ const WEAPON_DATA = Object.freeze({
                 },
                 {
                     "damage": 80,
-                    "distance": 2600
+                    "distance": 2500
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 7,
-                    "distance": 1000
+                    "multiplier": 4,
+                    "distance": 1500
                 },
                 {
-                    "multiplier": 5,
+                    "multiplier": 3,
                     "distance": 2000
                 },
                 {
                     "multiplier": 2.5,
-                    "distance": 2600
+                    "distance": 2500
                 }
             ],
             "ammoLoaded": 7,
@@ -2643,7 +3293,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_PinPuller",
                     "Perk_Glass",
                     "Perk_Runner",
-                    "Perk_Slap"
+                    "Perk_Slap",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -2654,6 +3305,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.5000002
     },
     "Grimshot": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "Dual Grimshot",
         "class": "Shotgun",
         "category": "Dual",
@@ -2668,12 +3322,12 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 63,
+                    "damage": 57,
                     "distance": 1500
                 },
                 {
                     "damage": 33.4,
-                    "distance": 35
+                    "distance": 3500
                 },
                 {
                     "damage": 25,
@@ -2853,6 +3507,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 4.633333
     },
     "Julius": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "Skogskrigare AG-9",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -2871,7 +3528,7 @@ const WEAPON_DATA = Object.freeze({
                     "distance": 1500
                 },
                 {
-                    "damage": 90,
+                    "damage": 92,
                     "distance": 3500
                 },
                 {
@@ -3201,6 +3858,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 3.4298456
     },
     "Justicar": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Justicar",
         "class": "Shotgun",
         "category": "Revolver",
@@ -3215,20 +3875,16 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 49.125,
-                    "distance": 200
-                },
-                {
-                    "damage": 49.125,
+                    "damage": 40,
                     "distance": 1300
                 },
                 {
-                    "damage": 31,
-                    "distance": 2100
+                    "damage": 27,
+                    "distance": 2000
                 },
                 {
                     "damage": 22,
-                    "distance": 2900
+                    "distance": 3000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
@@ -3424,6 +4080,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.6666665
     },
     "KU59": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "KU-59",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -3763,6 +4422,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.8350124
     },
     "M7P": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "M7 Pursuivant",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -3777,11 +4439,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 43.6,
-                    "distance": 200
-                },
-                {
-                    "damage": 43.6,
+                    "damage": 35,
                     "distance": 1000
                 },
                 {
@@ -3816,7 +4474,7 @@ const WEAPON_DATA = Object.freeze({
             },
             "fireType": "Burst",
             "timeBetweenBursts": 0.175,
-            "projectilesPerFiredRound": 10,
+            "projectilesPerFiredRound": 8,
             "roundsPerMinute": 450
         },
         "spreadData": {
@@ -3851,19 +4509,19 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.1,
                 "recoilPattern": [
                     {
-                        "x": 1,
+                        "x": -0.122,
                         "y": 1.5
                     },
                     {
-                        "x": 0.75,
+                        "x": -0.136,
                         "y": 2.5
                     },
                     {
-                        "x": -0.25,
+                        "x": 0.654,
                         "y": 3.5
                     },
                     {
-                        "x": 0.15,
+                        "x": 1.05,
                         "y": 4.5
                     }
                 ],
@@ -3996,6 +4654,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.6666667
     },
     "Mosconi12C": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "Mosconi 12 Classic",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -4010,11 +4671,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 67.125,
-                    "distance": 200
-                },
-                {
-                    "damage": 67.125,
+                    "damage": 74,
                     "distance": 1500
                 },
                 {
@@ -4216,6 +4873,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.9999999
     },
     "NWB9": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Northwest B-9",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -4231,10 +4891,6 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 70,
-                    "distance": 500
-                },
-                {
-                    "damage": 68,
                     "distance": 2000
                 },
                 {
@@ -4248,15 +4904,15 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 5,
+                    "multiplier": 4,
                     "distance": 2000
                 },
                 {
-                    "multiplier": 3.5,
-                    "distance": 3000
+                    "multiplier": 3,
+                    "distance": 2500
                 },
                 {
-                    "multiplier": 3,
+                    "multiplier": 2.5,
                     "distance": 4000
                 }
             ],
@@ -4548,6 +5204,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.1666665
     },
     "Osiris": {
+        "traits": [
+            "Weapon.Trait.Cannon"
+        ],
         "displayName": "Gila LRR",
         "class": "Marksman",
         "category": "Marksman",
@@ -4766,6 +5425,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.9999998
     },
     "Outlaw": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Dual Outlaw",
         "class": "Revolver",
         "category": "Dual",
@@ -4790,10 +5452,6 @@ const WEAPON_DATA = Object.freeze({
                 {
                     "damage": 80,
                     "distance": 10000
-                },
-                {
-                    "damage": 60,
-                    "distance": 2500
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
@@ -5018,6 +5676,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.4999998
     },
     "PC9": {
+        "traits": [
+            "Weapon.Trait.CQC"
+        ],
         "displayName": "FIK PC9",
         "class": "SMG",
         "category": "SMG",
@@ -5032,26 +5693,26 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 65.2,
+                    "damage": 88,
+                    "distance": 1000
+                },
+                {
+                    "damage": 65.21,
                     "distance": 2000
                 },
                 {
                     "damage": 35,
-                    "distance": 3000
-                },
-                {
-                    "damage": 29,
-                    "distance": 10000
+                    "distance": 4000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 1.2,
-                    "distance": 2000
+                    "multiplier": 2,
+                    "distance": 1000
                 },
                 {
-                    "multiplier": 1.1,
-                    "distance": 2500
+                    "multiplier": 1.3,
+                    "distance": 1500
                 },
                 {
                     "multiplier": 1,
@@ -5240,7 +5901,15 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Projection",
                     "Sight_LightHolographic",
                     "Sight_SquareClaim",
-                    "Sight_Seymour"
+                    "Sight_Seymour",
+                    "Sight_Lined",
+                    "Sight_ViewPoint",
+                    "Sight_Tactical",
+                    "Sight_Voyeur",
+                    "Sight_TargeterOptic",
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "barrelExtension": {
@@ -5346,6 +6015,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.1666667
     },
     "PD5": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "Picchio Duro 5",
         "class": "Pistol",
         "category": "Pistol",
@@ -5359,10 +6031,6 @@ const WEAPON_DATA = Object.freeze({
         },
         "fireData": {
             "damageDistanceArray": [
-                {
-                    "damage": 76.6,
-                    "distance": 200
-                },
                 {
                     "damage": 76.6,
                     "distance": 1000
@@ -5435,71 +6103,71 @@ const WEAPON_DATA = Object.freeze({
                 "recoilPattern": [
                     {
                         "x": 0.15,
-                        "y": 0.0375
+                        "y": 0.03
                     },
                     {
                         "x": 0.27,
-                        "y": 0.39
+                        "y": 0.312
                     },
                     {
                         "x": 0.345,
-                        "y": 1.005
+                        "y": 0.804
                     },
                     {
-                        "x": 0.3075,
-                        "y": 1.9725001
+                        "x": 0.308,
+                        "y": 1.578
                     },
                     {
                         "x": 0.15,
-                        "y": 2.43
+                        "y": 1.944
                     },
                     {
-                        "x": -0.052500002,
-                        "y": 3.1799998
+                        "x": -0.053,
+                        "y": 2.544
                     },
                     {
-                        "x": 0.1275,
-                        "y": 3.7124999
+                        "x": 0.128,
+                        "y": 2.97
                     },
                     {
                         "x": 0.375,
-                        "y": 4.5
+                        "y": 3.6
                     },
                     {
                         "x": 0.39,
-                        "y": 5.3849998
+                        "y": 4.308
                     },
                     {
                         "x": 0.315,
-                        "y": 6.0225
+                        "y": 4.818
                     },
                     {
-                        "x": 0.1275,
-                        "y": 6.3525
+                        "x": 0.128,
+                        "y": 5.082
                     },
                     {
                         "x": -0.075,
-                        "y": 7.2225
+                        "y": 5.778
                     },
                     {
                         "x": 0.255,
-                        "y": 7.6575003
+                        "y": 6.126
                     },
                     {
-                        "x": 0.17999999,
-                        "y": 8.43
+                        "x": 0.18,
+                        "y": 6.744
                     },
                     {
                         "x": 0,
-                        "y": 9
+                        "y": 7.2
                     },
                     {
                         "x": -0.24,
-                        "y": 9.93
+                        "y": 7.944
                     },
                     {
-                        "x": -0.0975,
-                        "y": 11.055
+                        "x": -0.098,
+                        "y": 8.844
                     }
                 ],
                 "resetTime": 0.25,
@@ -5509,17 +6177,17 @@ const WEAPON_DATA = Object.freeze({
                 "deflectSpeed": 7,
                 "recoverSpeed": 3,
                 "verticalTop": {
-                    "max": 0.3
+                    "max": 0.22
                 },
                 "verticalBottom": {},
                 "verticalMultiplier": {},
                 "horizontalRight": {
-                    "min": 0.2,
-                    "max": 0.6
+                    "min": 0.22,
+                    "max": 0.64
                 },
                 "horizontalLeft": {
-                    "min": 0.2,
-                    "max": 0.6
+                    "min": 0.22,
+                    "max": 0.64
                 },
                 "horizontalMultiplier": {}
             }
@@ -5610,7 +6278,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_PinPuller",
                     "Perk_Glass",
                     "Perk_Runner",
-                    "Perk_Slap"
+                    "Perk_Slap",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -5621,6 +6290,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.8333334
     },
     "PFLK": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "Zokas-17",
         "class": "LMG",
         "category": "LMG",
@@ -5859,8 +6531,8 @@ const WEAPON_DATA = Object.freeze({
                 "defaultPart": "PFLK_Grip_Standard",
                 "uniqueParts": [
                     "KU59_Grip_Biofit",
-                    "KU59_Grip_Perforated",
                     "KU59_Grip_Tac",
+                    "KU59_Grip_Perforated",
                     "Grip_Revenant"
                 ]
             },
@@ -5952,6 +6624,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 4.3477507
     },
     "Pilum": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "Pilum MPAR",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -5966,7 +6641,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 94,
+                    "damage": 95,
                     "distance": 2000
                 },
                 {
@@ -6282,6 +6957,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 3.411479
     },
     "Pocket": {
+        "traits": [
+            "Weapon.Trait.CQC"
+        ],
         "displayName": "Locomotive 12G",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -6490,11 +7168,16 @@ const WEAPON_DATA = Object.freeze({
                 ]
             }
         },
-        "equipTime": 0.167,
-        "unequipTime": 0.3,
-        "sprintExitTime": 0.15
+        "equipTime": 0.40000004,
+        "unequipTime": 0.56665,
+        "sprintExitTime": 0.19951761,
+        "reloadTime": 1.0738385,
+        "reloadEmptyTime": 1.4414768
     },
     "R880": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Reinfeld 880",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -6510,29 +7193,29 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 48,
-                    "distance": 1000
+                    "distance": 1500
                 },
                 {
                     "damage": 24,
-                    "distance": 2000
+                    "distance": 2500
                 },
                 {
                     "damage": 20,
-                    "distance": 2500
+                    "distance": 3000
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
                     "multiplier": 2.2,
-                    "distance": 1000
+                    "distance": 1500
                 },
                 {
                     "multiplier": 1.32,
-                    "distance": 2000
+                    "distance": 2500
                 },
                 {
                     "multiplier": 1.1,
-                    "distance": 2500
+                    "distance": 3000
                 }
             ],
             "ammoLoaded": 7,
@@ -6717,6 +7400,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.8333334
     },
     "R900S": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Reinfeld 900S",
         "class": "Marksman",
         "category": "Marksman",
@@ -6732,14 +7418,6 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 280,
-                    "distance": 1600
-                },
-                {
-                    "damage": 280,
-                    "distance": 2500
-                },
-                {
-                    "damage": 280,
                     "distance": 3000
                 },
                 {
@@ -6748,14 +7426,6 @@ const WEAPON_DATA = Object.freeze({
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
-                {
-                    "multiplier": 2,
-                    "distance": 2500
-                },
-                {
-                    "multiplier": 2,
-                    "distance": 3000
-                },
                 {
                     "multiplier": 2,
                     "distance": 4000
@@ -6771,7 +7441,7 @@ const WEAPON_DATA = Object.freeze({
             "fireType": "Bolt",
             "maximumPenetrationCount": 2,
             "armorPenetration": 7,
-            "roundsPerMinute": 50
+            "roundsPerMinute": 100
         },
         "spreadData": {
             "start": 3,
@@ -6788,6 +7458,7 @@ const WEAPON_DATA = Object.freeze({
                 "crouch": {
                     "spread": 0.5
                 },
+                "crouchMove": {},
                 "target": {
                     "spread": 0
                 },
@@ -6928,6 +7599,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.9999998
     },
     "RG5": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Adelig RG5",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -7264,6 +7938,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.8333333
     },
     "S40": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "Signature 40",
         "class": "Pistol",
         "category": "Pistol",
@@ -7278,15 +7955,11 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 90.1,
-                    "distance": 700
-                },
-                {
-                    "damage": 90.1,
+                    "damage": 98,
                     "distance": 1500
                 },
                 {
-                    "damage": 56,
+                    "damage": 70,
                     "distance": 2000
                 },
                 {
@@ -7300,7 +7973,7 @@ const WEAPON_DATA = Object.freeze({
                     "distance": 1500
                 },
                 {
-                    "multiplier": 2.4,
+                    "multiplier": 2.6,
                     "distance": 2000
                 },
                 {
@@ -7529,7 +8202,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Glass",
                     "Perk_Runner",
                     "Perk_Slap",
-                    "Perk_Resilient"
+                    "Perk_Resilient",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -7540,6 +8214,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.8333333
     },
     "S403": {
+        "traits": [
+            "Weapon.Trait.Versatile"
+        ],
         "displayName": "Signature 403",
         "class": "Pistol",
         "category": "Pistol",
@@ -7554,15 +8231,11 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 66,
-                    "distance": 1000
-                },
-                {
-                    "damage": 66,
+                    "damage": 80,
                     "distance": 1500
                 },
                 {
-                    "damage": 49,
+                    "damage": 59,
                     "distance": 2000
                 },
                 {
@@ -7572,7 +8245,7 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 4,
+                    "multiplier": 4.2,
                     "distance": 1500
                 },
                 {
@@ -7805,7 +8478,9 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_PinPuller",
                     "Perk_Glass",
                     "Perk_Runner",
-                    "Perk_Slap"
+                    "Perk_Slap",
+                    "Perk_Baba",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -7816,6 +8491,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.8333334
     },
     "SE5": {
+        "traits": [
+            "Weapon.Trait.CQC"
+        ],
         "displayName": "Jackknife SE5",
         "class": "Pistol",
         "category": "Pistol",
@@ -7829,10 +8507,6 @@ const WEAPON_DATA = Object.freeze({
         },
         "fireData": {
             "damageDistanceArray": [
-                {
-                    "damage": 100.6,
-                    "distance": 200
-                },
                 {
                     "damage": 100.6,
                     "distance": 1000
@@ -8069,7 +8743,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_PinPuller",
                     "Perk_Glass",
                     "Perk_Runner",
-                    "Perk_Slap"
+                    "Perk_Slap",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -8080,6 +8755,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.7
     },
     "SPM11": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "SP Model 11",
         "class": "Pistol",
         "category": "Pistol",
@@ -8093,10 +8771,6 @@ const WEAPON_DATA = Object.freeze({
         },
         "fireData": {
             "damageDistanceArray": [
-                {
-                    "damage": 116.1,
-                    "distance": 700
-                },
                 {
                     "damage": 116.1,
                     "distance": 1500
@@ -8349,7 +9023,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Runner",
                     "Perk_Slap",
                     "Perk_Superstar",
-                    "Perk_EdgeCrit"
+                    "Perk_EdgeCrit",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -8360,6 +9035,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.1666667
     },
     "Spearfish": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Spearfish 1895",
         "class": "Marksman",
         "category": "Marksman",
@@ -8413,7 +9091,7 @@ const WEAPON_DATA = Object.freeze({
         },
         "spreadData": {
             "start": 0.4,
-            "increase": 0.6,
+            "resetTime": 0.8,
             "decayRate": 2.5,
             "cap": 4.2,
             "stanceMultipliers": {
@@ -8451,7 +9129,7 @@ const WEAPON_DATA = Object.freeze({
                 "recoilPattern": [
                     {
                         "x": -0.024132,
-                        "y": -0.0155
+                        "y": 0.75
                     },
                     {
                         "x": -0.322645,
@@ -8488,54 +9166,10 @@ const WEAPON_DATA = Object.freeze({
                     {
                         "x": -0.528431,
                         "y": 7.682847
-                    },
-                    {
-                        "x": 0.127874,
-                        "y": 8.336975
-                    },
-                    {
-                        "x": 0.253791,
-                        "y": 10.732403
-                    },
-                    {
-                        "x": 1.010491,
-                        "y": 10.120961
-                    },
-                    {
-                        "x": 1.405177,
-                        "y": 12.516615
-                    },
-                    {
-                        "x": 0.694712,
-                        "y": 14.923946
-                    },
-                    {
-                        "x": -0.140761,
-                        "y": 16.389133
-                    },
-                    {
-                        "x": -0.938459,
-                        "y": 17.627708
-                    },
-                    {
-                        "x": -0.285798,
-                        "y": 18.48518
-                    },
-                    {
-                        "x": 0.040533,
-                        "y": 20.009575
-                    },
-                    {
-                        "x": -0.720905,
-                        "y": 20.390675
-                    },
-                    {
-                        "x": -1.409826,
-                        "y": 19.437927
                     }
                 ],
                 "resetTime": 0.3,
-                "loopStart": 14,
+                "loopStart": 6,
                 "hipfireMultiplier": 1.7
             },
             "gunKick": {
@@ -8681,6 +9315,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.5000002
     },
     "Stryk7": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "Stryk 7",
         "class": "Pistol",
         "category": "Pistol",
@@ -8696,33 +9333,29 @@ const WEAPON_DATA = Object.freeze({
             "damageDistanceArray": [
                 {
                     "damage": 60.6,
-                    "distance": 200
-                },
-                {
-                    "damage": 60.6,
-                    "distance": 1000
-                },
-                {
-                    "damage": 30,
                     "distance": 1500
                 },
                 {
-                    "damage": 22,
+                    "damage": 30,
                     "distance": 2000
+                },
+                {
+                    "damage": 22,
+                    "distance": 2500
                 }
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 3,
-                    "distance": 1000
-                },
-                {
-                    "multiplier": 2.1,
+                    "multiplier": 3.6,
                     "distance": 1500
                 },
                 {
-                    "multiplier": 1.4,
+                    "multiplier": 2.5,
                     "distance": 2000
+                },
+                {
+                    "multiplier": 1.7,
+                    "distance": 2500
                 }
             ],
             "ammoLoaded": 17,
@@ -8933,7 +9566,8 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Glass",
                     "Perk_Runner",
                     "Perk_Slap",
-                    "Perk_Bleed"
+                    "Perk_Bleed",
+                    "Perk_Bounty"
                 ]
             }
         },
@@ -8944,6 +9578,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 1.5333333
     },
     "T32": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Tribune 32",
         "class": "Pistol",
         "category": "Pistol",
@@ -9227,15 +9864,21 @@ const WEAPON_DATA = Object.freeze({
                     "Perk_Glass",
                     "Perk_Runner",
                     "Perk_Slap",
-                    "Perk_Fool"
+                    "Perk_Fool",
+                    "Perk_Bounty"
                 ]
             }
         },
-        "equipTime": 0.167,
-        "unequipTime": 0.3,
-        "sprintExitTime": 0.15
+        "equipTime": 0.16666666,
+        "unequipTime": 0.33333334,
+        "sprintExitTime": 0.19951761,
+        "reloadTime": 1.8386574,
+        "reloadEmptyTime": 1.9999999
     },
     "TAS12": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "TAS-12",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -9250,7 +9893,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 62,
+                    "damage": 76,
                     "distance": 1000
                 },
                 {
@@ -9268,12 +9911,8 @@ const WEAPON_DATA = Object.freeze({
                     "distance": 1000
                 },
                 {
-                    "multiplier": 1,
+                    "multiplier": 1.1,
                     "distance": 2000
-                },
-                {
-                    "multiplier": 0.8,
-                    "distance": 2500
                 }
             ],
             "ammoLoaded": 7,
@@ -9318,20 +9957,20 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.1,
                 "recoilPattern": [
                     {
-                        "x": 3.2,
+                        "x": 2.133,
                         "y": 4.8
                     },
                     {
-                        "x": 2.4,
+                        "x": -0.279,
                         "y": 8
                     },
                     {
-                        "x": -0.8,
+                        "x": 0.163,
                         "y": 11.2
                     },
                     {
-                        "x": 0.48,
-                        "y": 14.400001
+                        "x": -0.856,
+                        "y": 14.4
                     }
                 ],
                 "resetTime": 2,
@@ -9451,6 +10090,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.3333335
     },
     "VF7S": {
+        "traits": [
+            "Weapon.Trait.Precision"
+        ],
         "displayName": "VF-7S",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -9464,10 +10106,6 @@ const WEAPON_DATA = Object.freeze({
         },
         "fireData": {
             "damageDistanceArray": [
-                {
-                    "damage": 130,
-                    "distance": 100
-                },
                 {
                     "damage": 130,
                     "distance": 1500
@@ -9795,6 +10433,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 3.1666665
     },
     "WAR45": {
+        "traits": [
+            "Weapon.Trait.Bruiser"
+        ],
         "displayName": "WAR-45",
         "class": "SMG",
         "category": "SMG",
@@ -9809,8 +10450,8 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 86.4,
-                    "distance": 700
+                    "damage": 117,
+                    "distance": 1500
                 },
                 {
                     "damage": 86.4,
@@ -9827,12 +10468,12 @@ const WEAPON_DATA = Object.freeze({
             ],
             "criticalDamageMultiplierDistanceArray": [
                 {
-                    "multiplier": 1.1,
-                    "distance": 2000
+                    "multiplier": 2.1,
+                    "distance": 1500
                 },
                 {
-                    "multiplier": 1.05,
-                    "distance": 3000
+                    "multiplier": 1.2,
+                    "distance": 2500
                 },
                 {
                     "multiplier": 1,
@@ -10085,7 +10726,15 @@ const WEAPON_DATA = Object.freeze({
                     "Sight_Projection",
                     "Sight_LightHolographic",
                     "Sight_SquareClaim",
-                    "Sight_Seymour"
+                    "Sight_Seymour",
+                    "Sight_Lined",
+                    "Sight_ViewPoint",
+                    "Sight_Tactical",
+                    "Sight_Voyeur",
+                    "Sight_TargeterOptic",
+                    "Sight_LPVO",
+                    "Sight_WaywardOptic",
+                    "Sight_SlimWaywardOptic"
                 ]
             },
             "perk1": {
@@ -10105,6 +10754,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.5000002
     },
     "Yates": {
+        "traits": [
+            "Weapon.Trait.CQC"
+        ],
         "displayName": "Russell JB-9",
         "class": "SMG",
         "category": "Pistol",
@@ -10395,6 +11047,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.8289037
     },
     "bullkick500": {
+        "traits": [
+            "Weapon.Trait.Cannon"
+        ],
         "displayName": "Bullkick 500",
         "class": "Revolver",
         "category": "Revolver",
@@ -10447,7 +11102,7 @@ const WEAPON_DATA = Object.freeze({
         },
         "spreadData": {
             "start": 2,
-            "increase": 2,
+            "increase": 0.85,
             "resetTime": 0.65,
             "decayRate": 0,
             "cap": 5,
@@ -10474,22 +11129,22 @@ const WEAPON_DATA = Object.freeze({
                     "spread": 0
                 },
                 "targetMove": {
-                    "spread": 0.25
+                    "spread": 0.1
                 }
             },
             "radiusMultipliers": {}
         },
         "recoilData": {
             "viewKick": {
-                "recoverSpeed": 12,
-                "recoverWaitTime": 0.3,
+                "recoverSpeed": 25,
+                "recoverWaitTime": 0.25,
                 "recoilPattern": [
                     {
-                        "x": -1.125,
+                        "x": -0.62175,
                         "y": 4.5
                     },
                     {
-                        "x": 1.6500001,
+                        "x": 0.9,
                         "y": 9.375
                     },
                     {
@@ -10628,6 +11283,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.8333333
     },
     "chs3": {
+        "traits": [
+            "Weapon.Trait.Tactical"
+        ],
         "displayName": "Chanit S3",
         "class": "Assault Rifle",
         "category": "AssaultRifle",
@@ -10642,15 +11300,11 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 85,
-                    "distance": 100
-                },
-                {
-                    "damage": 85,
+                    "damage": 87,
                     "distance": 1500
                 },
                 {
-                    "damage": 80,
+                    "damage": 82,
                     "distance": 2500
                 },
                 {
@@ -10723,83 +11377,83 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.075,
                 "recoilPattern": [
                     {
-                        "x": -0.0375,
+                        "x": 0.115,
                         "y": 0.075
                     },
                     {
-                        "x": 0.075,
-                        "y": 0.2625
+                        "x": 0.129,
+                        "y": 0.263
                     },
                     {
-                        "x": 0.0375,
-                        "y": 0.4875
+                        "x": 0.086,
+                        "y": 0.488
                     },
                     {
-                        "x": 0.15,
+                        "x": -0.04,
                         "y": 0.675
                     },
                     {
-                        "x": -0.112500004,
-                        "y": 0.7875
+                        "x": -0.024,
+                        "y": 0.788
                     },
                     {
-                        "x": 0.0375,
-                        "y": 1.0125
+                        "x": -0.038,
+                        "y": 1.013
                     },
                     {
-                        "x": -0.2625,
+                        "x": -0.184,
                         "y": 1.5
                     },
                     {
-                        "x": -0.41250002,
+                        "x": -0.326,
                         "y": 2
                     },
                     {
-                        "x": -0.63750005,
+                        "x": -0.195,
                         "y": 2.33
                     },
                     {
-                        "x": -0.82500005,
+                        "x": -0.392,
                         "y": 2.55
                     },
                     {
-                        "x": -1.125,
-                        "y": 3.0625
+                        "x": -0.46,
+                        "y": 3.063
                     },
                     {
-                        "x": -0.97499996,
+                        "x": -0.62,
                         "y": 4.375
                     },
                     {
-                        "x": -1.1624999,
-                        "y": 4.8125
+                        "x": -0.442,
+                        "y": 4.746
                     },
                     {
-                        "x": -1.2750001,
-                        "y": 5.359375
+                        "x": -0.875,
+                        "y": 5.359
                     },
                     {
-                        "x": -1.0875001,
+                        "x": -0.789,
                         "y": 6.625
                     },
                     {
-                        "x": -1.2750001,
-                        "y": 7.125166
+                        "x": -0.809,
+                        "y": 7.125
                     },
                     {
-                        "x": -1.5,
+                        "x": -0.388,
                         "y": 8.7
                     },
                     {
-                        "x": -1.3875,
+                        "x": -0.589,
                         "y": 9.6
                     },
                     {
-                        "x": -1.6500001,
+                        "x": -0.264,
                         "y": 10.05
                     },
                     {
-                        "x": -1.5374999,
+                        "x": 0.207,
                         "y": 10.95
                     }
                 ],
@@ -10960,6 +11614,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.8333333
     },
     "fsa12": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "FSA-12G",
         "class": "Shotgun",
         "category": "Shotgun",
@@ -10974,11 +11631,7 @@ const WEAPON_DATA = Object.freeze({
         "fireData": {
             "damageDistanceArray": [
                 {
-                    "damage": 44,
-                    "distance": 200
-                },
-                {
-                    "damage": 44,
+                    "damage": 36,
                     "distance": 1500
                 },
                 {
@@ -11000,7 +11653,7 @@ const WEAPON_DATA = Object.freeze({
                     "distance": 2000
                 },
                 {
-                    "multiplier": 0.875,
+                    "multiplier": 1.1,
                     "distance": 3000
                 }
             ],
@@ -11044,27 +11697,27 @@ const WEAPON_DATA = Object.freeze({
                 "recoverWaitTime": 0.15,
                 "recoilPattern": [
                     {
-                        "x": 0,
+                        "x": 0.309,
                         "y": 2
                     },
                     {
-                        "x": 1,
+                        "x": 0.595,
                         "y": 4
                     },
                     {
-                        "x": 0.25,
+                        "x": -0.919,
                         "y": 6
                     },
                     {
-                        "x": -0.5,
+                        "x": -0.656,
                         "y": 8
                     },
                     {
-                        "x": 0,
+                        "x": -0.252,
                         "y": 10
                     },
                     {
-                        "x": -0.75,
+                        "x": -0.544,
                         "y": 11
                     },
                     {
@@ -11228,6 +11881,9 @@ const WEAPON_DATA = Object.freeze({
         "reloadEmptyTime": 2.3333335
     },
     "mx63": {
+        "traits": [
+            "Weapon.Trait.Mayhem"
+        ],
         "displayName": "Blyspruta MX63",
         "class": "LMG",
         "category": "LMG",

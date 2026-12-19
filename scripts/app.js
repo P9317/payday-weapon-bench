@@ -473,10 +473,11 @@ const TRIGGER_HAPPY_DAMAGE_PER_SHOT = 0.04;
 const SPRAY_AND_PRAY_SHOT_INTERVAL = 4;
 const TARGET_PRACTICE_DAMAGE_BONUS = 0.25;
 const TARGET_PRACTICE_DURATION = 5;
-const PELLET_POPPER_MAX_BONUS = 0.5;
+const HARD_CAST_PASSTHROUGH = 0.2;
+const PELLET_POPPER_MAX_BONUS = 0.4;
 const PELLET_POPPER_DURATION = 2;
 const HOT_LEAD_MAX_STACKS = 10;
-const HOT_LEAD_DAMAGE_PER_STACK = 0.15;
+const HOT_LEAD_DAMAGE_PER_STACK = 0.1;
 const HOT_LEAD_PENETRATION_LOSS_PER_STACK = 0.1;
 const HOT_LEAD_DURATION = 7;
 const MIDAS_TOUCH_PENETRATION_PER_CRIT = 0.4;
@@ -498,95 +499,101 @@ const EDGE_DEPENDENT_SKILLS = [
     'painAsymbolia',
 ];
 
+// Default InitialIncomingArmorDamageCriticalMultiplier; Moon has a separate override.
+const ARMOR_CRIT_COEFFICIENT = 0.275;
+
+// ArmorHardnessV2 gives the base layer count, independent of visor hardness.
 const ENEMIES = {
     swat: {
         displayName: 'SWAT',
         health: 250,
         armor: 150,
-        armorHardness: 1.5,
         armorLayer: 3,
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
     },
     heavySwat: {
         displayName: 'Heavy SWAT',
         health: 350,
         armor: 200,
-        armorHardness: 1.5,
         armorLayer: 4,
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
     },
     grenadier: {
         displayName: 'Grenadier',
         health: 500,
         armor: 300,
-        armorHardness: 2,
         armorLayer: 4,
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
     },
     taser: {
         displayName: 'Taser',
         health: 500,
         armor: 100,
-        armorHardness: 2,
         armorLayer: 2,
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
     },
     techies: {
         displayName: 'Techies',
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
         health: 500,
         armor: 100,
-        armorHardness: 2,
         armorLayer: 2,
     },
     shield: {
         displayName: 'Shield',
         health: 250,
         armor: 150,
-        armorHardness: 2.5,
+        armorLayer: 3,
+        incomingArmorDamageCriticalMultiplier: ARMOR_CRIT_COEFFICIENT,
+        shieldArmorHardness: 10,
         visorArmor: 400,
         visorArmorHardness: 5,
-        armorLayer: 3,
     },
     bulldozer: {
         displayName: 'Bulldozer',
         health: 2000,
         armor: 6000,
-        armorHardness: 4,
-        visorArmor: 5000,
-        visorArmorHardness: 42,
         armorLayer: 120,
+        visorArmor: 4000,
+        visorArmorHardness: 30,
     },
     sniper: {
         displayName: 'Sniper',
         health: 80,
         armor: 0,
-        armorHardness: 0,
         armorLayer: 0,
     },
     cloaker: {
         displayName: 'Cloaker',
         health: 200,
         armor: 0,
-        armorHardness: 0,   
         armorLayer: 0,
     },
     drone: {
         displayName: 'Drone',
+        incomingArmorDamageCriticalMultiplier: 0.54,
         // Moon omits InitialHealthV2; 100 preserves the existing Overkill value of 140.
         health: 100,
         armor: 100,
-        armorHardness: 2,
         armorLayer: 2,
     },
 };
 
-// Each ability data file gives multipliers for difficulty indices 1–3.
-// A missing entry keeps the normal value (for example, Dozer armor on Hard).
+// Normal, Hard, Very Hard, Overkill. Missing scales use the site's 1x fallback.
+// DA_MoonAIAbilityData explicitly scales plate count. DA_TowerAIAbilityData does not.
+const ARMORED_HEALTH_SCALE = [1, 1.1, 1.2, 1.3];
+const LEGACY_HEALTH_SCALE = [1, 1.1, 1.25, 1.4];
 const ENEMY_DIFFICULTY_MULTIPLIERS = {
-    swat: { armor: [1, 1.3, 1.6, 3.2], armorLayer: [1, 1.3, 1.6, 2] },
-    heavySwat: { armor: [1, 1.25, 1.5, 2.8], armorLayer: [1, 1.25, 1.5, 1.75] },
-    grenadier: { armor: [1, 1.5, 2, 4], armorLayer: [1, 1.5, 2, 2.5] },
-    taser: { armor: [1, 1.5, 2, 4], armorLayer: [1, 1.5, 2, 2.5] },
-    techies: { armor: [1, 1.5, 2, 4], armorLayer: [1, 1.5, 2, 2.5] },
-    shield: { armor: [1, 1.3, 1.6, 3.2], armorLayer: [1, 1.3, 1.6, 2] },
-    bulldozer: { armor: [1, 1, 1, 1.6] },
-    drone: { armor: [1, 1.5, 2, 4], armorLayer: [1, 1.5, 2, 2.5] },
+    swat: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.3, 1.6, 2] },
+    heavySwat: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.25, 1.5, 1.75] },
+    grenadier: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.5, 2, 3] },
+    taser: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.5, 2, 3] },
+    techies: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.5, 2, 4] },
+    shield: { health: ARMORED_HEALTH_SCALE, armor: [1, 1.3, 1.6, 2] },
+    bulldozer: { health: ARMORED_HEALTH_SCALE, armor: [1, 1, 1, 1.25] },
+    sniper: { health: LEGACY_HEALTH_SCALE },
+    cloaker: { health: LEGACY_HEALTH_SCALE },
+    drone: { health: LEGACY_HEALTH_SCALE, armor: [1, 1.5, 2, 4], armorLayer: [1, 1.5, 2, 2.5] },
 };
 
 // Visor values are supplied separately for each difficulty by the character assets.
@@ -596,8 +603,8 @@ const ENEMY_VISOR_STATS = {
         hardness: [2, 3, 4, 5],
     },
     bulldozer: {
-        armor: [3000, 3300, 3750, 5000],
-        hardness: [30, 33, 37, 42],
+        armor: [3000, 3300, 3750, 4000],
+        hardness: [30, 30, 30, 30],
     },
 };
 
@@ -1184,310 +1191,18 @@ function convertAttributeModifier(attribute, modifier) {
     };
 }*/
 
+// 3.12 compares fractional penetration with remaining armor in plate units.
+// A hit at the threshold bypasses armor. Only plate-break effects need a whole count.
+function armorBlocksHit(remainingArmor, layerValue, penetration, tolerance) {
+    return layerValue > 0 && remainingArmor > Math.max(0, penetration ?? 0) * layerValue + tolerance;
+}
+
 function weaponShotsToKillByArmorLayer(
-    weaponDamage,
-    weaponCritMultiplier,
-    armorPenetration,
-    enemyHealth,
-    enemyArmor,
-    armorlayer,
-    enemyName = ''
+    weaponDamage, weaponCritMultiplier, armorPenetration, enemyHealth, enemyArmor, armorlayer, enemyName = ''
 ) {
-    
-    if (weaponDamage <= 0) {
-        return {
-            totalShotsNonCrit: Infinity,
-            totalShotsFullCrit: Infinity,
-        };
-    }
-    if(enemyName ==='Bulldozer'&&isSkillEquipped('Sunburn')){
-        weaponDamage/=(1+(SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1))
-    }
-    if (enemyName === 'Drone') {
-        weaponCritMultiplier = 1;
-    }
-    armorlayer = Math.max(0, Math.floor(armorlayer || 0));
-    const penetrationThreshold = Math.floor(armorPenetration || 0);
-    const layersToBreak = Math.max(armorlayer - penetrationThreshold, 0);
-    const layerArmorValue = 80;
-    const requiredArmorDamage = layerArmorValue * layersToBreak;
-    let DamagetoArmor = 0, armorShots = 0, increment = 0, CrackedBonus = 0;
-    const hardCastEquipped = equippedAttachments?.includes('Perk_Sabot');
-    const hollowPointBonus = isSkillEquipped('HollowPointRounds')
-        ? (equippedSkillsMastered?.has('HollowPointRounds')
-            ? (SKILLS.HollowPointRounds.masteredmodifier ?? 0.4)
-            : (SKILLS.HollowPointRounds.basemodifier ?? 0.15))
-        : 0;
-    let hardCastHealthDamage = 0;
-    let hardCastKillShot = 0;
-    let armorDamagePerShot = 0;
-    if(weaponCritMultiplier !== 1){
-        armorDamagePerShot = weaponDamage+weaponDamage * weaponCritMultiplier*0.54
-    }else{
-        armorDamagePerShot = weaponDamage
-    }
-    let DamagePercent = weaponDamage/(weaponDamage+weaponDamage * weaponCritMultiplier*0.54);
-    const hgLevel = SKILL_VALUES.HeadGames ?? 1;
-    if (weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')&&isSkillEquipped('SkullTrauma')) {
-        armorDamagePerShot *= 1 + (SKILLS.HeadGames?.modifier ?? 0) * hgLevel+(SKILLS.SkullTrauma?.modifier ?? 0.15);
-    }else if(weaponCritMultiplier !== 1&&isSkillEquipped('SkullTrauma')){
-        armorDamagePerShot *= 1+(SKILLS.SkullTrauma?.modifier ?? 0.15);
-    }else if(weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')){
-        armorDamagePerShot *= 1+(SKILLS.HeadGames?.modifier ?? 0) * hgLevel;
-    }
-
-    // Hard Cast is calculated from the armor damage actually dealt by each shot.
-    // Use the same normalization idea as armor overflow: convert armor-side damage
-    // back into equivalent weapon damage, then apply Hard Cast, headshot and
-    // Hollow Point health-damage multipliers. SMG Adept / Cracked are applied later
-    // and intentionally do not scale Hard Cast.
-    const baseArmorDamageForHardCast = weaponCritMultiplier !== 1
-        ? weaponDamage + weaponDamage * weaponCritMultiplier * 0.54
-        : weaponDamage;
-    const hardCastDamagePercent = baseArmorDamageForHardCast > 0
-        ? weaponDamage / baseArmorDamageForHardCast
-        : 0;
-    const hardCastArmorDamagePerFullHit = armorDamagePerShot;
-    const getHardCastDamageForArmorHit = (actualArmorDamage) => {
-        if (!hardCastEquipped || actualArmorDamage <= 0 || hardCastDamagePercent <= 0) {
-            return 0;
-        }
-        const hardCastSourceDamage = actualArmorDamage * hardCastDamagePercent;
-        return hardCastSourceDamage
-            * 0.15
-            * weaponCritMultiplier
-            * (1 + hollowPointBonus);
-    };
-    /*let armorCritMultiplier = 1;
-    const hgLevel = SKILL_VALUES.HeadGames ?? 1;
-    if (weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')&&isSkillEquipped('SkullTrauma')) {
-        armorCritMultiplier *= 1 + (SKILLS.HeadGames?.modifier ?? 0) * hgLevel+(SKILLS.SkullTrauma?.modifier ?? 0.15);
-    }else if(weaponCritMultiplier !== 1&&isSkillEquipped('SkullTrauma')){
-        armorCritMultiplier *= 1+(SKILLS.SkullTrauma?.modifier ?? 0.15);
-    }else if(weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')){
-        armorCritMultiplier *= 1+(SKILLS.HeadGames?.modifier ?? 0) * hgLevel;
-    }
-
-    // Default armor shots if no BreakingPoint: number of shots needed to do
-    // requiredArmorDamage using armorDamagePerShot per shot
-    let armorDamagePerShot =0;
-    if(weaponCritMultiplier !== 1){
-        armorDamagePerShot = weaponDamage * armorCritMultiplier
-    }else{
-        armorDamagePerShot = weaponDamage
-    }*/
-    if(isSkillEquipped('SMGAdept')) {
-        const smgLevel = SKILL_VALUES.SMGAdept ?? 1;
-        armorDamagePerShot *= (1 + (SKILLS.SMGAdept?.modifier ?? 0.02) * smgLevel);
-    }
-    // BreakingPoint behaviour (new): if equipped, each failed shot that does not
-    // satisfy the penetration threshold will increase the weapon's armorPenetration
-    // for the *next* shot by a fixed increment (base 0.05, mastered 0.15). We need
-    // to simulate shot-by-shot because armor damage may reduce the effective
-    // "layer" count (enemy armor divided into equal layers), and the penetration
-    // increases only apply to subsequent shots.
-    if (isSkillEquipped('BreakingPoint') || isSkillEquipped('Cracked')||isSkillEquipped('ArmorPiercing')) {
-        if(isSkillEquipped('BreakingPoint')) {
-            increment = equippedSkillsMastered?.has('BreakingPoint')
-                ? (SKILLS.BreakingPoint.masteredmodifier ?? 0.15)
-                : (SKILLS.BreakingPoint.basemodifier ?? 0.05);
-        }
-
-        // If armorlayer or enemyArmor are zero, no need to simulate
-        if (armorlayer > 0 && enemyArmor > 0 && weaponDamage > 0) {
-            // Preserve initial values
-            const initialArmor = enemyArmor;
-            const initialLayers = armorlayer;
-
-            // layerValue: how much armor corresponds to one layer
-            const layerValue = initialLayers > 0 ? initialArmor / initialLayers : 0;
-
-            let currentArmor = initialArmor;
-            let currentPen = armorPenetration ?? 0; // this will accumulate increments
-            let currentLayers = initialLayers;
-            let shots = 0,previousArmorLayers = currentLayers;
-            
-
-            // Simulate shots until either penetration floor reaches remaining
-            // layer count (i.e. we can start penetrating), or armor is gone
-            while (currentArmor > 0) {
-                // If the current floored penetration already is sufficient to
-                // bypass the remaining layers, we stop (no more armor shots)
-                if (Math.floor(currentPen) >= currentLayers) break;
-                previousArmorLayers = currentLayers;
-
-                // This shot hits armor. Hard Cast uses only the armor that this
-                // specific shot can actually remove, so the final partial armor hit
-                // produces proportionally less Hard Cast damage.
-                shots++;
-                const hardCastArmorDamageThisShot = Math.min(
-                    hardCastArmorDamagePerFullHit,
-                    Math.max(0, currentArmor)
-                );
-                hardCastHealthDamage += getHardCastDamageForArmorHit(
-                    hardCastArmorDamageThisShot
-                );
-
-                currentArmor -= armorDamagePerShot * (1 + CrackedBonus ?? 0);
-                DamagetoArmor += armorDamagePerShot * (1 + CrackedBonus ?? 0);
-                if(isSkillEquipped('ArmorPiercing')&&armorDamagePerShot>layerValue&&weaponCritMultiplier !== 1&&armorDamagePerShot<enemyArmor) {
-                    currentArmor -= Math.floor(layerValue);
-                    if(currentArmor<=0) {
-                        currentArmor = 0
-                        DamagetoArmor = enemyArmor
-                    }else{
-                        DamagetoArmor += Math.floor(layerValue)
-                    }
-                }
-                if (hardCastHealthDamage >= enemyHealth) {
-                    hardCastKillShot = shots;
-                    break;
-                }
-                // After a shot that did not penetrate, BreakingPoint increases
-                // the effective penetration for the *next* shot
-                if(isSkillEquipped('BreakingPoint')) {
-                    currentPen += Math.max(0, increment);
-                }
-
-                // Recompute layers from remaining armor (each layer has size layerValue)
-                currentLayers = layerValue > 0 
-                    ? Math.max(0, Math.ceil(currentArmor / layerValue)) 
-                    : 0;
-                if(isSkillEquipped('Cracked')) {
-                    if(previousArmorLayers-currentLayers > 0) {
-                        CrackedBonus += equippedSkillsMastered?.has('Cracked')
-                        ? (SKILLS.Cracked?.masteredmodifier ?? 0.3)
-                        : (SKILLS.Cracked?.basemodifier ?? 0.1);
-                    }
-                }
-
-                // If after the shot the currentPen floored is sufficient, we stop
-                if (Math.floor(currentPen) >= currentLayers) break;
-                // Otherwise continue; the loop will end when we can penetrate or currentArmor <= 0
-            }
-
-            armorShots = shots;
-        }
-    } else {
-        armorShots = requiredArmorDamage > 0 ? Math.ceil(requiredArmorDamage / armorDamagePerShot) : 0;
-        DamagetoArmor = armorDamagePerShot * armorShots;
-
-        // Accumulate Hard Cast shot-by-shot. The last armor shot may have less
-        // armor available than a full hit, so its Hard Cast damage must be
-        // recalculated from the armor actually removed by that shot.
-        if (hardCastEquipped && enemyHealth > 0 && armorShots > 0) {
-            let remainingArmorForHardCast = Math.max(0, enemyArmor);
-            for (
-                let shot = 1;
-                shot <= armorShots && remainingArmorForHardCast > 0;
-                shot++
-            ) {
-                const hardCastArmorDamageThisShot = Math.min(
-                    hardCastArmorDamagePerFullHit,
-                    remainingArmorForHardCast
-                );
-                hardCastHealthDamage += getHardCastDamageForArmorHit(
-                    hardCastArmorDamageThisShot
-                );
-
-                remainingArmorForHardCast = Math.max(
-                    0,
-                    remainingArmorForHardCast - armorDamagePerShot
-                );
-
-                if (hardCastHealthDamage >= enemyHealth) {
-                    hardCastKillShot = shot;
-                    break;
-                }
-            }
-        }
-    }
-    if (hardCastKillShot > 0) {
-        return {
-            armoredCrits: weaponCritMultiplier !== 1 ? hardCastKillShot : 0,
-            armoredNonCrits: weaponCritMultiplier === 1 ? hardCastKillShot : 0,
-            unarmoredCrits: 0,
-            unarmoredNonCrits: 0,
-            totalShots: hardCastKillShot,
-        };
-    }
-
-    // If BreakingPoint was used we may have computed armorShots using an effective
-    // armor-damage-per-shot; calculate overflow using that effective value if present.
-    // Compute overflowDamage: only the portion of the last armor-shot that
-    // exceeded the remaining armor spills into health. Note: with the
-    // BreakingPoint per-shot increment behaviour, the penetration increase
-    // applies to the next shot, so overflow only happens if a shot actually
-    // reduced armor below zero.
-    let overflowDamage = 0;
-    if (armorShots > 0 && DamagetoArmor > enemyArmor) {
-        // amount of armour actually removed by the shots is armorShots * weaponDamage
-        // but the armour that existed to be removed was requiredArmorDamage when there
-        // was no per-shot penetration change. To keep consistent, if BreakingPoint
-        // was involved and the armour wasn't fully drained, overflow is 0. A simpler
-        // and robust rule: overflowDamage equals max(0, armorShots * weaponDamage - requiredArmorDamage)
-        // except when BreakingPoint increments allowed early termination without
-        // consuming requiredArmorDamage (in which case requiredArmorDamage would be
-        // larger than consumed armour) — that makes overflow negative which we clamp to 0.
-
-        overflowDamage = Math.max(0, DamagetoArmor - enemyArmor);
-        let baseCritMultiplier = weaponCritMultiplier;
-        if (weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames') && isSkillEquipped('SkullTrauma')) {
-            baseCritMultiplier /= (1 + (SKILLS.HeadGames?.modifier ?? 0) * hgLevel + (SKILLS.SkullTrauma?.modifier ?? 0.15));
-        } else if (weaponCritMultiplier !== 1&&isSkillEquipped('SkullTrauma')) {
-            baseCritMultiplier /= (1 + (SKILLS.SkullTrauma?.modifier ?? 0.15));
-        } else if (weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')) {
-            baseCritMultiplier /= (1 + (SKILLS.HeadGames?.modifier ?? 0) * hgLevel);
-        }
-        if (weaponCritMultiplier !== 1&&isSkillEquipped('HeadGames')) {
-            overflowDamage *= baseCritMultiplier*DamagePercent;
-        }else if(weaponCritMultiplier !== 1&&isSkillEquipped('SkullTrauma')){
-            overflowDamage *= baseCritMultiplier*DamagePercent;
-        }else{
-            overflowDamage *= weaponCritMultiplier*DamagePercent;
-        }
-    }
-    let healthDamage = weaponDamage;
-    if (hollowPointBonus > 0) {
-        healthDamage *= (1 + hollowPointBonus);
-        if (overflowDamage > 0) {
-            overflowDamage *= (1 + hollowPointBonus);
-        }
-    }
-    if (isSkillEquipped('Cracked')) {
-        healthDamage *= (1 + CrackedBonus ?? 0);
-    }
-    const remainingHealthAfterOverflow = Math.max(
-        0,
-        enemyHealth - overflowDamage - hardCastHealthDamage
-    );
-
-    const nonCritHealthShots = Math.ceil(remainingHealthAfterOverflow / healthDamage);
-    const fullCritHealthShots = Math.ceil(
-        remainingHealthAfterOverflow / (healthDamage * weaponCritMultiplier)
-    );
-
-
-    if (weaponCritMultiplier !== 1) {
-            return {
-            armoredCrits: armorShots,
-            armoredNonCrits: 0,
-            unarmoredCrits: fullCritHealthShots,
-            unarmoredNonCrits: 0,
-            totalShots: armorShots + fullCritHealthShots,
-            };
-
-    }
-
-    return {
-        armoredCrits: 0,
-        armoredNonCrits: armorShots,
-        unarmoredCrits: 0,
-        unarmoredNonCrits: nonCritHealthShots,
-        totalShots: armorShots + nonCritHealthShots,
-        //totalShotsNonCrit: armorShots + nonCritHealthShots,
-        //totalShotsFullCrit: armorShots + fullCritHealthShots,
-    };
+    // Use the same armor resolution for constant and variable projectile damage.
+    return weaponShotsToKillPerShot(() => weaponDamage, weaponCritMultiplier, armorPenetration,
+        enemyHealth, enemyArmor, armorlayer, enemyName);
 }
 
 function normalizePelletPopperHits(hits, projectiles = 1) {
@@ -1608,13 +1323,12 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
     const smgArmorBonus = isSkillEquipped('SMGAdept')
         ? 1 + (SKILLS.SMGAdept?.modifier ?? 0.02) * (SKILL_VALUES.SMGAdept ?? 1) : 1;
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
+    const armorCrit = enemy.incomingArmorDamageCriticalMultiplier ?? ARMOR_CRIT_COEFFICIENT;
     const layers = Math.max(0, Math.floor(enemy.armorLayer || 0));
     const layerValue = layers > 0 ? enemy.armor / layers : 0;
-    const armorTolerance = Math.max(1, enemy.armor, 80 * layers) * Number.EPSILON * 16;
+    const armorTolerance = Math.max(1, enemy.armor) * Number.EPSILON * 16;
     const healthTolerance = Math.max(1, enemy.health) * Number.EPSILON * 16;
     const visorTolerance = Math.max(1, enemy.visorArmor ?? 0) * Number.EPSILON * 16;
-    const advancedArmor = (fireData.midasTouchEnabled && (naturalCriticalDamage || sprayAndPrayActive)) || isSkillEquipped('BreakingPoint') ||
-        isSkillEquipped('Cracked') || isSkillEquipped('ArmorPiercing');
     const penetrationIncrement = isSkillEquipped('BreakingPoint')
         ? (isSkillMastered('BreakingPoint')
             ? (SKILLS.BreakingPoint.masteredmodifier ?? 0.15)
@@ -1653,7 +1367,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         const isCriticalDamage = naturalCriticalDamage || forcedCritical;
         const shotCritMultiplier = isCriticalDamage ? weaponCritMultiplier : 1;
         const headshotArmorBonus = isCriticalDamage ? criticalArmorBonus : 1;
-        const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * 0.54 : 1;
+        const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * armorCrit : 1;
         let triggeredCritical = false;
         let penetratedCritical = false;
 
@@ -1679,10 +1393,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 damage /= 1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1);
             }
             const effectivePenetration = getDynamicArmorPenetration(fireData, stacks, midasStacks, breakingBonus);
-            const requiredArmorDamage = 80 * Math.max(layers - Math.floor(effectivePenetration), 0);
-            const hitsArmor = advancedArmor
-                ? layers > 0 && remainingArmor > armorTolerance && Math.floor(effectivePenetration) < remainingLayers
-                : damageToArmor < requiredArmorDamage - armorTolerance;
+            const hitsArmor = armorBlocksHit(remainingArmor, layerValue, effectivePenetration, armorTolerance);
 
             if (hitsArmor) {
                 if (isCriticalDamage) armoredCrits++;
@@ -1691,7 +1402,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 const armorDamageBeforeCracked = hardCastArmorDamage * smgArmorBonus;
                 if (hardCastEquipped) {
                     const actualArmorHit = Math.min(hardCastArmorDamage, Math.max(0, remainingArmor));
-                    remainingHealth -= actualArmorHit / baseArmorMultiplier * 0.15 *
+                    remainingHealth -= actualArmorHit / baseArmorMultiplier * HARD_CAST_PASSTHROUGH *
                         shotCritMultiplier * (1 + hollowPointBonus);
                 }
                 const previousLayers = remainingLayers;
@@ -1700,25 +1411,21 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 damageToArmor += armorDamage;
                 if (isSkillEquipped('ArmorPiercing') && armorDamageBeforeCracked > layerValue &&
                     isCriticalDamage && armorDamageBeforeCracked < enemy.armor) {
-                    remainingArmor -= Math.floor(layerValue);
+                    remainingArmor -= layerValue;
                     if (remainingArmor <= 0) {
                         remainingArmor = 0;
                         damageToArmor = enemy.armor;
                     } else {
-                        damageToArmor += Math.floor(layerValue);
+                        damageToArmor += layerValue;
                     }
                 }
                 const totalOverflow = Math.max(0, damageToArmor - enemy.armor);
-                // Retain the existing armor-phase formula for Double-Cross.
-                const armorPhaseContinues = advancedArmor
-                    ? remainingArmor > armorTolerance &&
-                        Math.floor(effectivePenetration + Math.max(0, penetrationIncrement)) <
-                        Math.max(0, Math.ceil((remainingArmor - armorTolerance) / layerValue))
-                    : damageToArmor < requiredArmorDamage - armorTolerance;
+                const armorPhaseContinues = armorBlocksHit(remainingArmor, layerValue,
+                    effectivePenetration + Math.max(0, penetrationIncrement), armorTolerance);
                 const deferOverflow = fireData.pelletPopperInitialHits != null && armorPhaseContinues;
                 const newOverflow = deferOverflow ? 0 : Math.max(0, totalOverflow - processedOverflow);
                 remainingHealth -= newOverflow * shotCritMultiplier / headshotArmorBonus /
-                    (1 + shotCritMultiplier * 0.54) * (1 + hollowPointBonus);
+                    (1 + shotCritMultiplier * armorCrit) * (1 + hollowPointBonus);
                 if (!deferOverflow) processedOverflow = Math.max(processedOverflow, totalOverflow);
                 breakingBonus += Math.max(0, penetrationIncrement);
                 remainingLayers = layerValue > 0
@@ -1779,9 +1486,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
     return result();
 }
 
-// Variable-damage counterpart of weaponShotsToKillByArmorLayer. The existing
-// armor, overflow and skill formulas are retained, while damage is read anew
-// for each projectile. Callers group projectiles into one fired round.
+// Read damage for each projectile. Callers group projectiles into one fired round.
 function weaponShotsToKillPerShot(
     damageForProjectile,
     weaponCritMultiplier,
@@ -1791,6 +1496,7 @@ function weaponShotsToKillPerShot(
     armorlayer,
     enemyName = ''
 ) {
+    const armorCrit = enemyName === 'Drone' ? ENEMIES.drone.incomingArmorDamageCriticalMultiplier : ARMOR_CRIT_COEFFICIENT;
     if (enemyName === 'Drone') weaponCritMultiplier = 1;
     const isCritical = weaponCritMultiplier !== 1;
     let armorShots = 0, healthShots = 0;
@@ -1815,7 +1521,7 @@ function weaponShotsToKillPerShot(
             ? (SKILLS.HeadGames?.modifier ?? 0) * (SKILL_VALUES.HeadGames ?? 1) : 0)
             + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0)
         : 1;
-    const baseArmorMultiplier = isCritical ? 1 + weaponCritMultiplier * 0.54 : 1;
+    const baseArmorMultiplier = isCritical ? 1 + weaponCritMultiplier * armorCrit : 1;
     const smgArmorBonus = isSkillEquipped('SMGAdept')
         ? 1 + (SKILLS.SMGAdept?.modifier ?? 0.02) * (SKILL_VALUES.SMGAdept ?? 1) : 1;
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
@@ -1829,12 +1535,9 @@ function weaponShotsToKillPerShot(
     };
 
     const layers = Math.max(0, Math.floor(armorlayer || 0));
-    const requiredArmorDamage = 80 * Math.max(layers - Math.floor(armorPenetration || 0), 0);
-    const armorTolerance = Math.max(1, enemyArmor, requiredArmorDamage) * Number.EPSILON * 16;
+    const armorTolerance = Math.max(1, enemyArmor) * Number.EPSILON * 16;
     const healthTolerance = Math.max(1, enemyHealth) * Number.EPSILON * 16;
     const layerValue = layers > 0 ? enemyArmor / layers : 0;
-    const advancedArmor = isSkillEquipped('BreakingPoint') ||
-        isSkillEquipped('Cracked') || isSkillEquipped('ArmorPiercing');
     const penetrationIncrement = isSkillEquipped('BreakingPoint')
         ? (isSkillMastered('BreakingPoint')
             ? (SKILLS.BreakingPoint.masteredmodifier ?? 0.15)
@@ -1842,16 +1545,14 @@ function weaponShotsToKillPerShot(
     let remainingArmor = enemyArmor, remainingLayers = layers;
     let currentPenetration = armorPenetration ?? 0;
     let damageToArmor = 0, crackedBonus = 0, hardCastHealthDamage = 0;
-    const needsArmorHit = () => advancedArmor
-        ? layers > 0 && remainingArmor > armorTolerance && Math.floor(currentPenetration) < remainingLayers
-        : damageToArmor < requiredArmorDamage - armorTolerance;
+    const needsArmorHit = () => armorBlocksHit(remainingArmor, layerValue, currentPenetration, armorTolerance);
 
     while (needsArmorHit()) {
         const hit = readHit(armorShots);
         armorShots++;
         if (hardCastEquipped) {
             const actualArmorHit = Math.min(hit.hardCastArmorDamage, Math.max(0, remainingArmor));
-            hardCastHealthDamage += actualArmorHit / baseArmorMultiplier * 0.15 *
+            hardCastHealthDamage += actualArmorHit / baseArmorMultiplier * HARD_CAST_PASSTHROUGH *
                 weaponCritMultiplier * (1 + hollowPointBonus);
         }
         const previousLayers = remainingLayers;
@@ -1860,12 +1561,12 @@ function weaponShotsToKillPerShot(
         damageToArmor += armorDamage;
         if (isSkillEquipped('ArmorPiercing') && hit.armorDamage > layerValue &&
             isCritical && hit.armorDamage < enemyArmor) {
-            remainingArmor -= Math.floor(layerValue);
+            remainingArmor -= layerValue;
             if (remainingArmor <= 0) {
                 remainingArmor = 0;
                 damageToArmor = enemyArmor;
             } else {
-                damageToArmor += Math.floor(layerValue);
+                damageToArmor += layerValue;
             }
         }
         if (hardCastEquipped && hardCastHealthDamage >= enemyHealth - healthTolerance) return result();
@@ -1879,11 +1580,10 @@ function weaponShotsToKillPerShot(
         }
     }
 
-    // Normalize the last armor hit's overflow using the same factors as the
-    // fixed-damage calculator. Cracked's accumulated bonus applies to health.
+    // Only damage beyond the entire armor pool overflows into health.
     let overflowDamage = Math.max(0, damageToArmor - enemyArmor);
     overflowDamage *= weaponCritMultiplier / headshotArmorBonus /
-        (1 + weaponCritMultiplier * 0.54) * (1 + hollowPointBonus);
+        (1 + weaponCritMultiplier * armorCrit) * (1 + hollowPointBonus);
     let remainingHealth = Math.max(0, enemyHealth - hardCastHealthDamage - overflowDamage);
     while (remainingHealth > healthTolerance) {
         const hit = readHit(armorShots + healthShots);
@@ -1975,6 +1675,7 @@ function populateWeaponSelector() {
         selectableWeapon.innerHTML = selectableWeaponTemplate.innerHTML;
         selectableWeapon.classList = ['selectable-weapon'];
         selectableWeapon.style = `
+            --weapon-icon-size: ${WEAPON_DATA[weapon].displayIcon.source?.startsWith('T_UI_Icon_') ? 'contain' : 'auto'};
             --image-x-offset: ${
                 WEAPON_DATA[weapon].displayIcon.offset.x * -1
             }px;
@@ -2649,13 +2350,16 @@ function populateLoadout(selectedWeapon) {
 
     document.querySelector('#loadout h2').innerHTML = weapon.displayName;
 
-    document
-        .querySelector('#loadout h3')
-        .setAttribute(
-            'data-localisation-key',
-            'weapon-class-' + weapon.class.toLowerCase().replace(' ', '-')
-        );
-    localise(document.querySelector('#loadout h3'));
+    const heading = document.querySelector('#loadout h3');
+    const classKey = 'weapon-class-' + weapon.class.toLowerCase().replace(' ', '-');
+    heading.replaceChildren();
+    for (const key of [classKey, ...(weapon.traits ?? [])]) {
+        const part = document.createElement('span');
+        setLocalizationAttributes(part, key);
+        part.textContent = getLocalisation(key) || (key === classKey ? weapon.class : key.split('.').pop());
+        if (heading.childNodes.length) heading.append(' · ');
+        heading.append(part);
+    }
 
     attachmentsSection.innerHTML = '';
 
@@ -2966,7 +2670,7 @@ function populateLoadout(selectedWeapon) {
                         const description = getLocalisation(descriptionKey) ?? attachmentData.description;
                         attachmentStats.push(
                             attachment === 'Perk_Sabot'
-                                ? description.replaceAll('{ArmorPassthrough}', '15%')
+                                ? description.replaceAll('{ArmorPassthrough}', HARD_CAST_PASSTHROUGH * 100 + '%')
                                 : description
                         );
                     }
@@ -3811,7 +3515,7 @@ function getEnemyData(enemy) {
 
     return {
         ...base,
-        health: scaleEnemyStat(base.health, [1, 1.1, 1.25, 1.4][index]),
+        health: scaleEnemyStat(base.health, multipliers?.health?.[index] ?? 1),
         armor: scaleEnemyStat(base.armor, multipliers?.armor?.[index] ?? 1),
         armorLayer: scaleEnemyStat(base.armorLayer, multipliers?.armorLayer?.[index] ?? 1),
         ...(visor && {
