@@ -140,22 +140,17 @@ function preloadImages(imageUrls) {
 }
 
 const SKILL_ICONS_TO_PRELOAD = [
-        'images/payday/AR_AR_Proficency.png',
-        'images/payday/AR_AR_Proficency_ACED.png',
+        'images/payday/T_UI_SkillIcon_Rifleman.png',
         'images/payday/AR_Crack_Open.png',
         'images/payday/AR_Crack_Open_ACED.png',
-        'images/payday/AR__Hollow_Point_Rounds.png',
-        'images/payday/AR__Hollow_Point_Rounds_ACED.png',
+        'images/payday/T_UI_SkillIcons_Hollowpoint.png',
         'images/payday/Skills2_Profesional_Sniper_Sniper_Expert.png',
         'images/payday/Skills2_Profesional_Sniper_Sniper_Expert_ACED.png',
-        'images/payday/Skills2_Ninja_SMG_SMG_Proficiency.png',
-        'images/payday/Skills2_Ninja_SMG_SMG_Proficiency_ACED.png',
-        'images/payday/Skills2_Ninja_SMG_Brick_Buster.png',
-        'images/payday/Skills2_Ninja_SMG_Brick_Buster_ACED.png',
+        'images/payday/T_UI_SkillIcon_ArmorShredder.png',
+        'images/payday/T_UI_SkillIcon_Cracked.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert_ACED.png',
-        'images/payday/Skills2_Mechanic_Shotgun_Point_Blank.png',
-        'images/payday/Skills2_Mechanic_Shotgun_Point_Blank_ACED.png',
+        'images/payday/T_UI_SkillIcon_PointBlank.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Obilterator.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Obilterator_ACED.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert.png',
@@ -182,17 +177,11 @@ const SKILLS = {
     Rifleman: {
         name: 'skills-Rifleman',
         description: 'skills-Rifleman-desc',
-        icons: {
-            base: 'images/Skills2.0/AR_AR_Proficency.png',
-            mastered: 'images/Skills2.0/AR_AR_Proficency_ACED.png',
-        },
-        iconOffset: {
-            x: 192,
-            y: 1280,
-        },
-        modifier: 0.1,
-        reloadSpeedModifier: 0.025,
-        allowedClasses: ['Assault Rifle','LMG'],
+        iconBase: 'images/payday/T_UI_SkillIcon_Rifleman.png',
+        visible: true,
+        modifier: 1,
+        allowedClasses: ['Marksman'],
+        allowedTraits: ['Weapon.Trait.Bruiser'],
     },
     BreakingPoint: {
         name: 'skills-breaking-point',
@@ -215,14 +204,7 @@ const SKILLS = {
         allowedTraits: ['Weapon.Trait.Mayhem'],
         description: 'skills-HollowPointRounds-desc',
         basemodifier: 0.20,
-        icons: {
-            base: 'images/Skills2.0/AR__Hollow_Point_Rounds.png',
-            mastered: 'images/Skills2.0/AR__Hollow_Point_Rounds_ACED.png',
-        },
-        iconOffset: {
-            x: 320,
-            y: 1280,
-        },
+        iconBase: 'images/payday/T_UI_SkillIcons_Hollowpoint.png',
         allowedClasses: ['Pistol'],
     },    
     HeadGames: {
@@ -271,27 +253,20 @@ const SKILLS = {
     SMGAdept: {
         name: 'skills-SMGAdept',
         description: 'skills-SMGAdept-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Ninja_SMG_SMG_Proficiency.png',
-            mastered: 'images/Skills2.0/Skills2_Ninja_SMG_SMG_Proficiency_ACED.png',
-        },
-        iconOffset: {
-            x: 192,
-            y: 1280,
-        },
-        modifier: 0.02,
-        allowedClasses: ['SMG'], 
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_ArmorShredder.png',
+        modifier: 0.15,
+        allowedClasses: ['SMG'],
+        allowedTraits: ['Weapon.Trait.Versatile'],
     },
     Cracked: {
         name: 'skills-Cracked',
         description: 'skills-Cracked-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Ninja_SMG_Brick_Buster.png',
-            mastered: 'images/Skills2.0/Skills2_Ninja_SMG_Brick_Buster_ACED.png',
-        },
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_Cracked.png',
         basemodifier: 0.1,
-        masteredmodifier: 0.3,
         allowedClasses: ['SMG'],
+        allowedTraits: ['Weapon.Trait.Bruiser'],
     },
     SMGenius: {
         name: 'skills-SMGenius',
@@ -327,14 +302,7 @@ const SKILLS = {
     PointBlank: {
         name: 'skills-PointBlank',
         description: 'skills-PointBlank-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Mechanic_Shotgun_Point_Blank.png',
-            mastered: 'images/Skills2.0/Skills2_Mechanic_Shotgun_Point_Blank_ACED.png',
-        },
-        iconOffset: {
-            x: 320,
-            y: 1280,
-        },
+        iconBase: 'images/payday/T_UI_SkillIcon_PointBlank.png',
         visible: true,
         distancemodifier: 300,
         basemodifier: 0.10,
@@ -469,13 +437,10 @@ const SKILLS = {
 
 // minimal skill numeric values (persist across populateSkills calls)
 const SKILL_VALUES = {
-    // Rifleman adjustable value (1..12)
-    Rifleman: 1,
     // HeadGames adjustable value (1..12)
     HeadGames: 1,
     // New counter for percentage display (0..100%)
     HeadGamesPercentage: 0,
-    SMGAdept: 1,
     CallingShotgun: 1,
     Bullseye: 1,
     BullseyeMode: 'Unmarkmodifier',
@@ -902,15 +867,8 @@ function applyLoadout(weapon, skills, attachments) {
     }
 
 
-    if (isSkillEquipped('Rifleman')) {
-        const rv = SKILL_VALUES.Rifleman ?? 1;
-        fireData.armorPenetration += rv * (SKILLS.Rifleman?.modifier ?? 0.1);
-        
-        if (isSkillMastered('Rifleman')) {
-            const reloadSpeedBonus = (SKILL_VALUES.Rifleman ?? 1) * (SKILLS.Rifleman?.reloadSpeedModifier ?? 0.025); // 将百分比转换为小数
-            updatedWeapon.reloadTime /= (1 + reloadSpeedBonus); 
-            updatedWeapon.reloadEmptyTime /= (1 + reloadSpeedBonus * 2); 
-        }
+    if (isSkillEquipped('Rifleman') && matchesSkillWeapon(SKILLS.Rifleman, WEAPON_DATA[weapon])) {
+        fireData.armorPenetration += SKILLS.Rifleman.modifier;
     }
     if(isSkillMastered('SkullTrauma')){
         updatedWeapon.reloadTime /= (1 + SKILLS.SkullTrauma?.reloadSpeedModifier); // 将百分比转换为小数
@@ -1179,11 +1137,11 @@ function armorBlocksHit(remainingArmor, layerValue, penetration, tolerance) {
 }
 
 function weaponShotsToKillByArmorLayer(
-    weaponDamage, weaponCritMultiplier, armorPenetration, enemyHealth, enemyArmor, armorlayer, enemyName = ''
+    weaponDamage, weaponCritMultiplier, armorPenetration, enemyHealth, enemyArmor, armorlayer, enemyName = '', projectiles = 1
 ) {
     // Use the same armor resolution for constant and variable projectile damage.
     return weaponShotsToKillPerShot(() => weaponDamage, weaponCritMultiplier, armorPenetration,
-        enemyHealth, enemyArmor, armorlayer, enemyName);
+        enemyHealth, enemyArmor, armorlayer, enemyName, projectiles);
 }
 
 function normalizePelletPopperHits(hits, projectiles = 1) {
@@ -1300,7 +1258,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             ? (SKILLS.HeadGames?.modifier ?? 0) * (SKILL_VALUES.HeadGames ?? 1) : 0)
             + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0);
     const smgArmorBonus = isSkillEquipped('SMGAdept')
-        ? 1 + (SKILLS.SMGAdept?.modifier ?? 0.02) * (SKILL_VALUES.SMGAdept ?? 1) : 1;
+        ? 1 + SKILLS.SMGAdept.modifier : 1;
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
     const armorCrit = enemy.incomingArmorDamageCriticalMultiplier ?? ARMOR_CRIT_COEFFICIENT;
     const layers = Math.max(0, Math.floor(enemy.armorLayer || 0));
@@ -1347,6 +1305,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         const shotCritMultiplier = isCriticalDamage ? weaponCritMultiplier : 1;
         const headshotArmorBonus = isCriticalDamage ? criticalArmorBonus : 1;
         const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * armorCrit : 1;
+        const roundCrackedBonus = crackedBonus;
         let triggeredCritical = false;
         let penetratedCritical = false;
 
@@ -1385,7 +1344,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                         shotCritMultiplier * (1 + hollowPointBonus);
                 }
                 const previousLayers = remainingLayers;
-                const armorDamage = armorDamageBeforeCracked * (1 + crackedBonus);
+                const armorDamage = armorDamageBeforeCracked * (1 + roundCrackedBonus);
                 remainingArmor -= armorDamage;
                 damageToArmor += armorDamage;
                 if (isSkillEquipped('ArmorPiercing') && armorDamageBeforeCracked > layerValue &&
@@ -1404,21 +1363,19 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 const deferOverflow = fireData.pelletPopperInitialHits != null && armorPhaseContinues;
                 const newOverflow = deferOverflow ? 0 : Math.max(0, totalOverflow - processedOverflow);
                 remainingHealth -= newOverflow * shotCritMultiplier / headshotArmorBonus /
-                    (1 + shotCritMultiplier * armorCrit) * (1 + hollowPointBonus);
+                    baseArmorMultiplier / smgArmorBonus * (1 + hollowPointBonus);
                 if (!deferOverflow) processedOverflow = Math.max(processedOverflow, totalOverflow);
                 breakingBonus += Math.max(0, penetrationIncrement);
                 remainingLayers = layerValue > 0
                     ? Math.max(0, Math.ceil((remainingArmor - armorTolerance) / layerValue)) : 0;
                 if (isSkillEquipped('Cracked') && previousLayers > remainingLayers) {
-                    crackedBonus += isSkillMastered('Cracked')
-                        ? (SKILLS.Cracked?.masteredmodifier ?? 0.3)
-                        : (SKILLS.Cracked?.basemodifier ?? 0.1);
+                    crackedBonus += SKILLS.Cracked.basemodifier;
                 }
             } else {
                 if (isCriticalDamage) unarmoredCrits++;
                 else unarmoredNonCrits++;
                 remainingHealth -= damage * shotCritMultiplier *
-                    (1 + hollowPointBonus) * (1 + crackedBonus);
+                    (1 + hollowPointBonus) * (1 + roundCrackedBonus);
                 if (isCriticalDamage && remainingArmor > armorTolerance && remainingLayers > 0) {
                     penetratedCritical = true;
                 }
@@ -1456,9 +1413,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             damageToArmor += removedArmor;
             remainingLayers = Math.max(0, remainingLayers - 1);
             if (isSkillEquipped('Cracked') && removedArmor > armorTolerance) {
-                crackedBonus += isSkillMastered('Cracked')
-                    ? (SKILLS.Cracked?.masteredmodifier ?? 0.3)
-                    : (SKILLS.Cracked?.basemodifier ?? 0.1);
+                crackedBonus += SKILLS.Cracked.basemodifier;
             }
         }
     }
@@ -1473,7 +1428,8 @@ function weaponShotsToKillPerShot(
     enemyHealth,
     enemyArmor,
     armorlayer,
-    enemyName = ''
+    enemyName = '',
+    projectiles = 1
 ) {
     const armorCrit = enemyName === 'Drone' ? ENEMIES.drone.incomingArmorDamageCriticalMultiplier : ARMOR_CRIT_COEFFICIENT;
     if (enemyName === 'Drone') weaponCritMultiplier = 1;
@@ -1500,9 +1456,12 @@ function weaponShotsToKillPerShot(
         : 1;
     const baseArmorMultiplier = isCritical ? 1 + weaponCritMultiplier * armorCrit : 1;
     const smgArmorBonus = isSkillEquipped('SMGAdept')
-        ? 1 + (SKILLS.SMGAdept?.modifier ?? 0.02) * (SKILL_VALUES.SMGAdept ?? 1) : 1;
+        ? 1 + SKILLS.SMGAdept.modifier : 1;
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
+    // Freeze vulnerability for the entire round, even when pellets cross from armor to health.
+    let roundCrackedBonus = 0;
     const readHit = (index) => {
+        if (index % projectiles === 0) roundCrackedBonus = crackedBonus;
         let damage = damageForProjectile(index);
         if (enemyName === 'Bulldozer' && isSkillEquipped('Sunburn')) {
             damage /= 1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1);
@@ -1533,7 +1492,7 @@ function weaponShotsToKillPerShot(
                 weaponCritMultiplier * (1 + hollowPointBonus);
         }
         const previousLayers = remainingLayers;
-        const armorDamage = hit.armorDamage * (1 + crackedBonus);
+        const armorDamage = hit.armorDamage * (1 + roundCrackedBonus);
         remainingArmor -= armorDamage;
         damageToArmor += armorDamage;
         if (isSkillEquipped('ArmorPiercing') && hit.armorDamage > layerValue &&
@@ -1551,21 +1510,19 @@ function weaponShotsToKillPerShot(
         remainingLayers = layerValue > 0
             ? Math.max(0, Math.ceil((remainingArmor - armorTolerance) / layerValue)) : 0;
         if (isSkillEquipped('Cracked') && previousLayers > remainingLayers) {
-            crackedBonus += isSkillMastered('Cracked')
-                ? (SKILLS.Cracked?.masteredmodifier ?? 0.3)
-                : (SKILLS.Cracked?.basemodifier ?? 0.1);
+            crackedBonus += SKILLS.Cracked.basemodifier;
         }
     }
 
     // Only damage beyond the entire armor pool overflows into health.
     let overflowDamage = Math.max(0, damageToArmor - enemyArmor);
     overflowDamage *= weaponCritMultiplier / headshotArmorBonus /
-        (1 + weaponCritMultiplier * armorCrit) * (1 + hollowPointBonus);
+        baseArmorMultiplier / smgArmorBonus * (1 + hollowPointBonus);
     let remainingHealth = Math.max(0, enemyHealth - hardCastHealthDamage - overflowDamage);
     while (remainingHealth > healthTolerance) {
         const hit = readHit(armorShots + healthShots);
         remainingHealth -= hit.damage * weaponCritMultiplier *
-            (1 + hollowPointBonus) * (1 + crackedBonus);
+            (1 + hollowPointBonus) * (1 + roundCrackedBonus);
         healthShots++;
     }
     return result();
@@ -2089,16 +2046,10 @@ function populateSkills(weapon) {
         // overlay img is now provided in template (no dynamic creation needed)
         const overlay = skillLabel.querySelector('.skill-mastered-overlay');
 //skill value span
-        if (skill === 'Rifleman') {
-            createSkillCounter(selectableSkill, 'Rifleman', 'rifleman-counter', 'rifleman-value', 'rifleman-minus', 'rifleman-plus');
-        }
         if (skill === 'HeadGames') {
             createSkillCounter(selectableSkill, 'HeadGames', 'headgames-counter', 'headgames-value', 'headgames-minus', 'headgames-plus');
             // Create percentage counter below HeadGames counter
             createPercentageCounter(selectableSkill, 'HeadGamesPercentage', 'headgames-percentage-counter', 'headgames-percentage-value', 'headgames-percentage-minus', 'headgames-percentage-plus');
-        }
-        if (skill === 'SMGAdept') {
-            createSkillCounter(selectableSkill, 'SMGAdept', 'SMGAdept-counter', 'SMGAdept-value', 'SMGAdept-minus', 'SMGAdept-plus');
         }
         if (skill === 'CallingShotgun') {
             createSkillCounter(selectableSkill, 'CallingShotgun', 'CallingShotgun-counter', 'CallingShotgun-value', 'CallingShotgun-minus', 'CallingShotgun-plus');
@@ -3276,7 +3227,9 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                 ? shotDamage / (1 + (SKILLS.Sunburn?.modifier ?? 0) * (SKILL_VALUES.Sunburn ?? 1))
                 : shotDamage;
             return enemy.displayName === 'Bulldozer'
-                ? (baseDamage + baseDamage * multiplier * 0.2) * headshotBonus : baseDamage;
+                ? (baseDamage + baseDamage * multiplier * 0.2) * headshotBonus *
+                    (isSkillEquipped('SMGAdept') ? 1 + SKILLS.SMGAdept.modifier : 1)
+                : baseDamage;
         };
         if (fireData.pelletPopperInitialHits != null || (fireData.targetPracticeEnabled && (criticalHits ||
             (headshots && enemy.displayName === 'Bulldozer') || fireData.targetPracticeInitiallyActive)) ||
@@ -3330,10 +3283,10 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
             enemy.health,
             enemyArmor,
             enemyArmorLayer,
-            enemy.displayName
+            enemy.displayName, projectiles
         ) : weaponShotsToKillByArmorLayer(
             damage, multiplier, fireData.armorPenetration,
-            enemy.health, enemyArmor, enemyArmorLayer, enemy.displayName
+            enemy.health, enemyArmor, enemyArmorLayer, enemy.displayName, projectiles
         );
         if (hasVisor) {
             const shotsToBreakVisor = visorProjectiles ??
