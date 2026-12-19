@@ -211,9 +211,10 @@ const SKILLS = {
     },
     HollowPointRounds: {
         name: 'skills-HollowPointRounds',
+        visible: true,
+        allowedTraits: ['Weapon.Trait.Mayhem'],
         description: 'skills-HollowPointRounds-desc',
-        basemodifier: 0.15,
-        masteredmodifier: 0.40,
+        basemodifier: 0.20,
         icons: {
             base: 'images/Skills2.0/AR__Hollow_Point_Rounds.png',
             mastered: 'images/Skills2.0/AR__Hollow_Point_Rounds_ACED.png',
@@ -222,7 +223,7 @@ const SKILLS = {
             x: 320,
             y: 1280,
         },
-        allowedClasses: ['Assault Rifle','LMG'],
+        allowedClasses: ['Pistol'],
     },    
     HeadGames: {
         name: 'skills-HeadGames',
@@ -334,11 +335,24 @@ const SKILLS = {
             x: 320,
             y: 1280,
         },
-        distancemodifier:500,
-        Mdistancemodifier:300,
-        basemodifier: 0.2,
-        masteredmodifier: 0.5,
-        allowedClasses: ['Shotgun'],
+        visible: true,
+        distancemodifier: 300,
+        basemodifier: 0.10,
+    },
+    SweetSpot: {
+        name: 'skills-SweetSpot',
+        description: 'skills-SweetSpot-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_SweetSpot.png',
+        distancemodifier: 1000,
+        basemodifier: 0.10,
+    },
+    Crackshot: {
+        name: 'skills-Crackshot',
+        description: 'skills-Crackshot-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_CrackShot.png',
+        basemodifier: 0.20,
     },
     Annihilation: {
         name: 'skills-Annihilation',
@@ -762,21 +776,7 @@ function applyLoadout(weapon, skills, attachments) {
     fireData.damageDistanceArray = fireData.damageDistanceArray.map(
         (damageStep) => {
             const baseDamage = damageStep.damage;
-            let damage = baseDamage;
-            let pointBlankMultiplier = 1;
-            let distance = isSkillMastered('PointBlank')
-                ? SKILLS['PointBlank'].Mdistancemodifier
-                : SKILLS['PointBlank'].distancemodifier
-            // Point Blank multiplies damage within its effective range.
-            if (
-                isSkillEquipped('PointBlank') &&
-                damageStep.distance + rangeModifier <= distance
-            ){const pointBlankModifier = isSkillMastered('PointBlank') 
-                ? SKILLS['PointBlank'].masteredmodifier 
-                : SKILLS['PointBlank'].basemodifier;
-                pointBlankMultiplier = 1 + pointBlankModifier;
-                damage *= damageModifier * pointBlankMultiplier;
-            }else damage *= damageModifier;
+            const damage = baseDamage * damageModifier;
             if(isSkillEquipped('CallingShotgun')){
                 const CSvalue = SKILL_VALUES.CallingShotgun ?? 1;
                 damageStep.distance *= 1+SKILLS['CallingShotgun'].modifier*CSvalue;
@@ -785,7 +785,7 @@ function applyLoadout(weapon, skills, attachments) {
                 damage: damage,
                 distance: damageStep.distance + rangeModifier,
                 ...(fireData.pelletPopperInitialHits != null && {
-                    pelletPopperDamagePerBonus: baseDamage * pelletPopperDamageScale * pointBlankMultiplier,
+                    pelletPopperDamagePerBonus: baseDamage * pelletPopperDamageScale,
                 }),
             };
         }
@@ -803,56 +803,37 @@ function applyLoadout(weapon, skills, attachments) {
         return item.distance === Math.max(...sameDamageItems.map(x => x.distance));
     });
 
-    if (isSkillEquipped('PointBlank')) {
-             let distance = isSkillMastered('PointBlank')
-                ? SKILLS['PointBlank'].Mdistancemodifier
-                : SKILLS['PointBlank'].distancemodifier
-            const pointBlankModifier = isSkillMastered('PointBlank') 
-                ? SKILLS['PointBlank'].masteredmodifier 
-                : SKILLS['PointBlank'].basemodifier;
-        if (fireData.damageDistanceArray[0].distance > distance) {
-            // Insert Point Blank's effective-range breakpoint at the start.
-            fireData.damageDistanceArray.unshift({
-                damage:
-                    WEAPON_DATA[weapon].fireData.damageDistanceArray[0].damage *
-                    (damageModifier * (1 + pointBlankModifier)),
-                distance: distance,
-                ...(fireData.pelletPopperInitialHits != null && {
-                    pelletPopperDamagePerBonus: WEAPON_DATA[weapon].fireData
-                        .damageDistanceArray[0].damage * pelletPopperDamageScale * (1 + pointBlankModifier),
-                }),
-            });
-        } else if (fireData.damageDistanceArray[0].distance < distance) {
-            // Insert Point Blank's effective-range breakpoint after the first step.
-            const damage =
-                WEAPON_DATA[weapon].fireData.damageDistanceArray[1].damage *
-                (damageModifier * (1 + pointBlankModifier));
-
-            fireData.damageDistanceArray.splice(1, 0, {
-                damage: damage,
-                distance: distance,
-                ...(fireData.pelletPopperInitialHits != null && {
-                    pelletPopperDamagePerBonus: WEAPON_DATA[weapon].fireData
-                        .damageDistanceArray[1].damage * pelletPopperDamageScale * (1 + pointBlankModifier),
-                }),
-            });
-            
-            const uniqueDamageArray = [];
-            const damageMap = {};
-            
-            for (let i = fireData.damageDistanceArray.length - 1; i >= 0; i--) {
-                const item = fireData.damageDistanceArray[i];
-                const roundedDamage = Math.round(item.damage * 100) / 100; // 四舍五入到小数点后两位
-                
-                if (!damageMap[roundedDamage] || damageMap[roundedDamage] < item.distance) {
-                    damageMap[roundedDamage] = item.distance;
-                    uniqueDamageArray.unshift(item);
-                }
+    const sweetSpot = isSkillEquipped('SweetSpot');
+    const crackshot = isSkillEquipped('Crackshot');
+    if (isSkillEquipped('PointBlank') || sweetSpot || crackshot) {
+        const steps = fireData.damageDistanceArray;
+        const range = SKILLS.PointBlank.distancemodifier;
+        const midRange = SKILLS.SweetSpot.distancemodifier;
+        const multiplier = 1 + SKILLS.PointBlank.basemodifier;
+        // Each distance is an inclusive upper bound. Sweet Spot includes 10 m.
+        function splitAt(range) {
+            const index = steps.findIndex(step => step.distance >= range);
+            if (index >= 0 && steps[index].distance > range) {
+                steps.splice(index, 0, { ...steps[index], distance: range });
             }
-            
-            fireData.damageDistanceArray = uniqueDamageArray;
         }
-        
+        if (isSkillEquipped('PointBlank') || sweetSpot) splitAt(range);
+        if (sweetSpot || crackshot) splitAt(midRange);
+        for (const step of steps) {
+            if (step.distance > range) {
+                const mid = step.distance <= midRange;
+                if (mid ? sweetSpot : crackshot) {
+                    const bonus = (mid ? SKILLS.SweetSpot : SKILLS.Crackshot).basemodifier;
+                    step.damage *= (damageModifier + bonus) / damageModifier;
+                }
+                continue;
+            }
+            if (!isSkillEquipped('PointBlank')) continue;
+            step.damage *= multiplier;
+            if (step.pelletPopperDamagePerBonus != null) {
+                step.pelletPopperDamagePerBonus *= multiplier;
+            }
+        }
     }
     if (attachments.includes('Perk_Critter') && luckOfDrawTriggered) {
         fireData.damageDistanceArray = fireData.damageDistanceArray.map((step) => ({
@@ -1314,9 +1295,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
     if (!(damageForProjectile(0) > 0)) return impossible();
 
     const hollowPointBonus = isSkillEquipped('HollowPointRounds')
-        ? (isSkillMastered('HollowPointRounds')
-            ? (SKILLS.HollowPointRounds.masteredmodifier ?? 0.4)
-            : (SKILLS.HollowPointRounds.basemodifier ?? 0.15)) : 0;
+        ? SKILLS.HollowPointRounds.basemodifier : 0;
     const criticalArmorBonus = 1 + (isSkillEquipped('HeadGames')
             ? (SKILLS.HeadGames?.modifier ?? 0) * (SKILL_VALUES.HeadGames ?? 1) : 0)
             + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0);
@@ -1513,9 +1492,7 @@ function weaponShotsToKillPerShot(
     }
 
     const hollowPointBonus = isSkillEquipped('HollowPointRounds')
-        ? (isSkillMastered('HollowPointRounds')
-            ? (SKILLS.HollowPointRounds.masteredmodifier ?? 0.4)
-            : (SKILLS.HollowPointRounds.basemodifier ?? 0.15)) : 0;
+        ? SKILLS.HollowPointRounds.basemodifier : 0;
     const headshotArmorBonus = isCritical
         ? 1 + (isSkillEquipped('HeadGames')
             ? (SKILLS.HeadGames?.modifier ?? 0) * (SKILL_VALUES.HeadGames ?? 1) : 0)
@@ -2016,7 +1993,13 @@ function createPercentageCounter(selectableSkill, skillName, counterClass, value
     }
 }
 
-function populateSkills(weaponClass = 'Assault Rifle') {
+function matchesSkillWeapon(skill, weapon) {
+    return !skill.allowedClasses && !skill.allowedTraits ||
+        skill.allowedClasses?.includes(weapon.class) ||
+        skill.allowedTraits?.some(trait => weapon.traits?.includes(trait)) === true;
+}
+
+function populateSkills(weapon) {
     skillSelector.innerHTML = '';
 
     for (const skill in SKILLS) {
@@ -2037,14 +2020,14 @@ function populateSkills(weaponClass = 'Assault Rifle') {
 
         if (equippedSkills.includes(skill)) {
             skillInput.checked = true;
-            skillInput.dataset.state = equippedSkillsMastered.has(skill) ? '2' : '1';
+            skillInput.dataset.state = '1';
         } else {
             skillInput.checked = false;
             skillInput.dataset.state = '0';
         }
 
-        const allowed = SKILLS[skill].allowedClasses;
-        if (weaponClass && Array.isArray(allowed) && !allowed.includes(weaponClass)) {
+        const definition = SKILLS[skill];
+        if (!definition.visible || !matchesSkillWeapon(definition, weapon)) {
             selectableSkill.style.display = 'none';
             skillInput.disabled = true;
             if (skillInput.checked) {
@@ -2181,67 +2164,10 @@ function populateSkills(weaponClass = 'Assault Rifle') {
 
         applyVisualState(skillInput.dataset.state);
 
-        skillInput.addEventListener('click', (event) => {
-            event.preventDefault();
-            const skill = event.target.value;
-            const isEquipped = equippedSkills.includes(skill);
-            const isMastered = equippedSkillsMastered.has(skill);
-            const isDirectMastered = SKILLS[skill]?.directMastered;
-            const isdirectBasiced = SKILLS[skill]?.directBasiced;
-
-            if (isDirectMastered) {
-                if (!isEquipped) {
-                    equippedSkills.push(skill);
-                    equippedSkillsMastered.add(skill);
-                    skillInput.dataset.state = '2';
-                    applyVisualState('2');
-                } else if (isMastered) {
-                    const idx = equippedSkills.indexOf(skill);
-                    if (idx > -1) equippedSkills.splice(idx, 1);
-                    equippedSkillsMastered.delete(skill);
-                    skillInput.dataset.state = '0';
-                    applyVisualState('0');
-                } else {
-                    if (isdirectBasiced) {
-                        const idx = equippedSkills.indexOf(skill);
-                        if (idx > -1) equippedSkills.splice(idx, 1);
-                        equippedSkillsMastered.delete(skill);
-                        skillInput.dataset.state = '0';
-                        applyVisualState('0');
-                    } else {
-                        equippedSkillsMastered.add(skill);
-                        skillInput.dataset.state = '2';
-                        applyVisualState('2');
-                    }
-                }
-            } else {
-                        if (!isEquipped) {
-                            equippedSkills.push(skill);
-                            equippedSkillsMastered.delete(skill);
-                            skillInput.dataset.state = '1';
-                            applyVisualState('1');
-                        } else if (isEquipped && !isMastered) {
-                            if (isdirectBasiced) {
-                                const idx = equippedSkills.indexOf(skill);
-                                if (idx > -1) equippedSkills.splice(idx, 1);
-                                equippedSkillsMastered.delete(skill);
-                                skillInput.dataset.state = '0';
-                                applyVisualState('0');
-                            } else {
-                                equippedSkillsMastered.add(skill);
-                                skillInput.dataset.state = '2';
-                                applyVisualState('2');
-                            }
-                        } else {
-                            const idx = equippedSkills.indexOf(skill);
-                            if (idx > -1) equippedSkills.splice(idx, 1);
-                            equippedSkillsMastered.delete(skill);
-                            skillInput.dataset.state = '0';
-                            applyVisualState('0');
-                        }
-                }
-
-            console.debug('Skill clicked', { skill, state: skillInput.dataset.state });
+        skillInput.addEventListener('change', () => {
+            updateSkills(skill);
+            skillInput.dataset.state = isSkillEquipped(skill) ? '1' : '0';
+            applyVisualState(skillInput.dataset.state);
             updateStatsAfterChange();
 
             // Update SMGenius counter max value if the skill is SMGenius
@@ -2346,7 +2272,7 @@ function populateLoadout(selectedWeapon) {
     midasTouchCrits = 0;
     targetPracticeTriggered = false;
 
-    populateSkills(weapon.class);
+    populateSkills(weapon);
 
     document.querySelector('#loadout h2').innerHTML = weapon.displayName;
 
