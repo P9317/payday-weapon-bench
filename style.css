@@ -388,6 +388,42 @@ h1 {
 
 #skill-selector { margin-bottom: 1.618em }
 
+.skill-stepper:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1.2em 1fr 1.2em;
+    width: 4.536em;
+    height: 1.5em;
+    background: var(--color-surface-dim);
+    border-radius: 0.2em;
+}
+
+.skill .skill-stepper :is(input, button) {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+
+.skill-stepper input {
+    appearance: textfield;
+    width: 100%;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-stepper input::-webkit-inner-spin-button,
+.skill-stepper input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.skill-stepper button { cursor: pointer; }
+.skill-stepper button:hover { background: rgba(255, 255, 255, 0.16); }
+
 .secondary-perk-options-title { margin-bottom: 0.25em;
     font-weight: 600; }
 .secondary-perk-attachment label { border-style: dashed; }
