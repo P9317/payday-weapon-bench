@@ -146,20 +146,20 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/T_UI_SkillIcon_HeadGames.png',
         'images/payday/T_UI_SkillIcon_ArmorShredder.png',
         'images/payday/T_UI_SkillIcon_Cracked.png',
-        'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert.png',
-        'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert_ACED.png',
+        'images/payday/T_UI_SkillIcon_LongBarrel.png',
         'images/payday/T_UI_SkillIcon_PointBlank.png',
         'images/payday/T_UI_SkillIcon_Annihilation.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert.png',
         'images/payday/Skills2_Mechanic_Shotgun_Shotgun_Expert_ACED.png',
-        'images/payday/Skills2_Profesional_Ammo_High_Quality_Bag.png',
-        'images/payday/Skills2_Profesional_Ammo_High_Quality_Bag_ACED.png',
+        'images/payday/T_UI_SkillIcon_BulletFrenzy.png',
+        'images/payday/T_UI_SkillIcon_ArmorBreaker.png',
         'images/payday/Skills2_Hacking_Pistol_Pistol_Exploiter.png',
         'images/payday/Skills2_Hacking_Pistol_Pistol_Exploiter_ACED.png',   
         'images/payday/Skills2_Profesional_Sniper_Graze.png',
         'images/payday/Skills2_Profesional_Sniper_Graze_ACED.png',
         'images/payday/T_UI_SkillIcon_SMGenius.png',
         'images/payday/T_UI_SkillIcon_SeeingRed.png',
+        'images/payday/T_UI_SkillIcon_SmokeAssassin.png',
         'images/payday/T_UI_SkillIcon_Sunburn.png',
         'images/payday/T_UI_SkillIcon_BurnDamage.png',
         'images/payday/T_UI_SkillIcon_ElectricTenderizer.png',
@@ -262,6 +262,15 @@ const SKILLS = {
         allowedClasses: ['Revolver'],
         allowedTraits: ['Weapon.Trait.Mayhem'],
     },
+    LongBarrel: {
+        name: 'skills-LongBarrel',
+        description: 'skills-LongBarrel-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_LongBarrel.png',
+        modifier: 0.25,
+        allowedClasses: ['Revolver'],
+        allowedTraits: ['Weapon.Trait.CQC'],
+    },
     CallingShotgun:{
         name: 'skills-CallingShotgun',
         description: 'skills-CallingShotgun-desc',
@@ -337,6 +346,13 @@ const SKILLS = {
         allowedClasses: ['Pistol','Revolver'],
         directMastered: true,
     },
+    SmokeAssassin: {
+        name: 'skills-SmokeAssassin',
+        description: 'skills-SmokeAssassin-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_SmokeAssassin.png',
+        modifier: 0.5,
+    },
     Sunburn: {
         name: 'skills-Sunburn',
         description: 'skills-Sunburn-desc',
@@ -370,33 +386,20 @@ const SKILLS = {
         iconBase: 'images/payday/T_UI_SkillIcon_SeeingRed.png',
         modifier: 0.15,
     },
-    BulletFrenzy:{
+    BulletFrenzy: {
         name: 'skills-BulletFrenzy',
         description: 'skills-BulletFrenzy-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Profesional_Ammo_High_Grain_Ammo.png',
-            mastered: 'images/Skills2.0/Skills2_Profesional_Ammo_High_Grain_Ammo_ACED.png',
-        },
-        basemodifier: 0.2,
-        masteredmodifier: 0.5,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_BulletFrenzy.png',
+        modifier: 0.25,
     },
-    PremiumBag: {
-        name: 'skills-PremiumBag',
-        description: 'skills-PremiumBag-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Profesional_Ammo_High_Quality_Bag.png',
-            mastered: 'images/Skills2.0/Skills2_Profesional_Ammo_High_Quality_Bag_ACED.png',
-        },
-        iconOffset: {
-            x: 192,
-            y: 1280,
-        },
+    ArmorBreaker: {
+        name: 'skills-ArmorBreaker',
+        description: 'skills-ArmorBreaker-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_ArmorBreaker.png',
         modifier: 2,
-        allowedClasses: ['Assault Rifle','Marksman','Shotgun','Pistol','Revolver','SMG','LMG'],
-        directMastered: true,
     },
-
 };
 
 // minimal skill numeric values (persist across populateSkills calls)
@@ -665,11 +668,7 @@ function applyLoadout(weapon, skills, attachments) {
         if (skills.includes(skill)) damageModifier += SKILLS[skill].modifier;
     }
     if (skills.includes('HulkOut')) damageModifier += SKILLS.HulkOut.modifier;
-    if(isSkillMastered('BulletFrenzy')){
-        damageModifier += SKILLS.BulletFrenzy.masteredmodifier;
-    }else if(isSkillEquipped('BulletFrenzy')){
-        damageModifier += SKILLS.BulletFrenzy.basemodifier;
-    }
+    if (skills.includes('BulletFrenzy')) damageModifier += SKILLS.BulletFrenzy.modifier;
     if (skills.includes('SMGenius') && matchesSkillWeapon(SKILLS.SMGenius, WEAPON_DATA[weapon])) {
         fireData.hotStreakInitial = Math.min(SKILLS.SMGenius.maxStacks, Math.max(0, SKILL_VALUES.SMGenius));
         damageModifier += fireData.hotStreakInitial * SKILLS.SMGenius.modifier;
@@ -686,6 +685,8 @@ function applyLoadout(weapon, skills, attachments) {
     if (fireData.hotStreakInitial != null || fireData.annihilationEnabled) {
         fireData.initialDamageMultiplier = damageModifier;
     }
+    const rangeScale = skills.includes('LongBarrel') && matchesSkillWeapon(SKILLS.LongBarrel, WEAPON_DATA[weapon])
+        ? 1 + SKILLS.LongBarrel.modifier : 1;
     fireData.damageDistanceArray = fireData.damageDistanceArray.map(
         (damageStep) => {
             const baseDamage = damageStep.damage;
@@ -696,7 +697,7 @@ function applyLoadout(weapon, skills, attachments) {
             }
             return {
                 damage: damage,
-                distance: damageStep.distance + rangeModifier,
+                distance: damageStep.distance * rangeScale + rangeModifier,
                 ...(fireData.pelletPopperInitialHits != null && {
                     pelletPopperDamagePerBonus: baseDamage,
                 }),
@@ -778,6 +779,7 @@ function applyLoadout(weapon, skills, attachments) {
     fireData.midasTouchEnabled = attachments.includes('Perk_Smith');
     fireData.midasTouchInitialStacks = fireData.midasTouchEnabled
         ? normalizeMidasTouchStacks(midasTouchCrits) : 0;
+    fireData.smokeHeadshotMultiplier = skills.includes('SmokeAssassin') ? 1 + SKILLS.SmokeAssassin.modifier : 1;
     const headGamesBonus = skills.includes('HeadGames') && matchesSkillWeapon(SKILLS.HeadGames, WEAPON_DATA[weapon])
         ? SKILLS.HeadGames.modifier : 0;
     fireData.criticalDamageMultiplierDistanceArray = fireData.criticalDamageMultiplierDistanceArray.map(
@@ -828,9 +830,7 @@ function applyLoadout(weapon, skills, attachments) {
         updatedWeapon.reloadTime /= (1 + SKILLS.SkullTrauma?.reloadSpeedModifier); // 将百分比转换为小数
         updatedWeapon.reloadEmptyTime /= (1 + SKILLS.SkullTrauma?.reloadSpeedModifier);
     }
-    if(isSkillMastered('PremiumBag')){
-        fireData.armorPenetration += SKILLS.PremiumBag.modifier ?? 2;
-    }
+    if (skills.includes('ArmorBreaker')) fireData.armorPenetration += SKILLS.ArmorBreaker.modifier;
 
     const viewKick = updatedWeapon.recoilData.viewKick;
 
@@ -1264,6 +1264,8 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         const forcedCritical = sprayAndPrayActive &&
             (rounds + 1) % SPRAY_AND_PRAY_SHOT_INTERVAL === 0;
         const isCriticalDamage = naturalCriticalDamage || forcedCritical;
+        const smokeBonus = forcedCritical && (!headshots || enemy.displayName === 'Drone')
+            ? (fireData.smokeHeadshotMultiplier ?? 1) : 1;
         const shotCritMultiplier = isCriticalDamage ? weaponCritMultiplier : 1;
         const headshotArmorBonus = isCriticalDamage ? criticalArmorBonus : 1;
         const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * armorCrit : 1;
@@ -1277,7 +1279,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             const index = rounds * projectiles + pellet;
             let damage = damageForProjectile(index, sharpStartingStacks, sharpStackOffset,
                 !(hitsVisor && enemy.displayName === 'Shield'),
-                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus) * damageMultiplier;
+                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus) * damageMultiplier * smokeBonus;
             if (!(damage > 0)) return impossible();
             roundHits++;
             if (hitsVisor) {
@@ -2696,7 +2698,7 @@ function updateWeaponStats(selectedWeapon) {
     if (isSkillEquipped('SkullTrauma')) {
         baseMultiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
     }
-    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier, 2) + '×/';
+    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier * fireData.smokeHeadshotMultiplier, 2) + '×/';
 
     const baseMultiplierRange = baseMultiplierStat.appendChild(
         document.createElement('span')
@@ -2842,7 +2844,7 @@ function updateWeaponStats(selectedWeapon) {
                 finalMultiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
             }
 
-            critStat.children[1].innerHTML = formatNumber(finalMultiplier, 2) + 'x';
+            critStat.children[1].innerHTML = formatNumber(finalMultiplier * fireData.smokeHeadshotMultiplier, 2) + 'x';
         }
     );
 
@@ -3032,6 +3034,9 @@ function grenadeEffects(enemy) {
 
 function shotsToKillAtDistances(weapon, enemy, headshots) {
     const effects = grenadeEffects(enemy);
+    // Aimed head and visor hits already include smoke here. Forced body crits apply it per round.
+    const targetMultiplier = effects.multiplier *
+        (headshots && enemy.displayName !== 'Drone' ? (weapon.fireData.smokeHeadshotMultiplier ?? 1) : 1);
     const bypassArmor = enemy.displayName === 'Bulldozer' && headshots;
     const enemyArmor = bypassArmor ? 0 : effects.armor;
     const enemyArmorLayer = bypassArmor ? 0 : effects.layers;
@@ -3068,7 +3073,7 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                 (damageStep) => damageStep.distance >= distance
             ) ?? fireData.damageDistanceArray.slice(-1)[0]
         );
-        const damage = selectedDamageStep.damage * effects.multiplier;
+        const damage = selectedDamageStep.damage * targetMultiplier;
         const usesCriticalDamage = headshots || sprayAndPrayActive;
         let multiplier = usesCriticalDamage
             ? (
@@ -3108,7 +3113,7 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
             ? (index, startingStacks = initialStacks, stackOffset = 0, applySharpshooter = true,
                 mixedStacks, pelletPopperBonus = getPelletPopperBonus(fireData.pelletPopperInitialHits ?? 0, projectiles)) => {
                 let shotDamage = damageWithoutSharpshooter +
-                    (selectedDamageStep.pelletPopperDamagePerBonus ?? 0) * pelletPopperBonus * effects.multiplier;
+                    (selectedDamageStep.pelletPopperDamagePerBonus ?? 0) * pelletPopperBonus * targetMultiplier;
                 if (fireData.triggerHappyEnabled) {
                     const roundIndex = Math.floor(index / projectiles);
                     // One stack per fired round; reload starts a new firing streak.
