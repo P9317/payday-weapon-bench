@@ -143,6 +143,7 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/T_UI_SkillIcon_Rifleman.png',
         'images/payday/T_UI_SkillIcon_BreakingPoint.png',
         'images/payday/T_UI_SkillIcons_Hollowpoint.png',
+        'images/payday/T_UI_SkillIcon_DeadlyPrecision.png',
         'images/payday/T_UI_SkillIcon_HeadGames.png',
         'images/payday/T_UI_SkillIcon_ArmorShredder.png',
         'images/payday/T_UI_SkillIcon_Cracked.png',
@@ -160,6 +161,7 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/T_UI_SkillIcon_SMGenius.png',
         'images/payday/T_UI_SkillIcon_SeeingRed.png',
         'images/payday/T_UI_SkillIcon_SkullTrauma.png',
+        'images/payday/T_UI_SkillIcon_ArmorPiercing.png',
         'images/payday/T_UI_SkillIcon_SmokeAssassin.png',
         'images/payday/T_UI_SkillIcon_Sunburn.png',
         'images/payday/T_UI_SkillIcon_BurnDamage.png',
@@ -197,6 +199,16 @@ const SKILLS = {
         iconBase: 'images/payday/T_UI_SkillIcons_Hollowpoint.png',
         allowedClasses: ['Pistol'],
     },    
+    DeadlyPrecision: {
+        name: 'skills-DeadlyPrecision',
+        description: 'skills-DeadlyPrecision-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_DeadlyPrecision.png',
+        modifier: 0.05,
+        maxStacks: 4,
+        allowedClasses: ['Marksman'],
+        allowedTraits: ['Weapon.Trait.Precision'],
+    },
     HeadGames: {
         name: 'skills-HeadGames',
         description: 'skills-HeadGames-desc',
@@ -215,19 +227,13 @@ const SKILLS = {
         allowedClasses: ['Revolver'],
         allowedTraits: ['Weapon.Trait.Precision'],
     },
-    ArmorPiercing:{
+    ArmorPiercing: {
         name: 'skills-ArmorPiercing',
         description: 'skills-ArmorPiercing-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Profesional_Sniper_Piercing_Ammo.png',
-            mastered: 'images/Skills2.0/Skills2_Profesional_Sniper_Piercing_Ammo_ACED.png',
-        },
-        iconOffset: {
-            x: 320,
-            y: 1280,
-        },
-        allowedClasses: ['Marksman'],
-        directBasiced: true,
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_ArmorPiercing.png',
+        allowedClasses: ['Shotgun'],
+        allowedTraits: ['Weapon.Trait.Precision'],
     },
     SMGAdept: {
         name: 'skills-SMGAdept',
@@ -399,6 +405,7 @@ const SKILLS = {
 
 // minimal skill numeric values (persist across populateSkills calls)
 const SKILL_VALUES = {
+    DeadlyPrecision: 0,
     SMGenius: 0,
     CallingShotgun: 1,
     Bullseye: 1,
@@ -754,10 +761,16 @@ function applyLoadout(weapon, skills, attachments) {
             damage: step.damage * 1.5,
         }));
     }
-    fireData.sharpshooterInitialStacks = attachments.includes('Perk_Sharpshooter')
+    // Deadly Precision replaces the weapon perk even at zero stacks.
+    fireData.deadlyPrecisionInitial = skills.includes('DeadlyPrecision') &&
+        matchesSkillWeapon(SKILLS.DeadlyPrecision, WEAPON_DATA[weapon])
+        ? Math.min(SKILLS.DeadlyPrecision.maxStacks, Math.max(0, SKILL_VALUES.DeadlyPrecision)) : null;
+    fireData.sharpshooterInitialStacks = fireData.deadlyPrecisionInitial == null && attachments.includes('Perk_Sharpshooter')
         ? Math.min(14, Math.max(0, Math.floor(sharpshooterCrits))) : null;
-    if (fireData.sharpshooterInitialStacks > 0) {
-        const multiplier = getSharpshooterMultiplier(fireData.sharpshooterInitialStacks);
+    if (fireData.sharpshooterInitialStacks > 0 || fireData.deadlyPrecisionInitial > 0) {
+        const multiplier = fireData.deadlyPrecisionInitial != null
+            ? getDeadlyPrecisionMultiplier(fireData.deadlyPrecisionInitial)
+            : getSharpshooterMultiplier(fireData.sharpshooterInitialStacks);
         fireData.damageDistanceArray = fireData.damageDistanceArray.map((step) => ({
             ...step,
             damage: step.damage * multiplier,
@@ -1084,12 +1097,25 @@ function armorBlocksHit(remainingArmor, layerValue, penetration, tolerance) {
     return layerValue > 0 && remainingArmor > Math.max(0, penetration ?? 0) * layerValue + tolerance;
 }
 
+// Inferred from pellet tests: only pellets in the same round see the
+// pre-removal layer count. Cracked still compares actual remaining layers.
+function createArmorPiercingTracker(layerValue, tolerance, headshots) {
+    if (!headshots || !isSkillEquipped('ArmorPiercing') || layerValue <= 0) return null;
+    let recordedLayers;
+    return (armorAfterHit, layersBeforeHit, firstPellet) => {
+        const previous = firstPellet ? layersBeforeHit : (recordedLayers ?? layersBeforeHit);
+        recordedLayers = Math.max(0, Math.ceil((armorAfterHit - tolerance) / layerValue));
+        // Extra removal cannot overflow into health. Natural overflow is untouched.
+        return recordedLayers > 0 && recordedLayers < previous ? Math.min(layerValue, armorAfterHit) : 0;
+    };
+}
+
 function weaponShotsToKillByArmorLayer(
-    weaponDamage, weaponCritMultiplier, armorPenetration, enemyHealth, enemyArmor, armorlayer, enemyName = '', projectiles = 1
+    weaponDamage, weaponCritMultiplier, armorPenetration, enemyHealth, enemyArmor, armorlayer, enemyName = '', projectiles = 1, headshots = weaponCritMultiplier !== 1
 ) {
     // Use the same armor resolution for constant and variable projectile damage.
     return weaponShotsToKillPerShot(() => weaponDamage, weaponCritMultiplier, armorPenetration,
-        enemyHealth, enemyArmor, armorlayer, enemyName, projectiles);
+        enemyHealth, enemyArmor, armorlayer, enemyName, projectiles, headshots);
 }
 
 function normalizePelletPopperHits(hits, projectiles = 1) {
@@ -1105,6 +1131,11 @@ function getPelletPopperBonus(hits, projectiles = 1) {
 function updatePelletPopperState(hits, projectiles, shotTime) {
     const count = normalizePelletPopperHits(hits, projectiles);
     return { hits: count, expiresAt: count > 0 ? shotTime + PELLET_POPPER_DURATION : 0 };
+}
+
+function getDeadlyPrecisionMultiplier(stacks) {
+    const skill = SKILLS.DeadlyPrecision;
+    return 1 + Math.min(skill.maxStacks, stacks) * skill.modifier;
 }
 
 function getSharpshooterMultiplier(stacks) {
@@ -1211,6 +1242,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
     const armorTolerance = Math.max(1, enemy.armor) * Number.EPSILON * 16;
     const healthTolerance = Math.max(1, enemy.health) * Number.EPSILON * 16;
     const visorTolerance = Math.max(1, enemy.visorArmor ?? 0) * Number.EPSILON * 16;
+    const pierce = createArmorPiercingTracker(layerValue, armorTolerance, headshots && enemy.displayName !== 'Drone');
     let remainingHealth = enemy.health, remainingArmor = enemy.armor;
     let remainingLayers = layers, remainingVisor = enemy.visorArmor ?? 0;
     let damageToArmor = 0, processedOverflow = 0, crackedBonus = 0;
@@ -1300,15 +1332,10 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 const armorDamage = armorDamageBeforeCracked * (1 + roundCrackedBonus);
                 remainingArmor -= armorDamage;
                 damageToArmor += armorDamage;
-                if (isSkillEquipped('ArmorPiercing') && armorDamageBeforeCracked > layerValue &&
-                    isCriticalDamage && armorDamageBeforeCracked < enemy.armor) {
-                    remainingArmor -= layerValue;
-                    if (remainingArmor <= 0) {
-                        remainingArmor = 0;
-                        damageToArmor = enemy.armor;
-                    } else {
-                        damageToArmor += layerValue;
-                    }
+                if (pierce) {
+                    const extra = pierce(remainingArmor, previousLayers, pellet === 0);
+                    remainingArmor -= extra;
+                    damageToArmor += extra;
                 }
                 const totalOverflow = Math.max(0, damageToArmor - enemy.armor);
                 const armorPhaseContinues = armorBlocksHit(remainingArmor, layerValue,
@@ -1385,7 +1412,8 @@ function weaponShotsToKillPerShot(
     enemyArmor,
     armorlayer,
     enemyName = '',
-    projectiles = 1
+    projectiles = 1,
+    headshots = weaponCritMultiplier !== 1
 ) {
     const armorCrit = enemyName === 'Drone' ? ENEMIES.drone.incomingArmorDamageCriticalMultiplier : ARMOR_CRIT_COEFFICIENT;
     if (enemyName === 'Drone') weaponCritMultiplier = 1;
@@ -1422,6 +1450,7 @@ function weaponShotsToKillPerShot(
     const armorTolerance = Math.max(1, enemyArmor) * Number.EPSILON * 16;
     const healthTolerance = Math.max(1, enemyHealth) * Number.EPSILON * 16;
     const layerValue = layers > 0 ? enemyArmor / layers : 0;
+    const pierce = createArmorPiercingTracker(layerValue, armorTolerance, headshots && enemyName !== 'Drone');
     let remainingArmor = enemyArmor, remainingLayers = layers;
     const currentPenetration = armorPenetration ?? 0;
     let damageToArmor = 0, crackedBonus = 0, hardCastHealthDamage = 0;
@@ -1439,15 +1468,10 @@ function weaponShotsToKillPerShot(
         const armorDamage = hit.armorDamage * (1 + roundCrackedBonus);
         remainingArmor -= armorDamage;
         damageToArmor += armorDamage;
-        if (isSkillEquipped('ArmorPiercing') && hit.armorDamage > layerValue &&
-            isCritical && hit.armorDamage < enemyArmor) {
-            remainingArmor -= layerValue;
-            if (remainingArmor <= 0) {
-                remainingArmor = 0;
-                damageToArmor = enemyArmor;
-            } else {
-                damageToArmor += layerValue;
-            }
+        if (pierce) {
+            const extra = pierce(remainingArmor, previousLayers, (armorShots - 1) % projectiles === 0);
+            remainingArmor -= extra;
+            damageToArmor += extra;
         }
         if (hardCastEquipped && hardCastHealthDamage >= enemyHealth - healthTolerance) return result();
         remainingLayers = layerValue > 0
@@ -1969,12 +1993,12 @@ function populateSkills(weapon) {
         const overlay = skillLabel.querySelector('.skill-mastered-overlay');
 //skill value span
         const isShock = skill === 'ElecTenderizer' || skill === 'HighlyConductive';
-        if ((skill === 'BreakingPoint' || skill === 'SMGenius' || isShock) && !skillInput.disabled) {
+        if ((skill === 'BreakingPoint' || skill === 'SMGenius' || skill === 'DeadlyPrecision' || isShock) && !skillInput.disabled) {
             const counter = document.createElement('div');
             const isAmmo = skill === 'BreakingPoint';
             const tooltipKey = isShock ? 'skills-shock-hits' : isAmmo ? 'skills-initial-ammo' : 'skills-initial-stacks';
             counter.className = 'skill-stepper';
-            counter.id = isShock ? id + '-counter' : isAmmo ? 'breaking-point-counter' : 'hot-streak-counter';
+            counter.id = skill === 'DeadlyPrecision' ? 'deadly-precision-counter' : isShock ? id + '-counter' : isAmmo ? 'breaking-point-counter' : 'hot-streak-counter';
             counter.hidden = true;
             addTooltipEvents(counter, () => getLocalisation(tooltipKey));
             const field = document.createElement('input');
@@ -2153,6 +2177,7 @@ function populateLoadout(selectedWeapon) {
     midasTouchCrits = 0;
     targetPracticeTriggered = false;
 
+    SKILL_VALUES.DeadlyPrecision = 0;
     SKILL_VALUES.SMGenius = 0;
     SKILL_VALUES.breakingCapacity = null;
     populateSkills(weapon);
@@ -2605,11 +2630,6 @@ function updateAttachments() {
             ? 'inline-flex' : 'none';
         updatePelletPopperCounter(counter);
     });
-    document.querySelectorAll('.sharpshooter-counter').forEach((counter) => {
-        counter.style.display = counter.parentElement.querySelector('input').checked
-            ? 'inline-flex' : 'none';
-        counter.querySelector('span').textContent = sharpshooterCrits;
-    });
     document.querySelectorAll('.hot-lead-counter').forEach((counter) => {
         counter.style.display = counter.parentElement.querySelector('input').checked
             ? 'inline-flex' : 'none';
@@ -2684,8 +2704,8 @@ function updateWeaponStats(selectedWeapon) {
         }"}`
     );
     const baseMultiplierStat = document.querySelector('#stat-base-multiplier');
-    let baseMultiplier = fireData.criticalDamageMultiplierDistanceArray[0].multiplier;
-    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier * fireData.headshotDamageMultiplier, 2) + '×/';
+    const baseMultiplier = fireData.criticalDamageMultiplierDistanceArray[0].multiplier;
+    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier, 2) + '×/';
 
     const baseMultiplierRange = baseMultiplierStat.appendChild(
         document.createElement('span')
@@ -2699,6 +2719,18 @@ function updateWeaponStats(selectedWeapon) {
     );
 
     const initialBonus = (fireData.initialMissing ?? 0) * SKILLS.BreakingPoint.modifier;
+    const precisionCounter = document.querySelector('#deadly-precision-counter');
+    if (precisionCounter) {
+        precisionCounter.hidden = fireData.deadlyPrecisionInitial == null;
+        const field = precisionCounter.querySelector('input');
+        field.max = SKILLS.DeadlyPrecision.maxStacks;
+        field.value = fireData.deadlyPrecisionInitial ?? 0;
+    }
+    document.querySelectorAll('.sharpshooter-counter').forEach(counter => {
+        counter.style.display = fireData.sharpshooterInitialStacks != null &&
+            counter.parentElement.querySelector('input').checked ? 'inline-flex' : 'none';
+        counter.querySelector('span').textContent = sharpshooterCrits;
+    });
     const streakCounter = document.querySelector('#hot-streak-counter');
     if (streakCounter) {
         streakCounter.hidden = fireData.hotStreakInitial == null;
@@ -2829,9 +2861,7 @@ function updateWeaponStats(selectedWeapon) {
                 }"}`
             );
 
-            let finalMultiplier = criticalDamageStep.multiplier;
-
-            critStat.children[1].innerHTML = formatNumber(finalMultiplier * fireData.headshotDamageMultiplier, 2) + 'x';
+            critStat.children[1].innerHTML = formatNumber(criticalDamageStep.multiplier, 2) + 'x';
         }
     );
 
@@ -3085,14 +3115,16 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
 //        );
         const projectiles = Math.max(1, Math.floor(fireData.projectilesPerFiredRound ?? 1));
         const initialStacks = fireData.sharpshooterInitialStacks;
-        const damageWithoutSharpshooter = initialStacks != null
+        const precision = fireData.deadlyPrecisionInitial;
+        const damageWithoutSharpshooter = precision != null
+            ? damage / getDeadlyPrecisionMultiplier(precision) : initialStacks != null
             ? damage / getSharpshooterMultiplier(initialStacks) : damage;
         const finalTapMultiplier = fireData.finalTapMultiplier ?? 1;
         const magazineSize = Math.max(1, Math.floor(fireData.ammoLoaded ?? 1));
         const finalTapForProjectile = (index) =>
             ((fireData.initialMissing ?? 0) + Math.floor(index / projectiles) + 1) % magazineSize === 0 ? finalTapMultiplier : 1;
         const criticalHits = headshots && enemy.displayName !== 'Drone' && multiplier !== 1;
-        const damageForProjectile = initialStacks != null || fireData.triggerHappyEnabled || finalTapMultiplier > 1 ||
+        const damageForProjectile = precision != null || initialStacks != null || fireData.triggerHappyEnabled || finalTapMultiplier > 1 ||
             fireData.pelletPopperInitialHits != null
             ? (index, startingStacks = initialStacks, stackOffset = 0, applySharpshooter = true,
                 mixedStacks, pelletPopperBonus = getPelletPopperBonus(fireData.pelletPopperInitialHits ?? 0, projectiles)) => {
@@ -3103,7 +3135,12 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                     // One stack per fired round; reload starts a new firing streak.
                     shotDamage *= getTriggerHappyMultiplier(roundIndex % magazineSize);
                 }
-                if (initialStacks != null && applySharpshooter) {
+                if (precision != null && applySharpshooter) {
+                    // Only prior aimed headshots build stacks. Body hits keep the initial bonus.
+                    const hits = headshots && enemy.displayName !== 'Drone'
+                        ? Math.floor((index - stackOffset) / projectiles) : 0;
+                    shotDamage *= getDeadlyPrecisionMultiplier(precision + hits);
+                } else if (initialStacks != null && applySharpshooter) {
                     const roundIndex = Math.floor((index - stackOffset) / projectiles);
                     const stacks = mixedStacks ?? (criticalHits ? startingStacks + roundIndex
                         : roundIndex === 0 ? startingStacks : 0);
@@ -3167,10 +3204,10 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
             enemy.health,
             enemyArmor,
             enemyArmorLayer,
-            enemy.displayName, projectiles
+            enemy.displayName, projectiles, headshots
         ) : weaponShotsToKillByArmorLayer(
             damage, multiplier, fireData.armorPenetration,
-            enemy.health, enemyArmor, enemyArmorLayer, enemy.displayName, projectiles
+            enemy.health, enemyArmor, enemyArmorLayer, enemy.displayName, projectiles, headshots
         );
         if (hasVisor) {
             const shotsToBreakVisor = visorProjectiles ??
