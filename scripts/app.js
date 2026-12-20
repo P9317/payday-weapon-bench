@@ -159,6 +159,7 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/Skills2_Profesional_Sniper_Graze_ACED.png',
         'images/payday/T_UI_SkillIcon_SMGenius.png',
         'images/payday/T_UI_SkillIcon_SeeingRed.png',
+        'images/payday/T_UI_SkillIcon_SkullTrauma.png',
         'images/payday/T_UI_SkillIcon_SmokeAssassin.png',
         'images/payday/T_UI_SkillIcon_Sunburn.png',
         'images/payday/T_UI_SkillIcon_BurnDamage.png',
@@ -205,20 +206,14 @@ const SKILLS = {
         allowedClasses: ['Pistol'],
         allowedTraits: ['Weapon.Trait.Cannon'],
     },
-    SkullTrauma:{
+    SkullTrauma: {
         name: 'skills-SkullTrauma',
         description: 'skills-SkullTrauma-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Profesional_Sniper_Graze.png',
-            mastered: 'images/Skills2.0/Skills2_Profesional_Sniper_Graze_ACED.png',
-        },
-        iconOffset: {
-            x: 320,
-            y: 1280,
-        },
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_SkullTrauma.png',
         modifier: 0.15,
-        reloadSpeedModifier: 0.2,
-        allowedClasses: ['Marksman'],
+        allowedClasses: ['Revolver'],
+        allowedTraits: ['Weapon.Trait.Precision'],
     },
     ArmorPiercing:{
         name: 'skills-ArmorPiercing',
@@ -637,7 +632,7 @@ function applyLoadout(weapon, skills, attachments) {
         equippedSight?.targetingData?.targetingMagnification > 4
     )
         damageModifier = equippedSight.targetingData.targetingMagnification;
-    const secondaryPerk = getSecondaryDamagePerk(weapon);
+    const secondaryPerk = getOtherWeaponDamagePerk(weapon);
     const damagePerks = new Set(attachments);
     if (secondaryPerk) damagePerks.add(secondaryPerk);
     for (const perk of damagePerks) {
@@ -779,7 +774,10 @@ function applyLoadout(weapon, skills, attachments) {
     fireData.midasTouchEnabled = attachments.includes('Perk_Smith');
     fireData.midasTouchInitialStacks = fireData.midasTouchEnabled
         ? normalizeMidasTouchStacks(midasTouchCrits) : 0;
-    fireData.smokeHeadshotMultiplier = skills.includes('SmokeAssassin') ? 1 + SKILLS.SmokeAssassin.modifier : 1;
+    fireData.headshotDamageMultiplier = 1 +
+        (skills.includes('SmokeAssassin') ? SKILLS.SmokeAssassin.modifier : 0) +
+        (skills.includes('SkullTrauma') && matchesSkillWeapon(SKILLS.SkullTrauma, WEAPON_DATA[weapon])
+            ? SKILLS.SkullTrauma.modifier : 0);
     const headGamesBonus = skills.includes('HeadGames') && matchesSkillWeapon(SKILLS.HeadGames, WEAPON_DATA[weapon])
         ? SKILLS.HeadGames.modifier : 0;
     fireData.criticalDamageMultiplierDistanceArray = fireData.criticalDamageMultiplierDistanceArray.map(
@@ -825,10 +823,6 @@ function applyLoadout(weapon, skills, attachments) {
 
     if (isSkillEquipped('Rifleman') && matchesSkillWeapon(SKILLS.Rifleman, WEAPON_DATA[weapon])) {
         fireData.armorPenetration += SKILLS.Rifleman.modifier;
-    }
-    if(isSkillMastered('SkullTrauma')){
-        updatedWeapon.reloadTime /= (1 + SKILLS.SkullTrauma?.reloadSpeedModifier); // 将百分比转换为小数
-        updatedWeapon.reloadEmptyTime /= (1 + SKILLS.SkullTrauma?.reloadSpeedModifier);
     }
     if (skills.includes('ArmorBreaker')) fireData.armorPenetration += SKILLS.ArmorBreaker.modifier;
 
@@ -1208,7 +1202,6 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
 
     const hollowPointBonus = isSkillEquipped('HollowPointRounds')
         ? SKILLS.HollowPointRounds.basemodifier : 0;
-    const criticalArmorBonus = 1 + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0);
     const smgArmorBonus = isSkillEquipped('SMGAdept')
         ? 1 + SKILLS.SMGAdept.modifier : 1;
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
@@ -1264,10 +1257,9 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         const forcedCritical = sprayAndPrayActive &&
             (rounds + 1) % SPRAY_AND_PRAY_SHOT_INTERVAL === 0;
         const isCriticalDamage = naturalCriticalDamage || forcedCritical;
-        const smokeBonus = forcedCritical && (!headshots || enemy.displayName === 'Drone')
-            ? (fireData.smokeHeadshotMultiplier ?? 1) : 1;
+        const forcedHeadshotBonus = forcedCritical && (!headshots || enemy.displayName === 'Drone')
+            ? (fireData.headshotDamageMultiplier ?? 1) : 1;
         const shotCritMultiplier = isCriticalDamage ? weaponCritMultiplier : 1;
-        const headshotArmorBonus = isCriticalDamage ? criticalArmorBonus : 1;
         const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * armorCrit : 1;
         const roundCrackedBonus = crackedBonus;
         let triggeredCritical = false;
@@ -1279,7 +1271,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             const index = rounds * projectiles + pellet;
             let damage = damageForProjectile(index, sharpStartingStacks, sharpStackOffset,
                 !(hitsVisor && enemy.displayName === 'Shield'),
-                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus) * damageMultiplier * smokeBonus;
+                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus) * damageMultiplier * forcedHeadshotBonus;
             if (!(damage > 0)) return impossible();
             roundHits++;
             if (hitsVisor) {
@@ -1297,7 +1289,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             if (hitsArmor) {
                 if (isCriticalDamage) armoredCrits++;
                 else armoredNonCrits++;
-                const hardCastArmorDamage = damage * baseArmorMultiplier * headshotArmorBonus;
+                const hardCastArmorDamage = damage * baseArmorMultiplier;
                 const armorDamageBeforeCracked = hardCastArmorDamage * smgArmorBonus;
                 if (hardCastEquipped) {
                     const actualArmorHit = Math.min(hardCastArmorDamage, Math.max(0, remainingArmor));
@@ -1323,7 +1315,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                     effectivePenetration, armorTolerance);
                 const deferOverflow = fireData.pelletPopperInitialHits != null && armorPhaseContinues;
                 const newOverflow = deferOverflow ? 0 : Math.max(0, totalOverflow - processedOverflow);
-                remainingHealth -= newOverflow * shotCritMultiplier / headshotArmorBonus /
+                remainingHealth -= newOverflow * shotCritMultiplier /
                     baseArmorMultiplier / smgArmorBonus * (1 + hollowPointBonus);
                 if (!deferOverflow) processedOverflow = Math.max(processedOverflow, totalOverflow);
                 remainingLayers = layerValue > 0
@@ -1413,9 +1405,6 @@ function weaponShotsToKillPerShot(
 
     const hollowPointBonus = isSkillEquipped('HollowPointRounds')
         ? SKILLS.HollowPointRounds.basemodifier : 0;
-    const headshotArmorBonus = isCritical
-        ? 1 + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0)
-        : 1;
     const baseArmorMultiplier = isCritical ? 1 + weaponCritMultiplier * armorCrit : 1;
     const smgArmorBonus = isSkillEquipped('SMGAdept')
         ? 1 + SKILLS.SMGAdept.modifier : 1;
@@ -1425,7 +1414,7 @@ function weaponShotsToKillPerShot(
     const readHit = (index) => {
         if (index % projectiles === 0) roundCrackedBonus = crackedBonus;
         let damage = damageForProjectile(index);
-        const hardCastArmorDamage = damage * baseArmorMultiplier * headshotArmorBonus;
+        const hardCastArmorDamage = damage * baseArmorMultiplier;
         return { damage, hardCastArmorDamage, armorDamage: hardCastArmorDamage * smgArmorBonus };
     };
 
@@ -1470,7 +1459,7 @@ function weaponShotsToKillPerShot(
 
     // Only damage beyond the entire armor pool overflows into health.
     let overflowDamage = Math.max(0, damageToArmor - enemyArmor);
-    overflowDamage *= weaponCritMultiplier / headshotArmorBonus /
+    overflowDamage *= weaponCritMultiplier /
         baseArmorMultiplier / smgArmorBonus * (1 + hollowPointBonus);
     let remainingHealth = Math.max(0, enemyHealth - hardCastHealthDamage - overflowDamage);
     while (remainingHealth > healthTolerance) {
@@ -1531,20 +1520,57 @@ function getMaxAmmoPickups(perk) {
     return Math.ceil(effect.maxBonus / effect.perAmmoPickup);
 }
 
+function appendAmmoFeedCounter(attachmentButton, attachmentInput, attachment, otherWeapon = false) {
+    const counter = document.createElement('span');
+    counter.className = 'ammo-feed-counter';
+    counter.style.display = 'none';
+    const value = document.createElement('span');
+    value.className = 'ammo-feed-value';
+    value.textContent = '0';
+    for (const [symbol, change] of [['−', -1], ['+', 1]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = symbol;
+        button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const count = Math.max(0, Math.min(
+                getMaxAmmoPickups(attachment), (otherWeapon ? secondaryAmmoFeedPickups : ammoFeedPickups) + change
+            ));
+            if (otherWeapon) secondaryAmmoFeedPickups = count;
+            else ammoFeedPickups = count;
+            value.textContent = count;
+            if (attachmentInput.checked) updateStatsAfterChange();
+        });
+        if (change < 0) counter.appendChild(button);
+        else counter.appendChild(value);
+        if (change > 0) counter.appendChild(button);
+    }
+    attachmentButton.appendChild(counter);
+}
+
+function refreshAmmoFeedCounters() {
+    document.querySelectorAll('.ammo-feed-counter').forEach((counter) => {
+        const input = counter.parentElement.querySelector('input');
+        counter.style.display = input.checked ? 'inline-flex' : 'none';
+        counter.querySelector('span').textContent = input.name === 'secondaryPerk'
+            ? secondaryAmmoFeedPickups : ammoFeedPickups;
+    });
+}
+
 let selectedSecondaryPerk = '';
 let secondaryAmmoFeedPickups = 0;
 
-function getEligibleSecondaryPerks() {
+function getEligibleOtherWeaponPerks(currentWeapon) {
+    const secondary = isSecondaryWeapon(currentWeapon);
     return [...new Set(Object.keys(WEAPON_DATA)
-        .filter(isSecondaryWeapon)
+        .filter(id => isSecondaryWeapon(id) !== secondary)
         .flatMap(getAvailableWeaponPerks)
         .filter((perk) => ATTACHMENT_DATA[perk]?.perkType === 'persistent' &&
             hasPersistentDamageEffect(perk)))];
 }
 
-function getSecondaryDamagePerk(currentWeapon) {
-    return !isSecondaryWeapon(currentWeapon) &&
-        getEligibleSecondaryPerks().includes(selectedSecondaryPerk)
+function getOtherWeaponDamagePerk(currentWeapon) {
+    return getEligibleOtherWeaponPerks(currentWeapon).includes(selectedSecondaryPerk)
         ? selectedSecondaryPerk : null;
 }
 
@@ -1596,7 +1622,7 @@ function populateWeaponSelector() {
         weaponInput.addEventListener('change', (event) => {
             // Secondary weapon perks are tied to the current primary-weapon loadout.
             // Switching weapons should always unequip them instead of carrying the
-            // previous weapon's secondary perk selection into the new loadout.
+            // previous weapon's other perk selection into the new loadout.
             selectedSecondaryPerk = '';
             secondaryAmmoFeedPickups = 0;
 
@@ -2214,29 +2240,7 @@ function populateLoadout(selectedWeapon) {
                 });
 
                 if (ATTACHMENT_DATA[attachment]?.persistentDamageEffect?.perAmmoPickup) {
-                    const counter = document.createElement('span');
-                    counter.className = 'ammo-feed-counter';
-                    counter.style.display = 'none';
-                    const value = document.createElement('span');
-                    value.className = 'ammo-feed-value';
-                    value.textContent = '0';
-                    for (const [symbol, change] of [['−', -1], ['+', 1]]) {
-                        const button = document.createElement('button');
-                        button.type = 'button';
-                        button.textContent = symbol;
-                        button.addEventListener('click', (event) => {
-                            event.stopPropagation();
-                            ammoFeedPickups = Math.max(0, Math.min(
-                                getMaxAmmoPickups(attachment), ammoFeedPickups + change
-                            ));
-                            value.textContent = ammoFeedPickups;
-                            if (attachmentInput.checked) updateStatsAfterChange();
-                        });
-                        if (change < 0) counter.appendChild(button);
-                        else counter.appendChild(value);
-                        if (change > 0) counter.appendChild(button);
-                    }
-                    attachmentButton.appendChild(counter);
+                    appendAmmoFeedCounter(attachmentButton, attachmentInput, attachment);
                 }
 
                 if (attachment === 'Perk_Pelletpopper') {
@@ -2477,16 +2481,17 @@ function populateLoadout(selectedWeapon) {
                 });
             }
 
-            if (slot === 'perk1' && !isSecondaryWeapon(selectedWeapon)) {
-                const secondaryPerks = getEligibleSecondaryPerks();
+            if (slot === 'perk1') {
+                const secondaryPerks = getEligibleOtherWeaponPerks(selectedWeapon);
                 if (secondaryPerks.length) {
                     const secondaryFieldset = attachmentsSection.appendChild(
                         document.createElement('fieldset')
                     );
                     secondaryFieldset.className = 'loadout-category';
                     const title = secondaryFieldset.appendChild(document.createElement('legend'));
-                    title.setAttribute('data-localisation-key', 'secondary-perk-title');
-                    title.textContent = 'Secondary weapon perks';
+                    const showPrimary = isSecondaryWeapon(selectedWeapon);
+                    title.setAttribute('data-localisation-key', showPrimary ? 'primary-perk-title' : 'secondary-perk-title');
+                    title.textContent = showPrimary ? 'Primary weapon perks' : 'Secondary weapon perks';
                     const secondaryOptions = secondaryFieldset.appendChild(document.createElement('div'));
                     secondaryOptions.className = 'loadout-category-container secondary-perk-options';
 
@@ -2512,11 +2517,12 @@ function populateLoadout(selectedWeapon) {
                             if (!ATTACHMENT_DATA[perk]?.persistentDamageEffect?.perAmmoPickup) {
                                 secondaryAmmoFeedPickups = 0;
                             }
+                            refreshAmmoFeedCounters();
                             updateStatsAfterChange();
                         });
 
                         // Match the normal attachment-slot interaction: right-clicking
-                        // a secondary weapon perk unequips it by selecting the None option.
+                        // the other weapon perk unequips it by selecting the None option.
                         input.addEventListener('contextmenu', (event) => {
                             event.preventDefault();
                             if (!perk) return;
@@ -2549,19 +2555,7 @@ function populateLoadout(selectedWeapon) {
                             tooltip.style.visibility = 'hidden';
                         });
                         if (ATTACHMENT_DATA[perk]?.persistentDamageEffect?.perAmmoPickup) {
-                            const counter = button.appendChild(document.createElement('input'));
-                            counter.className = 'secondary-ammo-pickups';
-                            counter.type = 'number';
-                            counter.min = 0;
-                            counter.max = getMaxAmmoPickups(perk);
-                            counter.value = secondaryAmmoFeedPickups;
-                            counter.setAttribute('aria-label', 'Secondary weapon ammo pickups');
-                            counter.addEventListener('input', () => {
-                                secondaryAmmoFeedPickups = Math.max(0, Math.min(
-                                    getMaxAmmoPickups(perk), Number(counter.value) || 0
-                                ));
-                                if (input.checked) updateStatsAfterChange();
-                            });
+                            appendAmmoFeedCounter(button, input, perk, true);
                         }
                     }
                 }
@@ -2605,11 +2599,7 @@ function updateAttachments() {
     if (!equippedAttachments.includes('Perk_Bite')) hotLeadBodyStacks = 0;
     if (!equippedAttachments.includes('Perk_Smith')) midasTouchCrits = 0;
     if (!equippedAttachments.includes('Perk_Superstar')) targetPracticeTriggered = false;
-    document.querySelectorAll('.ammo-feed-counter').forEach((counter) => {
-        counter.style.display = counter.parentElement.querySelector('input').checked
-            ? 'inline-flex' : 'none';
-        counter.querySelector('span').textContent = ammoFeedPickups;
-    });
+    refreshAmmoFeedCounters();
     document.querySelectorAll('.pellet-popper-counter').forEach((counter) => {
         counter.style.display = counter.parentElement.querySelector('input').checked
             ? 'inline-flex' : 'none';
@@ -2695,10 +2685,7 @@ function updateWeaponStats(selectedWeapon) {
     );
     const baseMultiplierStat = document.querySelector('#stat-base-multiplier');
     let baseMultiplier = fireData.criticalDamageMultiplierDistanceArray[0].multiplier;
-    if (isSkillEquipped('SkullTrauma')) {
-        baseMultiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
-    }
-    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier * fireData.smokeHeadshotMultiplier, 2) + '×/';
+    baseMultiplierStat.innerHTML = formatNumber(baseMultiplier * fireData.headshotDamageMultiplier, 2) + '×/';
 
     const baseMultiplierRange = baseMultiplierStat.appendChild(
         document.createElement('span')
@@ -2765,21 +2752,24 @@ function updateWeaponStats(selectedWeapon) {
 
     document.querySelector('#stat-magazine').innerHTML =
         fireData.ammoLoaded + '/' + weapon.fireData.ammoInventoryMax;
-    document.querySelector('#stat-ammo-pickup').innerHTML =
-        fireData.ammoPickup.min + '–' + weapon.fireData.ammoPickup.max;
+    const pickupRange = scale => formatNumber(fireData.ammoPickup.min * scale) +
+        '–' + formatNumber(fireData.ammoPickup.max * scale);
+    document.querySelector('#stat-ammo-pickup').textContent = pickupRange(1);
+    document.querySelector('#stat-ammo-pickup-very-hard').textContent = pickupRange(2 / 3);
+    document.querySelector('#stat-ammo-pickup-overkill').textContent = pickupRange(0.5);
 
     const reloadStat = document.querySelector('#stat-reload');
     setLocalizationAttributes(
         reloadStat,
         'stats-time',
-        {"duration": formatNumber(weapon.reloadTime, 3).toString()}
+        {"duration": formatNumber(weapon.reloadTime, 2).toFixed(2)}
     );
 
     const fullReloadStat = document.querySelector('#stat-full-reload');
     setLocalizationAttributes(
         fullReloadStat,
         'stats-time',
-        {"duration": formatNumber(weapon.reloadEmptyTime, 3).toString()}
+        {"duration": formatNumber(weapon.reloadEmptyTime, 2).toFixed(2)}
     );
 
     const weaponDamageStats = document.querySelector(
@@ -2840,11 +2830,8 @@ function updateWeaponStats(selectedWeapon) {
             );
 
             let finalMultiplier = criticalDamageStep.multiplier;
-            if (isSkillEquipped('SkullTrauma')) {
-                finalMultiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
-            }
 
-            critStat.children[1].innerHTML = formatNumber(finalMultiplier * fireData.smokeHeadshotMultiplier, 2) + 'x';
+            critStat.children[1].innerHTML = formatNumber(finalMultiplier * fireData.headshotDamageMultiplier, 2) + 'x';
         }
     );
 
@@ -3034,9 +3021,9 @@ function grenadeEffects(enemy) {
 
 function shotsToKillAtDistances(weapon, enemy, headshots) {
     const effects = grenadeEffects(enemy);
-    // Aimed head and visor hits already include smoke here. Forced body crits apply it per round.
+    // Aimed head and visor hits already include headshot bonuses here. Forced body crits apply them per round.
     const targetMultiplier = effects.multiplier *
-        (headshots && enemy.displayName !== 'Drone' ? (weapon.fireData.smokeHeadshotMultiplier ?? 1) : 1);
+        (headshots && enemy.displayName !== 'Drone' ? (weapon.fireData.headshotDamageMultiplier ?? 1) : 1);
     const bypassArmor = enemy.displayName === 'Bulldozer' && headshots;
     const enemyArmor = bypassArmor ? 0 : effects.armor;
     const enemyArmorLayer = bypassArmor ? 0 : effects.layers;
@@ -3085,9 +3072,6 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
               ).multiplier
             : 1;
 
-        if (usesCriticalDamage && isSkillEquipped('SkullTrauma')) {
-            multiplier *= 1 + (SKILLS.SkullTrauma?.modifier ?? 0.15);
-        }
 
 //        const shotsToKill = weaponShotsToKill(
 //            damage,
@@ -3127,11 +3111,8 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                 }
                 return shotDamage * finalTapForProjectile(index);
             } : null;
-        const headshotBonus = headshots
-            ? 1 + (isSkillEquipped('SkullTrauma') ? (SKILLS.SkullTrauma?.modifier ?? 0.15) : 0)
-            : 1;
         const visorDamage = (shotDamage) => enemy.displayName === 'Bulldozer'
-            ? (shotDamage + shotDamage * multiplier * 0.2) * headshotBonus *
+            ? (shotDamage + shotDamage * multiplier * 0.2) *
                 (isSkillEquipped('SMGAdept') ? 1 + SKILLS.SMGAdept.modifier : 1)
             : shotDamage;
         if (fireData.hotStreakInitial != null || fireData.initialMissing != null || fireData.annihilationEnabled || fireData.pelletPopperInitialHits != null || (fireData.targetPracticeEnabled && (criticalHits ||
