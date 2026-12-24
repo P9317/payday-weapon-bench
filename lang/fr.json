@@ -68,6 +68,12 @@
     "skills-HighlyConductive": "Hautement conducteur",
     "skills-HighlyConductive-desc": "Chaque fois qu'une grenade électrique touche un ennemi, celui-ci perd 1 couche d'armure tant qu'il est étourdi.<br><br>L'ennemi regagne ces couches d'armure une fois l'étourdissement dissipé.",
 
+    "Weapon.Trait.Versatile": "Polyvalence",
+    "Weapon.Trait.Mayhem": "Chaotique",
+    "Weapon.Trait.Precision": "Précision",
+    "Weapon.Trait.Tactical": "Tactique",
+    "Weapon.Trait.Bruiser": "Féroce",
+    "Weapon.Trait.Cannon": "Funeste",
     "weapon-class-assault-rifle": "Fusil D'Assaut",
     "weapon-class-marksman": "Fusil De Précision",
     "weapon-class-shotgun": "Fusil À Pompe",
