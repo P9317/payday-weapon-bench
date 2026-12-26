@@ -1294,6 +1294,9 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
         const shotCritMultiplier = isCriticalDamage ? weaponCritMultiplier : 1;
         const baseArmorMultiplier = isCriticalDamage ? 1 + shotCritMultiplier * armorCrit : 1;
         const roundCrackedBonus = crackedBonus;
+        // Multiple pellets can break layers in one round, but Cracked only
+        // triggers once for that fired round.
+        let crackedTriggeredThisRound = false;
         let triggeredCritical = false;
         let penetratedCritical = false;
 
@@ -1347,8 +1350,9 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
                 if (!deferOverflow) processedOverflow = Math.max(processedOverflow, totalOverflow);
                 remainingLayers = layerValue > 0
                     ? Math.max(0, Math.ceil((remainingArmor - armorTolerance) / layerValue)) : 0;
-                if (isSkillEquipped('Cracked') && previousLayers > remainingLayers) {
+                if (isSkillEquipped('Cracked') && previousLayers > remainingLayers && !crackedTriggeredThisRound) {
                     crackedBonus += SKILLS.Cracked.basemodifier;
+                    crackedTriggeredThisRound = true;
                 }
             } else {
                 if (isCriticalDamage) unarmoredCrits++;
@@ -1395,8 +1399,9 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             remainingArmor -= removedArmor;
             damageToArmor += removedArmor;
             remainingLayers = Math.max(0, remainingLayers - 1);
-            if (isSkillEquipped('Cracked') && removedArmor > armorTolerance) {
+            if (isSkillEquipped('Cracked') && removedArmor > armorTolerance && !crackedTriggeredThisRound) {
                 crackedBonus += SKILLS.Cracked.basemodifier;
+                crackedTriggeredThisRound = true;
             }
         }
     }
@@ -1439,8 +1444,14 @@ function weaponShotsToKillPerShot(
     const hardCastEquipped = equippedAttachments.includes('Perk_Sabot');
     // Freeze vulnerability for the entire round, even when pellets cross from armor to health.
     let roundCrackedBonus = 0;
+    let crackedTriggeredThisRound = false;
     const readHit = (index) => {
-        if (index % projectiles === 0) roundCrackedBonus = crackedBonus;
+        if (index % projectiles === 0) {
+            roundCrackedBonus = crackedBonus;
+            // A new fired round gets one new Cracked trigger, regardless of
+            // how many pellets from it break armor layers.
+            crackedTriggeredThisRound = false;
+        }
         let damage = damageForProjectile(index);
         const hardCastArmorDamage = damage * baseArmorMultiplier;
         return { damage, hardCastArmorDamage, armorDamage: hardCastArmorDamage * smgArmorBonus };
@@ -1476,8 +1487,9 @@ function weaponShotsToKillPerShot(
         if (hardCastEquipped && hardCastHealthDamage >= enemyHealth - healthTolerance) return result();
         remainingLayers = layerValue > 0
             ? Math.max(0, Math.ceil((remainingArmor - armorTolerance) / layerValue)) : 0;
-        if (isSkillEquipped('Cracked') && previousLayers > remainingLayers) {
+        if (isSkillEquipped('Cracked') && previousLayers > remainingLayers && !crackedTriggeredThisRound) {
             crackedBonus += SKILLS.Cracked.basemodifier;
+            crackedTriggeredThisRound = true;
         }
     }
 
