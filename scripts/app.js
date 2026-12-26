@@ -159,6 +159,8 @@ const SKILL_ICONS_TO_PRELOAD = [
         'images/payday/Skills2_Profesional_Sniper_Graze.png',
         'images/payday/Skills2_Profesional_Sniper_Graze_ACED.png',
         'images/payday/T_UI_SkillIcon_SMGenius.png',
+        'images/payday/T_UI_SkillIcon_MarkedForExecution.png',
+        'images/payday/T_UI_SkillIcon_CheapTrick.png',
         'images/payday/T_UI_SkillIcon_SeeingRed.png',
         'images/payday/T_UI_SkillIcon_SkullTrauma.png',
         'images/payday/T_UI_SkillIcon_ArmorPiercing.png',
@@ -336,16 +338,23 @@ const SKILLS = {
         directBasiced: true,
         allowedClasses: ['Pistol','Revolver'],
     },
-    CheapTrick:{
+    MarkedForExecution: {
+        name: 'skills-MarkedForExecution',
+        description: 'skills-MarkedForExecution-desc',
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_MarkedForExecution.png',
+        modifier: 0.15,
+        allowedClasses: ['Assault Rifle'],
+        allowedTraits: ['Weapon.Trait.Precision'],
+    },
+    CheapTrick: {
         name: 'skills-CheapTrick',
         description: 'skills-CheapTrick-desc',
-        icons: {
-            base: 'images/Skills2.0/Skills2_Hacking_Pistol_Pistol_Exploiter.png',
-            mastered: 'images/Skills2.0/Skills2_Hacking_Pistol_Pistol_Exploiter_ACED.png',
-        },
-        modifier: 1.0,
-        allowedClasses: ['Pistol','Revolver'],
-        directMastered: true,
+        visible: true,
+        iconBase: 'images/payday/T_UI_SkillIcon_CheapTrick.png',
+        modifier: 0.2,
+        allowedClasses: ['Pistol'],
+        allowedTraits: ['Weapon.Trait.Tactical'],
     },
     SmokeAssassin: {
         name: 'skills-SmokeAssassin',
@@ -665,9 +674,16 @@ function applyLoadout(weapon, skills, attachments) {
         'combatMarking',
         'painAsymbolia',
         'duckAndWeave',
-        'CheapTrick',
     ]) {
         if (skills.includes(skill)) damageModifier += SKILLS[skill].modifier;
+    }
+    // Enabling these skills assumes the target is marked or stunned.
+    if (skills.includes('MarkedForExecution') && matchesSkillWeapon(SKILLS.MarkedForExecution, WEAPON_DATA[weapon])) {
+        damageModifier += SKILLS.MarkedForExecution.modifier;
+    }
+    if (skills.includes('CheapTrick') && matchesSkillWeapon(SKILLS.CheapTrick, WEAPON_DATA[weapon])) {
+        fireData.cheapTrickBonus = SKILLS.CheapTrick.modifier;
+        damageModifier += fireData.cheapTrickBonus;
     }
     if (skills.includes('HulkOut')) damageModifier += SKILLS.HulkOut.modifier;
     if (skills.includes('BulletFrenzy')) damageModifier += SKILLS.BulletFrenzy.modifier;
@@ -684,7 +700,7 @@ function applyLoadout(weapon, skills, attachments) {
         else 
             damageModifier += BullseyeModifier*(SKILLS['Bullseye'].Markmodifier ?? 0.1)
     }
-    if (fireData.hotStreakInitial != null || fireData.annihilationEnabled) {
+    if (fireData.hotStreakInitial != null || fireData.annihilationEnabled || fireData.cheapTrickBonus) {
         fireData.initialDamageMultiplier = damageModifier;
     }
     const rangeScale = skills.includes('LongBarrel') && matchesSkillWeapon(SKILLS.LongBarrel, WEAPON_DATA[weapon])
@@ -742,7 +758,7 @@ function applyLoadout(weapon, skills, attachments) {
                     const bonus = (mid ? SKILLS.SweetSpot : SKILLS.Crackshot).basemodifier;
                     const rangeMultiplier = (damageModifier + bonus) / damageModifier;
                     step.damage *= rangeMultiplier;
-                    if (fireData.annihilationEnabled || fireData.hotStreakInitial != null) {
+                    if (fireData.initialDamageMultiplier != null) {
                         step.rangeMultiplier = rangeMultiplier;
                     }
                 }
@@ -1278,12 +1294,14 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             shotTime < targetPracticeExpiresAt - targetPracticeTolerance;
         const addedDamage = annihilationHits * SKILLS.Annihilation.modifier +
             (hotStreakStacks - (fireData.hotStreakInitial ?? 0)) * SKILLS.SMGenius.modifier;
-        const damageMultiplier = (fireData.hotLeadEnabled ? getHotLeadDamageMultiplier(stacks) : 1) *
-            getTargetPracticeDamageMultiplier(targetPracticeActive) * (1 + addedDamage / additiveBase);
         const shotPenetration = getDynamicArmorPenetration(fireData, stacks, midasStacks, breakingBonus);
         const hitsVisor = headshots && remainingVisor > visorTolerance &&
             (enemy.displayName === 'Bulldozer' ||
                 (enemy.displayName === 'Shield' && shotPenetration < enemy.visorArmorHardness - 0.99));
+        const shotBase = hitsVisor && enemy.displayName === 'Bulldozer'
+            ? additiveBase - (fireData.cheapTrickBonus ?? 0) : additiveBase;
+        const damageMultiplier = (fireData.hotLeadEnabled ? getHotLeadDamageMultiplier(stacks) : 1) *
+            getTargetPracticeDamageMultiplier(targetPracticeActive) * (1 + addedDamage / shotBase);
         // Count fired rounds across armor, health and reloads; pellets share
         // one trigger. A forced critical hit still follows the selected aim.
         const forcedCritical = sprayAndPrayActive &&
@@ -1303,7 +1321,7 @@ function weaponShotsToKillWithDynamicPenetration(weapon, enemy, headshots, weapo
             const index = rounds * projectiles + pellet;
             let damage = damageForProjectile(index, sharpStartingStacks, sharpStackOffset,
                 !(hitsVisor && enemy.displayName === 'Shield'),
-                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus) * damageMultiplier * forcedHeadshotBonus;
+                sprayAndPrayActive ? mixedSharpStacks : undefined, pelletPopperBonus, hitsVisor) * damageMultiplier * forcedHeadshotBonus;
             if (!(damage > 0)) return impossible();
             roundHits++;
             if (hitsVisor) {
@@ -3124,11 +3142,15 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
         const finalTapForProjectile = (index) =>
             ((fireData.initialMissing ?? 0) + Math.floor(index / projectiles) + 1) % magazineSize === 0 ? finalTapMultiplier : 1;
         const criticalHits = headshots && enemy.displayName !== 'Drone' && multiplier !== 1;
-        const damageForProjectile = precision != null || initialStacks != null || fireData.triggerHappyEnabled || finalTapMultiplier > 1 ||
+        // Exclude only Cheap Trick from the Bulldozer visor, preserving other additive bonuses.
+        const visorPenalty = enemy.displayName === 'Bulldozer' && fireData.cheapTrickBonus
+            ? fireData.cheapTrickBonus / (fireData.initialDamageMultiplier * (selectedDamageStep.rangeMultiplier ?? 1)) : 0;
+        const damageForProjectile = visorPenalty > 0 || precision != null || initialStacks != null || fireData.triggerHappyEnabled || finalTapMultiplier > 1 ||
             fireData.pelletPopperInitialHits != null
             ? (index, startingStacks = initialStacks, stackOffset = 0, applySharpshooter = true,
-                mixedStacks, pelletPopperBonus = getPelletPopperBonus(fireData.pelletPopperInitialHits ?? 0, projectiles)) => {
-                let shotDamage = damageWithoutSharpshooter +
+                mixedStacks, pelletPopperBonus = getPelletPopperBonus(fireData.pelletPopperInitialHits ?? 0, projectiles),
+                hitsVisor = false) => {
+                let shotDamage = damageWithoutSharpshooter * (hitsVisor ? 1 - visorPenalty : 1) +
                     (selectedDamageStep.pelletPopperDamagePerBonus ?? 0) * pelletPopperBonus * targetMultiplier;
                 if (fireData.triggerHappyEnabled) {
                     const roundIndex = Math.floor(index / projectiles);
@@ -3179,7 +3201,7 @@ function shotsToKillAtDistances(weapon, enemy, headshots) {
                 // Shield window hits neither receive nor build Sharpshooter's bonus.
                 // Trigger Happy still grows with each fired round at the window.
                 const damageToVisor = visorDamage(damageForProjectile(
-                    visorProjectiles, initialStacks, 0, enemy.displayName !== 'Shield'
+                    visorProjectiles, initialStacks, 0, enemy.displayName !== 'Shield', undefined, undefined, true
                 ));
                 if (!(damageToVisor > 0)) {
                     visorProjectiles = Infinity;
@@ -3329,16 +3351,9 @@ function updateDamageStats(selectedWeapon) {
     document.querySelector('#damage-stats').innerHTML = '';
 
     for (const enemy in ENEMIES) {
-        const filteredSkills = equippedSkills.filter((skill) => {
-            return (
-                // In normal gameplay dozers cannot be stunned
-                !(enemy == 'bulldozer' && skill == 'CheapTrick')
-            );
-        });
-
         let weapon = applyLoadout(
             selectedWeapon,
-            filteredSkills,
+            equippedSkills,
             equippedAttachments
         );
 
@@ -3541,7 +3556,7 @@ function updateDamageStats(selectedWeapon) {
             }
         }
 
-        const headshotSkills = filteredSkills.filter((skill) => {
+        const headshotSkills = equippedSkills.filter((skill) => {
             return (
                 // Precision shot does not affect headshots
                 (skill != 'precisionShot' || enemy == 'bulldozer') &&
